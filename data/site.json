@@ -10,12 +10,7 @@
       "这里是我的个人小站：介绍一下自己，放一些作品，偶尔写点东西。还在慢慢更新中，欢迎常来看看。"
     ],
     "email": "",
-    "socials": [
-      {
-        "label": "GitHub",
-        "url": "https://github.com/LuckyPotion"
-      }
-    ]
+    "socials": []
   },
   "works": [
     {
@@ -29,12 +24,6 @@
       "meta": "Java · Minecraft Mod · 2026",
       "summary": "《神秘复苏》题材的 Minecraft Mod，代码已经开源在 GitHub 上。",
       "link": "https://github.com/LuckyPotion/smfs-open"
-    },
-    {
-      "title": "LuckyPotion 的小站",
-      "meta": "HTML · 2026",
-      "summary": "你现在看到的这个极简粉色博客，代码和内容都在 GitHub 上。",
-      "link": "https://github.com/LuckyPotion/lucky-space"
     }
   ],
   "comments": {
