@@ -1,50 +1,40 @@
 {
   "brand": {
-    "name": "浮屿"
+    "name": "LuckyPotion"
   },
   "profile": {
-    "name": "你的名字",
-    "role": "独立开发者 · 设计师 · 写作者",
+    "name": "LuckyPotion",
+    "role": "一个喜欢记录和折腾的女生",
     "bio": [
-      "你好，这里是「浮屿」，我的个人博客。我在这里记录做过的东西、想明白的事，还有一些没想明白的碎片。",
-      "白天写界面和代码，晚上写点字、拍点照片。相信好的产品既需要清晰的逻辑，也可以有一点让人会心一笑的温度。"
+      "你好呀，我是 LuckyPotion，一个喜欢记录、也喜欢折腾点小东西的女生。",
+      "这里是我的个人小站：介绍一下自己，放一些作品，偶尔写点东西。还在慢慢更新中，欢迎常来看看。"
     ],
-    "email": "hello@example.com",
+    "email": "",
     "socials": [
       {
         "label": "GitHub",
-        "url": "https://github.com/"
-      },
-      {
-        "label": "小红书",
-        "url": "https://www.xiaohongshu.com/"
+        "url": "https://github.com/LuckyPotion"
       }
     ]
   },
   "works": [
     {
-      "title": "山野气象站",
-      "meta": "产品设计 · 2026",
-      "summary": "一套给徒步与露营爱好者的轻量天气看板——把风速、降水和体感温度，翻译成「今天适不适合上山」。",
-      "link": ""
+      "title": "OpenMoon",
+      "meta": "Java · 2026",
+      "summary": "Moons 的源代码，一个用 Java 写的开源项目。",
+      "link": "https://github.com/LuckyPotion/OpenMoon"
     },
     {
-      "title": "纸间 · 阅读笔记",
-      "meta": "产品设计 · 2025",
-      "summary": "一款反社交的阅读记录工具：不追求连续打卡，只帮你把一本书里真正击中你的那几页留下来。",
-      "link": ""
+      "title": "神秘复苏 Mod",
+      "meta": "Java · Minecraft Mod · 2026",
+      "summary": "《神秘复苏》题材的 Minecraft Mod，代码已经开源在 GitHub 上。",
+      "link": "https://github.com/LuckyPotion/smfs-open"
     },
     {
-      "title": "城市散步地图",
-      "meta": "创意开发 · 2025",
-      "summary": "输入一段空闲时间，它随机生成一条不赶路的散步路线，沿途只推荐旧书店、街角树荫和好吃的面包店。",
-      "link": ""
-    },
-    {
-      "title": "字由 · TypeClub",
-      "meta": "开源工具 · 2024",
-      "summary": "给中文独立开发者的排版检查清单与浏览器插件：一键检查字重、行高、标点挤压和段落节奏。",
-      "link": "https://github.com/"
+      "title": "LuckyPotion 的小站",
+      "meta": "HTML · 2026",
+      "summary": "你现在看到的这个极简粉色博客，代码和内容都在 GitHub 上。",
+      "link": "https://github.com/LuckyPotion/lucky-space"
     }
   ],
   "comments": {

@@ -1,6 +1,6 @@
-# 浮屿 · 极简粉色个人博客
+# LuckyPotion 的小站 · 极简粉色个人博客
 
-一个可以直接部署到 **GitHub Pages** 的个人博客，只有三个界面：
+一个可以直接部署到 **GitHub Pages** 的个人小站，只有三个界面：
 
 - **介绍**：头像不需要，名字、身份、几段简介和联系方式
 - **作品**：干净的双列作品卡片（手机单列），标题、年份/类型、简介、可选链接
@@ -29,8 +29,8 @@ new-chat/
 
 博客已经上线：
 
-- 仓库：<https://github.com/LuckyPotion/fuyu>（公开）
-- 线上地址：<https://luckypotion.github.io/fuyu/>
+- 仓库：<https://github.com/LuckyPotion/lucky-space>（公开）
+- 线上地址：<https://luckypotion.github.io/lucky-space/>
 - Pages 设置：`main` 分支 / `/(root)`，由 GitHub Pages 自动构建
 
 以后更新只需要在项目目录提交并推送：
@@ -60,15 +60,15 @@ git push
 
 ```json
 {
-  "brand": { "name": "浮屿" },
+  "brand": { "name": "LuckyPotion" },
   "profile": {
-    "name": "你的名字",
-    "role": "独立开发者 · 设计师 · 写作者",
+    "name": "LuckyPotion",
+    "role": "一个喜欢记录和折腾的女生",
     "bio": [
       "第一段介绍。",
       "第二段介绍。"
     ],
-    "email": "hello@example.com",
+    "email": "",
     "socials": [
       { "label": "GitHub", "url": "https://github.com/LuckyPotion" }
     ]
@@ -148,7 +148,7 @@ git push
 
 ### 开启公开留言：Giscus
 
-1. 确认仓库是公开的，并在仓库 **Settings → Features** 勾选 **Discussions**
+1. 仓库已经开启 Discussions（如果换了新仓库，在 **Settings → Features** 勾选 **Discussions**）
 2. 打开 <https://github.com/apps/giscus>，点 **Install**，授权给博客仓库
 3. 打开 <https://giscus.app/zh-CN>：
    - 仓库填入 `你的用户名/仓库名`
@@ -180,7 +180,7 @@ git push
 [
   {
     "id": "p1",
-    "title": "你好，数字花园",
+    "title": "你好呀，这里是 LuckyPotion 的小站",
     "date": "2026-12-18",
     "content": "第一段。\n\n第二段。"
   }
