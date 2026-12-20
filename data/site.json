@@ -3,29 +3,13 @@
     "name": "LuckyPotion"
   },
   "profile": {
-    "name": "LuckyPotion",
-    "role": "一个喜欢记录和折腾的女生",
-    "bio": [
-      "你好呀，我是 LuckyPotion，一个喜欢记录、也喜欢折腾点小东西的女生。",
-      "这里是我的个人小站：介绍一下自己，放一些作品，偶尔写点东西。还在慢慢更新中，欢迎常来看看。"
-    ],
+    "name": "",
+    "role": "",
+    "bio": [],
     "email": "",
     "socials": []
   },
-  "works": [
-    {
-      "title": "OpenMoon",
-      "meta": "Java · 2026",
-      "summary": "Moons 的源代码，一个用 Java 写的开源项目。",
-      "link": "https://github.com/LuckyPotion/OpenMoon"
-    },
-    {
-      "title": "神秘复苏 Mod",
-      "meta": "Java · Minecraft Mod · 2026",
-      "summary": "《神秘复苏》题材的 Minecraft Mod，代码已经开源在 GitHub 上。",
-      "link": "https://github.com/LuckyPotion/smfs-open"
-    }
-  ],
+  "works": [],
   "comments": {
     "provider": "local",
     "repo": "",
