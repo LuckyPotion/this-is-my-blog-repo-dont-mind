@@ -4,23 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#fff5f8">
-  <title>LuckyPotion 的小站</title>
-  <meta name="description" id="metaDescription" content="LuckyPotion 的个人小站：介绍、作品与日常发帖。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23d94673'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#fff4f9">
+  <title>LuckyPotion 🍀 的小站</title>
+  <meta name="description" id="metaDescription" content="LuckyPotion 🍀 的个人小站：介绍、作品与日常发帖。">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <style>
+@font-face {
+  font-family: "ZCOOL KuaiLe";
+  src: url("assets/zcool-kuaile.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --bg: #fff5f8;
+  --bg: #fff7fb;
   --surface: #ffffff;
-  --ink: #33252a;
-  --body: #4a383e;
-  --muted: #94747f;
-  --line: #f2d6e0;
-  --pink: #d94673;
-  --pink-dark: #bd355e;
-  --pink-soft: #ffe4ed;
-  --field: #fffafa;
-  --radius: 14px;
+  --ink: #4a2a3a;
+  --body: #614051;
+  --muted: #b1879a;
+  --line: #ffd3e3;
+  --pink: #ff86ae;
+  --pink-deep: #ff5f93;
+  --peach: #ff9f8f;
+  --pink-soft: #ffe8f1;
+  --pink-mist: #fff2f7;
+  --field: #fffbfd;
+  --glow: rgba(255, 132, 171, .26);
+  --glow-peach: rgba(255, 159, 143, .18);
+  --radius: 20px;
+  --font-cute: "ZCOOL KuaiLe", "YouYuan", "幼圆", "Comic Sans MS", "Microsoft YaHei", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -30,82 +45,196 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  background:
+    radial-gradient(circle at 10% 6%, rgba(255, 181, 205, .36), transparent 34%),
+    radial-gradient(circle at 92% 22%, rgba(255, 172, 156, .22), transparent 32%),
+    radial-gradient(circle at 50% 104%, rgba(255, 194, 214, .30), transparent 42%),
+    var(--bg);
+  color: var(--body);
+  font-family: var(--font-cute);
   font-size: 16px;
-  line-height: 1.8;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: .015em;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--pink); text-decoration: none; }
-a:hover { color: var(--pink-dark); }
+a { color: var(--pink-deep); text-decoration: none; }
+a:hover { color: #ff7b68; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
-:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
 
 .wrap { width: min(100% - 40px, 760px); margin: 0 auto; }
 
 /* ===== 顶部 ===== */
-.site-header { border-bottom: 1px solid var(--line); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
-.site-name { color: var(--ink); font-size: 19px; font-weight: 700; letter-spacing: .01em; }
-.site-name:hover { color: var(--ink); }
+.site-header {
+  border-bottom: 1px solid rgba(255, 196, 216, .72);
+  background: rgba(255, 250, 253, .78);
+  box-shadow: 0 10px 30px rgba(255, 164, 194, .12);
+  backdrop-filter: blur(8px);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px; }
+.site-name {
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: .02em;
+  color: var(--pink-deep);
+  text-shadow: 0 2px 12px rgba(255, 126, 164, .24);
+}
+.site-name:hover { color: #ff7a66; text-shadow: 0 2px 16px rgba(255, 126, 164, .36); }
 .nav { display: flex; gap: 6px; }
-.nav a { color: var(--muted); padding: 6px 13px; border-radius: 999px; font-size: 14.5px; }
-.nav a:hover { color: var(--ink); }
-.nav a.active { color: var(--pink-dark); background: var(--pink-soft); font-weight: 600; }
+.nav a {
+  color: var(--muted);
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-size: 15px;
+  border: 1px solid transparent;
+  transition: color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.nav a:hover { color: var(--pink-deep); background: rgba(255, 235, 243, .7); }
+.nav a.active {
+  color: var(--pink-deep);
+  background: linear-gradient(180deg, #fff3f8, #ffe4ef);
+  border-color: rgba(255, 166, 195, .55);
+  box-shadow: 0 0 0 3px rgba(255, 190, 211, .20), 0 6px 16px rgba(255, 134, 174, .20);
+}
 
 /* ===== 页面 ===== */
 main { flex: 1; padding: 46px 0 68px; }
 .page { max-width: 720px; }
-h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; letter-spacing: -.01em; }
+h1 {
+  font-size: 32px;
+  line-height: 1.35;
+  font-weight: 400;
+  margin: 0 0 10px;
+  letter-spacing: .02em;
+  color: var(--pink-deep);
+  text-shadow: 0 2px 16px rgba(255, 132, 171, .25);
+}
 .lead { color: var(--muted); margin: 0 0 28px; font-size: 15.5px; }
 .page-head { margin-bottom: 28px; }
 .page-head .lead { margin-bottom: 0; }
 .empty { color: var(--muted); font-size: 14.5px; margin: 0; }
 
 /* ===== 介绍 ===== */
-.about-role { color: var(--pink); font-size: 15px; margin: 0 0 28px; }
+.about-role { color: var(--pink-deep); font-size: 15px; margin: 0 0 28px; }
 .prose p { margin: 0 0 16px; color: var(--body); font-size: 16.5px; line-height: 1.95; }
 .prose p:last-child { margin-bottom: 0; }
-.contact { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; font-size: 15px; }
+.contact {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 22px;
+  font-size: 15px;
+}
 .contact-label { color: var(--muted); }
-.contact a { color: var(--ink); text-decoration: underline; text-decoration-color: #e7b8c8; text-underline-offset: 4px; }
-.contact a:hover { color: var(--pink-dark); text-decoration-color: currentColor; }
+.contact a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #ffb3ca;
+  text-underline-offset: 4px;
+}
+.contact a:hover { color: var(--pink-deep); text-decoration-color: currentColor; }
 
 /* ===== 作品 ===== */
 .works-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.work { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-.work-title { font-size: 17px; line-height: 1.45; font-weight: 650; margin: 0 0 4px; }
-.work-meta { font-size: 13px; color: var(--pink); margin: 0 0 12px; }
+.work {
+  background: linear-gradient(180deg, #ffffff, #fff9fc);
+  border: 1px solid rgba(255, 148, 184, .38);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .88) inset, 0 10px 30px rgba(255, 132, 171, .15), 0 0 26px var(--glow-peach);
+}
+.work-title { font-size: 18px; line-height: 1.45; font-weight: 400; margin: 0 0 4px; color: var(--ink); }
+.work-meta { font-size: 13px; color: var(--pink-deep); margin: 0 0 12px; }
 .work-summary { font-size: 14.5px; line-height: 1.75; color: var(--body); margin: 0; }
 .work-link { display: inline-block; margin-top: 14px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ===== 发帖 ===== */
-.post-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 38px; }
+.post-panel {
+  background: linear-gradient(180deg, #ffffff, #fff9fc);
+  border: 1px solid rgba(255, 148, 184, .38);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 38px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .88) inset, 0 10px 30px rgba(255, 132, 171, .15), 0 0 26px var(--glow-peach);
+}
 .field { margin-bottom: 14px; }
 .field:last-child { margin-bottom: 0; }
 .field label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
 .input, .textarea {
-  display: block; width: 100%; background: var(--field); border: 1px solid var(--line); border-radius: 9px;
-  padding: 10px 12px; line-height: 1.7; outline: none;
+  display: block;
+  width: 100%;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 13px;
+  line-height: 1.7;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 196, 216, .14), 0 4px 14px rgba(255, 132, 171, .06);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
 }
-.input:focus, .textarea:focus { border-color: var(--pink); background: #fff; }
+.input::placeholder, .textarea::placeholder { color: #cfafbe; }
+.input:focus, .textarea:focus {
+  border-color: var(--pink);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 134, 174, .16), 0 0 18px rgba(255, 134, 174, .22);
+}
 .textarea { min-height: 132px; resize: vertical; }
 .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
-.btn { background: var(--pink); color: #fff; border: 0; border-radius: 9px; padding: 9px 20px; font-size: 15px; font-weight: 600; line-height: 1.5; }
-.btn:hover { background: var(--pink-dark); color: #fff; }
-.btn:disabled { opacity: .6; }
-.btn-sm { padding: 7px 14px; font-size: 14px; }
-.btn-ghost { background: var(--pink-soft); color: var(--pink-dark); }
-.btn-ghost:hover { background: #ffd5e2; color: var(--pink-dark); }
-.text-btn { background: none; border: 0; padding: 0; color: var(--muted); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; line-height: 1.6; }
-.text-btn:hover { color: var(--pink-dark); }
+.btn {
+  background: linear-gradient(135deg, #ff7faa 0%, #ff6493 58%, #ff927f 100%);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 22px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  box-shadow: 0 8px 22px rgba(255, 108, 145, .30), 0 0 18px rgba(255, 159, 143, .20);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.btn:hover { color: #fff; filter: brightness(1.03); transform: translateY(-1px); box-shadow: 0 10px 26px rgba(255, 108, 145, .36), 0 0 22px rgba(255, 159, 143, .26); }
+.btn:disabled { opacity: .6; transform: none; }
+.btn-sm { padding: 7px 15px; font-size: 14px; }
+.btn-ghost {
+  background: linear-gradient(180deg, #fff5f9, #ffe6f0);
+  color: var(--pink-deep);
+  border: 1px solid rgba(255, 166, 195, .52);
+  box-shadow: 0 0 0 3px rgba(255, 196, 216, .16), 0 5px 14px rgba(255, 134, 174, .14);
+}
+.btn-ghost:hover { background: linear-gradient(180deg, #fff0f6, #ffdce9); color: var(--pink-deep); }
+.text-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  line-height: 1.6;
+}
+.text-btn:hover { color: var(--pink-deep); }
 .status { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
-.status.error { color: #b3263f; }
-.status.ok { color: #2c7a52; }
+.status.error { color: #d63d66; }
+.status.ok { color: #229a6c; }
 
+.post-owner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.owner-signed { font-size: 14px; color: var(--pink-deep); }
+.owner-title { font-size: 20px; font-weight: 400; color: var(--ink); margin: 0 0 6px; }
+.owner-note { font-size: 14.5px; color: var(--body); margin: 0 0 16px; line-height: 1.8; }
 .gh-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .gh-box[hidden] { display: none; }
 .gh-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -113,18 +242,25 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
 .gh-help { font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
 .hint { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; }
 
-.posts-title { font-size: 17px; font-weight: 650; margin: 0 0 14px; }
-.post { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 14px; }
+.posts-title { font-size: 19px; font-weight: 400; margin: 0 0 14px; color: var(--ink); }
+.post {
+  background: linear-gradient(180deg, #ffffff, #fff9fc);
+  border: 1px solid rgba(255, 148, 184, .38);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .88) inset, 0 10px 30px rgba(255, 132, 171, .14), 0 0 24px var(--glow-peach);
+}
 .post:last-child { margin-bottom: 0; }
 .post-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-.post-title { font-size: 18px; line-height: 1.5; font-weight: 650; margin: 0; word-break: break-word; }
+.post-title { font-size: 19px; line-height: 1.5; font-weight: 400; margin: 0; word-break: break-word; color: var(--ink); }
 .post-delete { flex: 0 0 auto; margin-top: 4px; }
 .post-date { font-size: 13px; color: var(--muted); margin: 2px 0 14px; }
 .post-body { white-space: pre-wrap; word-break: break-word; color: var(--body); font-size: 15.5px; line-height: 1.9; }
 
 /* ===== 留言 ===== */
 .comments { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
-.comments-title { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 0 12px; }
+.comments-title { font-size: 15px; font-weight: 400; color: var(--ink); margin: 0 0 12px; }
 .comment-list { display: grid; gap: 10px; margin-bottom: 14px; }
 .comment { font-size: 14.5px; line-height: 1.75; color: var(--body); }
 .comment-meta { color: var(--muted); font-size: 12.5px; margin-right: 10px; }
@@ -135,18 +271,25 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
 .comment-note { color: var(--muted); font-size: 12.5px; margin: 9px 0 0; }
 
 /* ===== 页脚 ===== */
-.site-footer { border-top: 1px solid var(--line); padding: 20px 0 26px; color: var(--muted); font-size: 13px; text-align: center; }
+.site-footer {
+  border-top: 1px solid rgba(255, 196, 216, .72);
+  padding: 20px 0 26px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  box-shadow: 0 -10px 30px rgba(255, 164, 194, .08);
+}
 .site-footer p { margin: 0; }
 
 /* ===== 手机 ===== */
 @media (max-width: 640px) {
   .wrap { width: min(100% - 32px, 760px); }
-  .header-inner { min-height: 60px; gap: 8px; }
-  .site-name { font-size: 17px; }
+  .header-inner { min-height: 62px; gap: 8px; }
+  .site-name { font-size: 19px; }
   .nav { gap: 2px; }
   .nav a { padding: 5px 10px; font-size: 13.5px; }
   main { padding: 32px 0 48px; }
-  h1 { font-size: 26px; }
+  h1 { font-size: 27px; }
   .lead { font-size: 14.5px; margin-bottom: 24px; }
   .prose p { font-size: 16px; line-height: 1.9; }
   .contact { margin-top: 30px; gap: 8px 16px; font-size: 14.5px; }
@@ -162,7 +305,7 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="site-name" href="#/" id="siteName">LuckyPotion</a>
+      <a class="site-name" href="#/" id="siteName">LuckyPotion 🍀</a>
       <nav class="nav" aria-label="主导航">
         <a href="#/" data-nav="about">介绍</a>
         <a href="#/works" data-nav="works">作品</a>
@@ -174,13 +317,13 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
   <main id="app" class="wrap"></main>
 
   <footer class="site-footer">
-    <div class="wrap"><p id="footerText">© 2026 LuckyPotion</p></div>
+    <div class="wrap"><p id="footerText">© 2026 LuckyPotion 🍀</p></div>
   </footer>
 
   <script>
     const DEFAULT_SITE = {
   "brand": {
-    "name": "LuckyPotion"
+    "name": "LuckyPotion 🍀"
   },
   "profile": {
     "name": "",
@@ -205,6 +348,9 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
   'use strict';
 
   const GH_API = 'https://api.github.com';
+  const BLOG_REPO = 'LuckyPotion/this-is-my-blog-repo-dont-mind';
+  const BLOG_BRANCH = 'main';
+  const OWNER_LOGIN = 'LuckyPotion';
   const KEYS = {
     gh: 'pinkblog_gh_v1',
     posts: 'pinkblog_posts_v1',
@@ -287,7 +433,7 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
   /* ===== 数据整理 ===== */
   function normalizeSite(raw) {
     const base = {
-      brand: { name: 'LuckyPotion' },
+      brand: { name: 'LuckyPotion 🍀' },
       profile: { name: '', role: '', bio: [], email: '', socials: [] },
       works: [],
       comments: { provider: 'local', repo: '', repoId: '', category: 'General', categoryId: '' }
@@ -448,11 +594,26 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
   }
 
   async function testGitHub(cfg) {
+    let me;
     try {
-      await ghRequest(cfg, 'GET', `/repos/${cfg.repo}`);
+      me = await ghRequest(cfg, 'GET', '/user');
     } catch (err) {
-      if (err.status === 404) throw new Error('找不到仓库，请检查 owner/repo 是否填写正确');
+      if (err.status === 401) throw new Error('Token 无效或已过期，请重新生成');
       throw err;
+    }
+    const login = String((me && me.login) || '');
+    if (login.toLowerCase() !== OWNER_LOGIN.toLowerCase()) {
+      throw new Error('这个 GitHub 账号不是站长 LuckyPotion，只有站长本人可以登录发帖');
+    }
+    let repo;
+    try {
+      repo = await ghRequest(cfg, 'GET', `/repos/${cfg.repo}`);
+    } catch (err) {
+      if (err.status === 404) throw new Error('找不到博客仓库，请检查 Token 是否有这个仓库的权限');
+      throw err;
+    }
+    if (!repo || !repo.permissions || !repo.permissions.push) {
+      throw new Error('这个 GitHub 账号没有博客仓库的写入权限');
     }
     try {
       await ghRequest(cfg, 'GET', `/repos/${cfg.repo}/branches/${encodeURIComponent(cfg.branch)}`);
@@ -464,11 +625,9 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
 
   function sanitizeGh(raw) {
     if (!raw || typeof raw !== 'object') return null;
-    const repo = String(raw.repo || '').trim();
-    const branch = String(raw.branch || 'main').trim() || 'main';
     const token = String(raw.token || '').trim();
-    if (!/^[^/\s]+\/[^/\s]+$/.test(repo) || !token) return null;
-    return { repo, branch, token };
+    if (!token) return null;
+    return { repo: BLOG_REPO, branch: BLOG_BRANCH, token };
   }
 
   /* ===== 读取数据 ===== */
@@ -509,13 +668,6 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
 
     state.site = normalizeSite(siteRaw || DEFAULT_SITE);
     state.posts = postsLoaded ? normalizePosts(postsRaw) : normalizePosts(DEFAULT_POSTS);
-
-    if (!state.gh) {
-      const local = readStore(KEYS.posts);
-      if (Array.isArray(local)) {
-        state.posts = normalizePosts(local).map(p => Object.assign({}, p, { _local: true }));
-      }
-    }
   }
 
   /* ===== 路由与渲染 ===== */
@@ -527,7 +679,7 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
 
   function render() {
     const site = state.site || normalizeSite(DEFAULT_SITE);
-    const brand = site.brand.name || 'LuckyPotion';
+    const brand = site.brand.name || 'LuckyPotion 🍀';
 
     document.title = state.route === 'works'
       ? `作品 · ${brand}`
@@ -612,55 +764,55 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
     const connected = !!state.gh;
     const fs = state.formStatus || { text: '', type: '' };
     const gs = state.ghStatus || { text: '', type: '' };
-    const gh = state.gh || { repo: '', branch: 'main', token: '' };
+    const gh = state.gh || { token: '' };
+    const c = (state.site && state.site.comments) || {};
+    const sharedReplies = c.provider === 'giscus' && c.repo && c.repoId && c.categoryId;
+
+    const ownerPanel = `<div class="post-panel owner-panel">
+      <h2 class="owner-title">站长登录</h2>
+      <p class="owner-note">只有 LuckyPotion 本人可以发帖。用 GitHub 账号登录后就能发布和删除文章，其他人只能${sharedReplies ? '看和回复' : '看'}。</p>
+      <form id="ownerLoginForm" novalidate>
+        <div class="field">
+          <label for="ghToken">GitHub 登录 Token</label>
+          <input class="input" id="ghToken" type="password" value="${esc(gh.token || '')}" placeholder="github_pat_..." autocomplete="new-password" spellcheck="false">
+        </div>
+        <div class="gh-actions">
+          <button class="btn" id="ghSave" type="submit">用 GitHub 登录</button>
+          <a class="gh-help" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">去 GitHub 获取 Token</a>
+        </div>
+      </form>
+      <p class="status ${gs.type || ''}" id="ghStatus" ${gs.text ? '' : 'hidden'}>${esc(gs.text || '')}</p>
+      <p class="hint">Token 只保存在当前浏览器，不会公开。登录后文章会直接发到线上博客，约 1 分钟后更新。</p>
+    </div>`;
+
+    const composer = `<div class="post-panel">
+      <div class="post-owner">
+        <span class="owner-signed">已登录：GitHub · ${esc(OWNER_LOGIN)}</span>
+        <button class="text-btn" id="ghClear" type="button">退出登录</button>
+      </div>
+      <form id="postForm" novalidate>
+        <div class="field">
+          <label for="postTitle">标题</label>
+          <input class="input" id="postTitle" name="title" maxlength="80" placeholder="写个标题" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="postContent">正文</label>
+          <textarea class="textarea" id="postContent" name="content" placeholder="写点什么…"></textarea>
+        </div>
+        <div class="form-foot">
+          <button class="btn" id="postSubmit" type="submit" ${state.publishing ? 'disabled' : ''}>${state.publishing ? '发布中…' : '发布'}</button>
+        </div>
+        <p class="status ${fs.type || ''}" id="formStatus" ${fs.text ? '' : 'hidden'}>${esc(fs.text || '')}</p>
+      </form>
+    </div>`;
 
     return `<section class="page">
       <div class="page-head">
         <h1>发帖</h1>
-        <p class="lead">写下最近的想法；发布后会出现在下方，也可以在文章下面留言。</p>
+        <p class="lead">这里只有站长 LuckyPotion 可以发帖${sharedReplies ? '，文章下面大家都可以回复。' : '。'}</p>
       </div>
 
-      <div class="post-panel">
-        <form id="postForm" novalidate>
-          <div class="field">
-            <label for="postTitle">标题</label>
-            <input class="input" id="postTitle" name="title" maxlength="80" placeholder="写个标题" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="postContent">正文</label>
-            <textarea class="textarea" id="postContent" name="content" placeholder="写点什么…"></textarea>
-          </div>
-          <div class="form-foot">
-            <button class="btn" id="postSubmit" type="submit" ${state.publishing ? 'disabled' : ''}>${state.publishing ? '发布中…' : '发布'}</button>
-            <button class="text-btn" id="ghToggle" type="button">${connected ? `已连接 ${esc(state.gh.repo)}` : '发布到 GitHub'}</button>
-          </div>
-          <p class="status ${fs.type || ''}" id="formStatus" ${fs.text ? '' : 'hidden'}>${esc(fs.text || '')}</p>
-        </form>
-
-        <div class="gh-box" id="ghBox" hidden>
-          <div class="gh-row">
-            <div class="field">
-              <label for="ghRepo">仓库（owner/repo）</label>
-              <input class="input" id="ghRepo" value="${esc(gh.repo)}" placeholder="yourname/my-blog" autocomplete="off" spellcheck="false">
-            </div>
-            <div class="field">
-              <label for="ghBranch">分支</label>
-              <input class="input" id="ghBranch" value="${esc(gh.branch || 'main')}" placeholder="main" autocomplete="off" spellcheck="false">
-            </div>
-          </div>
-          <div class="field">
-            <label for="ghToken">Fine-grained Token（Contents：读写）</label>
-            <input class="input" id="ghToken" type="password" value="${esc(gh.token || '')}" placeholder="github_pat_..." autocomplete="new-password" spellcheck="false">
-          </div>
-          <div class="gh-actions">
-            <button class="btn btn-sm btn-ghost" id="ghSave" type="button">${connected ? '重新连接' : '连接'}</button>
-            ${connected ? '<button class="text-btn" id="ghClear" type="button">断开连接</button>' : ''}
-            <a class="gh-help" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建 Token</a>
-          </div>
-          <p class="status ${gs.type || ''}" id="ghStatus" ${gs.text ? '' : 'hidden'}>${esc(gs.text || '')}</p>
-          <p class="hint">连接后，发布的文章会写入仓库的 data/posts.json，GitHub Pages 通常会在 1 分钟内更新。Token 只保存在当前浏览器里；不连接时，文章和留言只保存在本机浏览器。</p>
-        </div>
-      </div>
+      ${connected ? composer : ownerPanel}
 
       <h2 class="posts-title">全部文章</h2>
       <div id="postsList">${renderPostsListInner()}</div>
@@ -668,7 +820,7 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
   }
 
   function renderPostsListInner() {
-    if (!state.posts.length) return '<p class="empty">还没有文章，写第一篇吧。</p>';
+    if (!state.posts.length) return '<p class="empty">还没有文章。</p>';
     return state.posts.map(renderPost).join('');
   }
 
@@ -793,6 +945,10 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
   /* ===== 发帖 ===== */
   async function handlePublish() {
     if (state.publishing) return;
+    if (!state.gh) {
+      setFormStatus('请先用站长 GitHub 账号登录', 'error');
+      return;
+    }
     const titleEl = $('#postTitle');
     const contentEl = $('#postContent');
     const btn = $('#postSubmit');
@@ -820,15 +976,7 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
     const post = { id: newId(), title, date: todayStr(), content };
 
     try {
-      if (state.gh) {
-        await publishRemote(post);
-      } else {
-        const next = [Object.assign({}, post, { _local: true })].concat(state.posts);
-        if (!writeStore(KEYS.posts, toPlain(next))) {
-          throw new Error('浏览器存储不可用，发布失败');
-        }
-        state.posts = next;
-      }
+      await publishRemote(post);
 
       state.publishing = false;
       if (titleEl) titleEl.value = '';
@@ -871,27 +1019,19 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
     if (state.deleting) return;
     const post = state.posts.find(p => p.id === id);
     if (!post) return;
-    if (!state.gh && !post._local) return;
+    if (!state.gh) return;
     if (!window.confirm(`确定删除《${post.title}》吗？`)) return;
 
     state.deleting = id;
     try {
-      if (state.gh) {
-        const cfg = state.gh;
-        const remote = await ghGetFile(cfg, 'data/posts.json');
-        let base = remote && Array.isArray(remote.data) ? normalizePosts(remote.data) : toPlain(state.posts);
-        base = base.filter(p => p.id !== id);
-        if (remote) {
-          await ghPutFile(cfg, 'data/posts.json', JSON.stringify(base, null, 2) + '\n', 'delete post: ' + post.title, remote.sha);
-        }
-        state.posts = base;
-      } else {
-        const next = state.posts.filter(p => p.id !== id);
-        if (!writeStore(KEYS.posts, toPlain(next))) {
-          throw new Error('浏览器存储不可用，删除失败');
-        }
-        state.posts = next;
+      const cfg = state.gh;
+      const remote = await ghGetFile(cfg, 'data/posts.json');
+      let base = remote && Array.isArray(remote.data) ? normalizePosts(remote.data) : toPlain(state.posts);
+      base = base.filter(p => p.id !== id);
+      if (remote) {
+        await ghPutFile(cfg, 'data/posts.json', JSON.stringify(base, null, 2) + '\n', 'delete post: ' + post.title, remote.sha);
       }
+      state.posts = base;
       setFormStatus('已删除。', 'ok');
       refreshPostsList();
     } catch (err) {
@@ -904,58 +1044,34 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
   /* ===== GitHub 连接 ===== */
   async function connectGitHub(btn) {
     if (btn.disabled) return;
-    const repoRaw = String(($('#ghRepo') || {}).value || '').trim()
-      .replace(/^https?:\/\/github\.com\//i, '')
-      .replace(/\.git$/i, '')
-      .replace(/^\/+|\/+$/g, '');
-    const parts = repoRaw.split('/').filter(Boolean);
-    const branch = String(($('#ghBranch') || {}).value || '').trim() || 'main';
     const token = String(($('#ghToken') || {}).value || '').trim();
 
-    if (parts.length !== 2) {
-      setGhStatus('仓库格式应为 owner/repo，例如 yourname/my-blog', 'error');
-      return;
-    }
-    if (/\s/.test(branch)) {
-      setGhStatus('分支名不能包含空格', 'error');
-      return;
-    }
     if (!token) {
-      setGhStatus('请填写 GitHub Token', 'error');
+      setGhStatus('请填写 GitHub 登录 Token', 'error');
       return;
     }
 
-    const cfg = { repo: parts[0] + '/' + parts[1], branch, token };
-    setGhStatus('正在检查仓库和分支…', '');
+    const cfg = { repo: BLOG_REPO, branch: BLOG_BRANCH, token };
+    setGhStatus('正在验证 GitHub 账号…', '');
     btn.disabled = true;
     const oldLabel = btn.textContent;
-    btn.textContent = '连接中…';
+    btn.textContent = '登录中…';
 
     try {
       await testGitHub(cfg);
       const remote = await ghGetFile(cfg, 'data/posts.json');
       const hadRemote = !!(remote && Array.isArray(remote.data));
-      let merged = hadRemote ? normalizePosts(remote.data) : [];
-
-      const localOnly = state.posts.filter(p => p._local).map(stripLocal);
-      if (localOnly.length) {
-        const ids = new Set(merged.map(p => p.id));
-        const additions = localOnly.filter(p => !ids.has(p.id));
-        if (additions.length) {
-          merged = additions.concat(merged);
-          await ghPutFile(cfg, 'data/posts.json', JSON.stringify(merged, null, 2) + '\n', 'sync local posts', remote ? remote.sha : null);
-        }
-      }
+      const merged = hadRemote ? normalizePosts(remote.data) : state.posts;
 
       state.gh = cfg;
       writeStore(KEYS.gh, cfg);
       removeStore(KEYS.posts);
-      if (hadRemote || merged.length) state.posts = merged;
-      state.formStatus = { text: '已连接 GitHub，发布后会同步到线上。', type: 'ok' };
+      state.posts = merged;
+      state.formStatus = { text: '', type: '' };
       state.ghStatus = { text: '', type: '' };
       render();
     } catch (err) {
-      setGhStatus((err && err.message) || '连接失败，请稍后重试', 'error');
+      setGhStatus((err && err.message) || '登录失败，请稍后重试', 'error');
       btn.disabled = false;
       btn.textContent = oldLabel;
     }
@@ -965,7 +1081,7 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
     state.gh = null;
     removeStore(KEYS.gh);
     state.ghStatus = { text: '', type: '' };
-    state.formStatus = { text: '已断开 GitHub，回到本地模式。', type: '' };
+    state.formStatus = { text: '', type: '' };
     render();
   }
 
@@ -974,16 +1090,6 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
     const btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
 
-    if (btn.id === 'ghToggle') {
-      const box = $('#ghBox');
-      if (!box) return;
-      box.hidden = !box.hidden;
-      if (!box.hidden) {
-        const repo = $('#ghRepo');
-        if (repo && !repo.value) repo.focus();
-      }
-      return;
-    }
     if (btn.id === 'ghSave') {
       e.preventDefault();
       connectGitHub(btn);
@@ -1002,6 +1108,12 @@ h1 { font-size: 30px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; let
 
   function handleSubmit(e) {
     const form = e.target;
+    if (form && form.id === 'ownerLoginForm') {
+      e.preventDefault();
+      const btn = $('#ghSave');
+      if (btn) connectGitHub(btn);
+      return;
+    }
     if (form && form.id === 'postForm') {
       e.preventDefault();
       handlePublish();
