@@ -2328,6 +2328,25 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     });
   }
 
+  function setSelectedBig(editor, makeBig) {
+    restoreEditorRange(editor);
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    const range = sel.getRangeAt(0);
+    if (!editor.contains(range.commonAncestorContainer) || range.collapsed) return;
+    if (makeBig) {
+      document.execCommand('styleWithCSS', false, false);
+      document.execCommand('fontSize', false, '6');
+      normalizeEditorInline(editor);
+      return;
+    }
+    Array.from(editor.querySelectorAll('.rt-big')).forEach(el => {
+      let hit = false;
+      try { hit = range.intersectsNode(el); } catch (e) { hit = false; }
+      if (hit) el.classList.remove('rt-big');
+    });
+  }
+
   function applyRichCommand(cmd, value) {
     const editor = document.getElementById('postContent');
     if (!editor) return;
@@ -2337,11 +2356,9 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       if (cmd === 'bold' || cmd === 'underline') {
         document.execCommand(cmd, false, null);
       } else if (cmd === 'big') {
-        document.execCommand('fontSize', false, '6');
-        normalizeEditorInline(editor);
+        setSelectedBig(editor, true);
       } else if (cmd === 'normal') {
-        document.execCommand('fontSize', false, '3');
-        normalizeEditorInline(editor);
+        setSelectedBig(editor, false);
       } else if (cmd === 'color') {
         document.execCommand('styleWithCSS', false, true);
         document.execCommand('foreColor', false, value || RICH_COLORS[1].value);
