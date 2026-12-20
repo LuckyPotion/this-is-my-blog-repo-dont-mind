@@ -10,6 +10,16 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var v = JSON.parse(localStorage.getItem('pinkblog_bg_mode_v1') || 'null');
+        document.documentElement.dataset.bg = v === 'special' ? 'special' : 'pure';
+      } catch (e) {
+        document.documentElement.dataset.bg = 'pure';
+      }
+    })();
+  </script>
   <style>
 @font-face {
   font-family: "ZCOOL KuaiLe";
@@ -67,7 +77,7 @@ button:disabled { cursor: default; }
 
 .wrap { width: min(100% - 40px, 760px); margin: 0 auto; }
 
-/* ===== 泡在粉桃色酒液里的流光背景 ===== */
+/* ===== 纯背景：很浅的粉桃色流光 ===== */
 .wine-bg {
   position: fixed;
   inset: 0;
@@ -75,16 +85,17 @@ button:disabled { cursor: default; }
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 14% 8%, rgba(255, 158, 194, .46), transparent 42%),
-    radial-gradient(ellipse at 88% 14%, rgba(255, 198, 172, .40), transparent 40%),
-    radial-gradient(ellipse at 48% 102%, rgba(255, 131, 174, .40), transparent 50%),
-    linear-gradient(155deg, #fff4f9 0%, #ffe4ef 34%, #ffd7e6 60%, #ffedf2 100%);
+    radial-gradient(ellipse at 12% 6%, rgba(255, 181, 205, .30), transparent 42%),
+    radial-gradient(ellipse at 90% 18%, rgba(255, 172, 156, .20), transparent 40%),
+    radial-gradient(ellipse at 48% 104%, rgba(255, 194, 214, .26), transparent 50%),
+    linear-gradient(155deg, #fffafd 0%, #fff4f9 38%, #fff1f7 64%, #fff8fb 100%);
+  transition: opacity .55s ease, visibility 0s linear 0s;
 }
 .wine-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 45%, transparent 44%, rgba(255, 118, 160, .13) 100%);
+  background: radial-gradient(ellipse at 50% 45%, transparent 46%, rgba(255, 163, 196, .07) 100%);
 }
 .wine-orb {
   position: absolute;
@@ -98,7 +109,7 @@ button:disabled { cursor: default; }
   height: 58vmax;
   left: -24vmax;
   top: -26vmax;
-  background: radial-gradient(circle at 40% 42%, rgba(255, 113, 165, .56) 0%, rgba(255, 151, 190, .32) 42%, rgba(255, 186, 208, 0) 70%);
+  background: radial-gradient(circle at 40% 42%, rgba(255, 178, 204, .34) 0%, rgba(255, 205, 223, .18) 42%, rgba(255, 224, 235, 0) 70%);
   animation: wine-orb-1 24s ease-in-out infinite alternate;
 }
 .wine-orb-2 {
@@ -106,7 +117,7 @@ button:disabled { cursor: default; }
   height: 54vmax;
   right: -22vmax;
   bottom: -26vmax;
-  background: radial-gradient(circle at 46% 44%, rgba(255, 163, 134, .45) 0%, rgba(255, 200, 180, .25) 44%, rgba(255, 218, 205, 0) 72%);
+  background: radial-gradient(circle at 46% 44%, rgba(255, 186, 168, .26) 0%, rgba(255, 214, 198, .14) 44%, rgba(255, 232, 222, 0) 72%);
   animation: wine-orb-2 28s ease-in-out infinite alternate;
 }
 .wine-orb-3 {
@@ -114,7 +125,7 @@ button:disabled { cursor: default; }
   height: 44vmax;
   left: 28%;
   top: 20%;
-  background: radial-gradient(circle, rgba(255, 244, 248, .68) 0%, rgba(255, 184, 210, .28) 46%, rgba(255, 184, 210, 0) 70%);
+  background: radial-gradient(circle, rgba(255, 252, 254, .52) 0%, rgba(255, 220, 233, .18) 46%, rgba(255, 220, 233, 0) 70%);
   animation: wine-orb-3 21s ease-in-out infinite alternate;
 }
 .wine-orb-4 {
@@ -122,7 +133,7 @@ button:disabled { cursor: default; }
   height: 36vmax;
   right: 2%;
   top: 2%;
-  background: radial-gradient(circle, rgba(255, 208, 224, .62) 0%, rgba(255, 139, 182, .20) 52%, rgba(255, 139, 182, 0) 72%);
+  background: radial-gradient(circle, rgba(255, 226, 236, .40) 0%, rgba(255, 191, 214, .14) 52%, rgba(255, 191, 214, 0) 72%);
   animation: wine-orb-4 19s ease-in-out infinite alternate-reverse;
 }
 .wine-swirl {
@@ -133,9 +144,9 @@ button:disabled { cursor: default; }
   height: 138vmax;
   margin: -69vmax 0 0 -69vmax;
   border-radius: 50%;
-  background: conic-gradient(from 20deg, transparent 0deg, rgba(255, 255, 255, .32) 38deg, transparent 92deg, rgba(255, 128, 174, .20) 142deg, transparent 205deg, rgba(255, 212, 188, .24) 260deg, transparent 318deg, rgba(255, 255, 255, .18) 350deg, transparent 360deg);
+  background: conic-gradient(from 20deg, transparent 0deg, rgba(255, 255, 255, .30) 38deg, transparent 92deg, rgba(255, 181, 205, .15) 142deg, transparent 205deg, rgba(255, 218, 202, .18) 260deg, transparent 318deg, rgba(255, 255, 255, .16) 350deg, transparent 360deg);
   filter: blur(44px);
-  opacity: .58;
+  opacity: .52;
   will-change: transform;
   animation: wine-swirl 52s linear infinite;
 }
@@ -149,7 +160,7 @@ button:disabled { cursor: default; }
   mix-blend-mode: screen;
   pointer-events: none;
   will-change: transform, opacity;
-  background: linear-gradient(100deg, transparent 12%, rgba(255, 255, 255, .28) 34%, rgba(255, 243, 247, .44) 46%, rgba(255, 255, 255, .10) 58%, transparent 76%);
+  background: linear-gradient(100deg, transparent 12%, rgba(255, 255, 255, .26) 34%, rgba(255, 243, 247, .40) 46%, rgba(255, 255, 255, .10) 58%, transparent 76%);
 }
 .wine-sheen-1 {
   top: 2%;
@@ -157,7 +168,7 @@ button:disabled { cursor: default; }
 }
 .wine-sheen-2 {
   top: 50%;
-  background: linear-gradient(100deg, transparent 14%, rgba(255, 234, 221, .20) 36%, rgba(255, 255, 255, .34) 48%, rgba(255, 233, 242, .12) 60%, transparent 78%);
+  background: linear-gradient(100deg, transparent 14%, rgba(255, 234, 221, .18) 36%, rgba(255, 255, 255, .32) 48%, rgba(255, 233, 242, .12) 60%, transparent 78%);
   animation: wine-sheen-2 23s ease-in-out infinite alternate;
 }
 .wine-bubbles { position: absolute; inset: 0; }
@@ -229,6 +240,73 @@ button:disabled { cursor: default; }
   50% { transform: translateY(-3px) rotate(1.4deg); }
 }
 
+/* ===== 特殊背景：两张菊里场景壁纸自动交替 ===== */
+.wallpaper-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #ffeef5;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .55s ease, visibility 0s linear .55s;
+}
+html[data-bg="special"] .wallpaper-bg {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .55s ease, visibility 0s linear 0s;
+}
+html[data-bg="special"] .wine-bg {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .55s ease, visibility 0s linear .55s;
+}
+html[data-bg="special"] .wine-orb,
+html[data-bg="special"] .wine-swirl,
+html[data-bg="special"] .wine-sheen,
+html[data-bg="special"] .wine-bubble { animation-play-state: paused; }
+.wallpaper-layer {
+  position: absolute;
+  inset: -3%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-play-state: paused;
+}
+.wallpaper-layer-1 { animation: wallpaper-a 36s ease-in-out infinite; }
+.wallpaper-layer-2 { animation: wallpaper-b 36s ease-in-out infinite; }
+html[data-bg="special"] .wallpaper-layer-1 { background-image: url("assets/wallpaper-nakano.webp"); }
+html[data-bg="special"] .wallpaper-layer-2 { background-image: url("assets/wallpaper-underwater.webp"); }
+html[data-bg="special"] .wallpaper-layer { animation-play-state: running; }
+.wallpaper-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 247, 251, .18) 0%, rgba(255, 246, 250, .04) 30%, rgba(255, 244, 249, .07) 68%, rgba(255, 247, 251, .20) 100%);
+}
+.wallpaper-veil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 230, 240, .15), transparent 62%);
+}
+@keyframes wallpaper-a {
+  0% { opacity: 1; transform: scale(1.035) translate3d(0, 0, 0); }
+  42% { opacity: 1; transform: scale(1.06) translate3d(-1.1%, -.9%, 0); }
+  50% { opacity: 0; transform: scale(1.065) translate3d(-1.3%, -1.1%, 0); }
+  92% { opacity: 0; transform: scale(1.04) translate3d(.5%, -.4%, 0); }
+  100% { opacity: 1; transform: scale(1.035) translate3d(0, 0, 0); }
+}
+@keyframes wallpaper-b {
+  0% { opacity: 0; transform: scale(1.06) translate3d(1.4%, 1.1%, 0); }
+  42% { opacity: 0; transform: scale(1.055) translate3d(1.1%, .9%, 0); }
+  50% { opacity: 1; transform: scale(1.055) translate3d(.9%, .7%, 0); }
+  92% { opacity: 1; transform: scale(1.035) translate3d(-.5%, -.4%, 0); }
+  100% { opacity: 0; transform: scale(1.06) translate3d(1.4%, 1.1%, 0); }
+}
+
 /* ===== 加载页 ===== */
 .page-loader {
   position: fixed;
@@ -291,11 +369,19 @@ button:disabled { cursor: default; }
 .site-header {
   position: relative;
   z-index: 2;
-  border-bottom: 1px solid rgba(255, 196, 216, .72);
-  background: rgba(255, 250, 253, .64);
-  box-shadow: 0 10px 30px rgba(255, 164, 194, .12);
-  backdrop-filter: blur(14px) saturate(1.06);
-  -webkit-backdrop-filter: blur(14px) saturate(1.06);
+  border-bottom: 1px solid rgba(255, 255, 255, .68);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .58) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, rgba(255, 250, 253, .72), rgba(255, 239, 246, .58));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), inset 0 -1px 0 rgba(255, 196, 216, .38), 0 10px 32px rgba(255, 150, 188, .14);
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+}
+html[data-bg="special"] .site-header {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .66) 0%, rgba(255, 255, 255, .10) 48%),
+    linear-gradient(180deg, rgba(255, 248, 252, .80), rgba(255, 236, 245, .70));
+  border-bottom-color: rgba(255, 255, 255, .72);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px; }
 .site-name {
@@ -791,6 +877,8 @@ h1 {
 span.reply-avatar { width: 26px; height: 26px; font-size: 12px; }
 .reply-main { flex: 1; min-width: 0; }
 .reply-body { white-space: pre-wrap; word-break: break-word; color: var(--body); font-size: 13.5px; line-height: 1.7; }
+.reply-actions { margin-top: 3px; }
+.reply-actions .reply-btn { font-size: 12px; }
 
 /* ===== 富文本编辑 ===== */
 .rich-field {
@@ -944,6 +1032,29 @@ body.modal-open { overflow: hidden; }
 }
 .modal-close:hover { border-color: var(--pink); }
 .modal-hint, .modal-foot-hint { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin: 4px 0 10px; }
+.modal-reply-context {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 2px 0 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 196, 216, .66);
+  background: rgba(255, 244, 249, .78);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--body);
+}
+.modal-reply-target { flex: 0 0 auto; color: var(--pink-deep); }
+.modal-reply-quote {
+  min-width: 0;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
 .modal-foot-hint { margin: 10px 0 0; text-align: center; }
 .modal-login {
   display: flex;
@@ -1025,15 +1136,23 @@ body.modal-open { overflow: hidden; }
 .site-footer {
   position: relative;
   z-index: 1;
-  border-top: 1px solid rgba(255, 196, 216, .72);
-  padding: 16px 0 24px;
+  border-top: 1px solid rgba(255, 255, 255, .66);
+  padding: 16px 0 22px;
   color: var(--muted);
   font-size: 13px;
   text-align: center;
-  background: rgba(255, 246, 250, .36);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 -10px 30px rgba(255, 164, 194, .08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .46) 0%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(180deg, rgba(255, 247, 251, .66), rgba(255, 236, 245, .56));
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .90), 0 -10px 32px rgba(255, 150, 188, .12);
+}
+html[data-bg="special"] .site-footer {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .56) 0%, rgba(255, 255, 255, .04) 44%),
+    linear-gradient(180deg, rgba(255, 247, 251, .78), rgba(255, 233, 243, .68));
+  border-top-color: rgba(255, 255, 255, .72);
 }
 .footer-inner { display: flex; flex-direction: column; align-items: center; }
 .footer-kikuri {
@@ -1049,11 +1168,93 @@ body.modal-open { overflow: hidden; }
 }
 .site-footer p { margin: 0; }
 
+/* ===== 特殊背景可读性 & 背景开关 ===== */
+html[data-bg="special"] .page-head h1 {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .8), 0 0 18px rgba(255, 255, 255, .75);
+}
+html[data-bg="special"] .page-head .lead {
+  color: #8a526c;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, .85), 0 0 2px rgba(255, 255, 255, .9);
+}
+html[data-bg="special"] .work,
+html[data-bg="special"] .post,
+html[data-bg="special"] .post-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 247, 251, .88));
+}
+html[data-bg="special"] .works-empty {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(255, 244, 249, .84));
+}
+html[data-bg="special"] .about-social {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .86) 0%, rgba(255, 244, 249, .78) 100%);
+}
+html[data-bg="special"] .about {
+  padding: 26px 28px 28px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, .62);
+  background: linear-gradient(180deg, rgba(255, 251, 253, .84), rgba(255, 244, 249, .78));
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .5) inset, 0 16px 46px rgba(40, 16, 28, .20), 0 0 34px rgba(255, 159, 188, .18);
+}
+.bg-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  user-select: none;
+}
+.bg-switch-label { transition: color .22s ease; }
+.bg-switch-label-pure { color: var(--pink-deep); }
+html[data-bg="special"] .bg-switch-label-pure { color: var(--muted); }
+.bg-switch-label-special { color: var(--muted); }
+html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
+.bg-toggle { border: 0; background: none; padding: 0; line-height: 0; border-radius: 999px; }
+.bg-toggle-track {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 150, 185, .55);
+  background: linear-gradient(180deg, #fff5f9, #ffe1ec);
+  box-shadow: inset 0 1px 3px rgba(255, 120, 160, .15), 0 0 12px rgba(255, 134, 174, .12);
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.bg-toggle-thumb {
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #ffe3ee);
+  border: 1px solid rgba(255, 95, 147, .6);
+  box-shadow: 0 2px 5px rgba(255, 95, 147, .25);
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), background .25s ease;
+}
+.bg-toggle[aria-checked="true"] .bg-toggle-track {
+  background: linear-gradient(135deg, #ff9dbf, #ff6b9d);
+  border-color: rgba(255, 120, 160, .8);
+  box-shadow: inset 0 1px 3px rgba(180, 40, 90, .2), 0 0 16px rgba(255, 120, 160, .35);
+}
+.bg-toggle[aria-checked="true"] .bg-toggle-thumb {
+  transform: translateX(21px);
+  background: #fff;
+  border-color: #fff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-loader-gif, .page-loader-sub, .about-mascot img, .works-empty-kikuri, .footer-kikuri,
   .comments-peek, .comments-loading-kikuri, .comment-empty-kikuri, .modal-kikuri { animation: none; }
   .wine-orb, .wine-swirl, .wine-sheen { animation: none; }
   .wine-bubble { display: none; }
+  .wallpaper-layer { animation: none !important; }
+  .wallpaper-layer-1 { opacity: 1; }
+  .wallpaper-layer-2 { opacity: 0; }
 }
 
 /* ===== 手机 ===== */
@@ -1073,6 +1274,8 @@ body.modal-open { overflow: hidden; }
   .works-empty { padding: 14px 16px 16px; gap: 10px; }
   .works-empty-kikuri { width: 94px; margin-bottom: -22px; }
   .footer-kikuri { width: 94px; margin-top: -44px; }
+  html[data-bg="special"] .about { padding: 20px 16px 22px; border-radius: 22px; }
+  .bg-switch { margin-top: 6px; gap: 7px; font-size: 12px; }
   .about-socials { margin-top: 24px; gap: 10px; }
   .about-social { font-size: 14.5px; padding: 12px 14px 12px 16px; }
   .works-list { grid-template-columns: 1fr; gap: 12px; }
@@ -1106,7 +1309,7 @@ body.modal-open { overflow: hidden; }
   </style>
 </head>
 <body>
-  <!-- 粉桃色酒液流光背景（纯装饰） -->
+  <!-- 粉桃色流光背景（纯装饰） -->
   <div class="wine-bg" aria-hidden="true">
     <span class="wine-orb wine-orb-1"></span>
     <span class="wine-orb wine-orb-2"></span>
@@ -1126,6 +1329,12 @@ body.modal-open { overflow: hidden; }
       <i class="wine-bubble"></i>
       <i class="wine-bubble"></i>
     </span>
+  </div>
+  <!-- 特殊背景：两张菊里壁纸交替淡入淡出（默认隐藏） -->
+  <div class="wallpaper-bg" aria-hidden="true">
+    <span class="wallpaper-layer wallpaper-layer-1"></span>
+    <span class="wallpaper-layer wallpaper-layer-2"></span>
+    <span class="wallpaper-veil"></span>
   </div>
   <div class="page-loader" id="pageLoader" role="status" aria-live="polite">
     <div class="page-loader-inner">
@@ -1152,6 +1361,13 @@ body.modal-open { overflow: hidden; }
     <div class="wrap footer-inner">
       <img class="footer-kikuri" src="assets/kikuri-peek.png" width="544" height="400" alt="" aria-hidden="true">
       <p id="footerText">© 2026 LuckyPotion可能很萌？🍀</p>
+      <div class="bg-switch" role="group" aria-label="背景切换">
+        <span class="bg-switch-label bg-switch-label-pure">纯背景</span>
+        <button type="button" class="bg-toggle" id="bgToggle" role="switch" aria-checked="false" aria-label="特殊背景">
+          <span class="bg-toggle-track"><span class="bg-toggle-thumb"></span></span>
+        </button>
+        <span class="bg-switch-label bg-switch-label-special">特殊背景</span>
+      </div>
     </div>
   </footer>
 
@@ -1219,7 +1435,8 @@ body.modal-open { overflow: hidden; }
     gh: 'pinkblog_gh_v1',
     posts: 'pinkblog_posts_v1',
     comments: 'pinkblog_comments_v1',
-    reauth: 'pinkblog_reauth_v1'
+    reauth: 'pinkblog_reauth_v1',
+    bgMode: 'pinkblog_bg_mode_v1'
   };
 
   const state = {
@@ -1308,6 +1525,18 @@ body.modal-open { overflow: hidden; }
 
   function removeStore(key) {
     try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  function currentBgMode() {
+    return document.documentElement.dataset.bg === 'special' ? 'special' : 'pure';
+  }
+
+  function applyBgMode(mode, persist) {
+    const m = mode === 'special' ? 'special' : 'pure';
+    document.documentElement.dataset.bg = m;
+    const toggle = document.getElementById('bgToggle');
+    if (toggle) toggle.setAttribute('aria-checked', m === 'special' ? 'true' : 'false');
+    if (persist) writeStore(KEYS.bgMode, m);
   }
 
   function readReauth() {
@@ -2365,7 +2594,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       if (frame.kind === 'reply') {
         const modal = state.replyModal;
         if (modal && String(modal.commentId) === String(frame.commentId)) {
-          state.openReplies[modal.commentId] = true;
+          state.openReplies[modal.threadId || modal.commentId] = true;
           closeReplyModal();
         }
         scheduleRefreshPostComments(frame.postId);
@@ -2694,6 +2923,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       <div class="reply-main">
         <div class="comment-meta">${commentAuthorHtml(info)}<span class="comment-time">${esc(formatCommentTime(r.created_at))}</span></div>
         <div class="reply-body">${linkifyText(r.body || '')}</div>
+        <div class="comment-actions reply-actions"><button type="button" class="reply-btn" data-reply-to="${esc(String(r.id))}" data-reply-login="${esc(info.login)}">回复</button></div>
       </div>
     </div>`;
   }
@@ -2704,9 +2934,18 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     return entry.comments.find(c => String(c.id) === String(commentId)) || null;
   }
 
-  function renderReplyModal(postId, comment) {
+  function renderReplyModal(postId, comment, threadComment) {
     const info = commentUserInfo(comment);
+    const isReply = !!(comment && comment.parent_id != null);
     const hasSession = !!getGiscusSession();
+    const rawBody = String((comment && comment.body) || '').replace(/\s+/g, ' ').trim();
+    const preview = rawBody.length > 90 ? rawBody.slice(0, 90) + '…' : rawBody;
+    const quote = isReply
+      ? `<div class="modal-reply-context"><span class="modal-reply-target">@${esc(info.login)}</span><span class="modal-reply-quote">${esc(preview || '（没有文字）')}</span></div>`
+      : '';
+    const hint = isReply
+      ? '在下面这条评论的「写回复」里输入，新回复会接在同一个回复串里～'
+      : '点下面这条评论下的「写回复」，输入后发送就好～';
     return `<div class="modal-backdrop" data-modal-close>
       <div class="reply-modal" role="dialog" aria-modal="true" aria-labelledby="replyModalTitle">
         <div class="modal-head">
@@ -2716,8 +2955,9 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
             <button type="button" class="modal-close" data-modal-close aria-label="关闭">×</button>
           </div>
         </div>
+        ${quote}
         ${hasSession
-          ? '<p class="modal-hint">点下面这条评论下的「写回复」，输入后发送就好～</p>'
+          ? `<p class="modal-hint">${hint}</p>`
           : `<div class="modal-login"><p>用 GitHub 登录后才能回复。</p><button type="button" class="btn btn-sm" data-giscus-login>使用 GitHub 登录</button></div>`}
         <div class="reply-giscus-slot" id="replyGiscusSlot">${commentLoadingHtml('正在加载回复框…')}</div>
         ${hasSession
@@ -2730,8 +2970,12 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
   function openReplyModal(postId, commentId, fallbackLogin) {
     const comment = findComment(postId, commentId);
     if (!comment) return;
+    const isReply = comment.parent_id != null;
+    const parent = isReply ? findComment(postId, comment.parent_id) : null;
+    const threadComment = (parent && parent.parent_id == null) ? parent : comment;
+    const threadId = String(threadComment.id);
     closeReplyModal(true);
-    state.replyModal = { postId, commentId: String(commentId), comment };
+    state.replyModal = { postId, commentId: String(commentId), threadId, comment, isReply };
     if (!modalRoot) {
       modalRoot = document.getElementById('modalRoot');
       if (!modalRoot) {
@@ -2740,7 +2984,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
         document.body.appendChild(modalRoot);
       }
     }
-    modalRoot.innerHTML = renderReplyModal(postId, comment);
+    modalRoot.innerHTML = renderReplyModal(postId, comment, threadComment);
     document.body.classList.add('modal-open');
     const slot = document.getElementById('replyGiscusSlot');
     if (!slot) return;
@@ -2756,10 +3000,10 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     iframe.style.width = '100%';
     iframe.style.height = '220px';
     iframe.style.border = '0';
-    iframe.src = buildGiscusUrl(postId, { css: giscusReplyCss(comment), reactions: false });
+    iframe.src = buildGiscusUrl(postId, { css: giscusReplyCss(threadComment), reactions: false });
     slot.innerHTML = '';
     slot.appendChild(iframe);
-    registerGiscusFrame(iframe, { kind: 'reply', postId, commentId: String(commentId) });
+    registerGiscusFrame(iframe, { kind: 'reply', postId, commentId: String(commentId), threadId });
   }
 
   function closeReplyModal() {
@@ -3940,6 +4184,11 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     const btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
 
+    if (btn.id === 'bgToggle') {
+      e.preventDefault();
+      applyBgMode(currentBgMode() === 'special' ? 'pure' : 'special', true);
+      return;
+    }
     if (btn.hasAttribute('data-giscus-login')) {
       e.preventDefault();
       if (state.replyModal && state.replyModal.comment) {
@@ -4099,6 +4348,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
 
   async function init() {
     const loaderStartedAt = Date.now();
+    applyBgMode(readStore(KEYS.bgMode), false);
     modalRoot = document.getElementById('modalRoot');
     if (!modalRoot) {
       modalRoot = document.createElement('div');
