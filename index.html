@@ -258,6 +258,8 @@ h1 {
 .gh-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .gh-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 2px; }
 .gh-help { font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+.token-steps { margin: 16px 0 0; padding-left: 20px; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.token-steps strong { color: var(--ink); font-weight: 400; }
 .hint { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; }
 
 .posts-title { font-size: 19px; font-weight: 400; margin: 0 0 14px; color: var(--ink); }
@@ -379,7 +381,8 @@ h1 {
   const KEYS = {
     gh: 'pinkblog_gh_v1',
     posts: 'pinkblog_posts_v1',
-    comments: 'pinkblog_comments_v1'
+    comments: 'pinkblog_comments_v1',
+    reauth: 'pinkblog_reauth_v1'
   };
 
   const state = {
@@ -394,7 +397,8 @@ h1 {
     deleting: null,
     formStatus: { text: '', type: '' },
     ghStatus: { text: '', type: '' },
-    siteStatus: { text: '', type: '' }
+    siteStatus: { text: '', type: '' },
+    reauthNotice: ''
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -435,6 +439,17 @@ h1 {
 
   function removeStore(key) {
     try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  function readReauth() {
+    try { return sessionStorage.getItem(KEYS.reauth) || ''; } catch (e) { return ''; }
+  }
+
+  function writeReauth(text) {
+    try {
+      if (text) sessionStorage.setItem(KEYS.reauth, text);
+      else sessionStorage.removeItem(KEYS.reauth);
+    } catch (e) { /* ignore */ }
   }
 
   function todayStr(d = new Date()) {
@@ -585,12 +600,18 @@ h1 {
 
     if (!res.ok) {
       let msg;
+      const apiMsg = (data && data.message) ? String(data.message) : '';
+      const remaining = res.headers.get('x-ratelimit-remaining');
+      const retryAfter = res.headers.get('retry-after');
+      const rateLimited = res.status === 429 || remaining === '0' || !!retryAfter || /rate limit|abuse detection|secondary/i.test(apiMsg);
       if (res.status === 401) msg = 'Token 无效或已过期，请重新生成';
-      else if (res.status === 403) msg = '没有权限或操作过于频繁，请检查 Token 权限';
+      else if (res.status === 403 && rateLimited) msg = 'GitHub 操作太频繁了，等一会儿再试';
+      else if (res.status === 403 && /not accessible|resource not accessible/i.test(apiMsg)) msg = '这个 Token 没有写入权限：请重新生成经典 Token（勾选 repo），或给细粒度 Token 开启 Contents 读写权限';
+      else if (res.status === 403) msg = '没有权限：这个 Token 不能写入博客仓库';
       else if (res.status === 404) msg = '找不到仓库、分支或文件';
       else if (res.status === 409) msg = '远端内容刚刚被修改，请刷新后再试';
       else if (res.status === 422) msg = '提交内容未通过校验，请稍后再试';
-      else msg = (data && data.message) ? String(data.message) : '请求失败（' + res.status + '）';
+      else msg = apiMsg || ('请求失败（' + res.status + '）');
       const err = new Error(msg);
       err.status = res.status;
       throw err;
@@ -650,13 +671,29 @@ h1 {
       if (err.status === 404) throw new Error('找不到分支：' + cfg.branch);
       throw err;
     }
+    /* 真正确认 Token 有写入权限：创建一个不会进入分支历史的临时 blob，不修改任何博客内容 */
+    try {
+      await ghRequest(cfg, 'POST', `/repos/${cfg.repo}/git/blobs`, {
+        content: 'LuckyPotion blog write check',
+        encoding: 'utf-8'
+      });
+    } catch (err) {
+      if (err.status === 403 || err.status === 404) {
+        throw new Error('这个 Token 没有写入权限：请重新生成经典 Token（勾选 repo），或给细粒度 Token 开启 Contents 读写权限');
+      }
+      throw err;
+    }
+    cfg.writeOk = true;
+    return cfg;
   }
 
   function sanitizeGh(raw) {
     if (!raw || typeof raw !== 'object') return null;
     const token = String(raw.token || '').trim();
     if (!token) return null;
-    return { repo: BLOG_REPO, branch: BLOG_BRANCH, token };
+    const cfg = { repo: BLOG_REPO, branch: BLOG_BRANCH, token };
+    if (raw.writeOk === true) cfg.writeOk = true;
+    return cfg;
   }
 
   /* ===== 读取数据 ===== */
@@ -899,7 +936,10 @@ h1 {
 
   function renderOwnerLogin() {
     const connected = !!state.gh;
-    const gs = state.ghStatus || { text: '', type: '' };
+    const live = state.ghStatus || { text: '', type: '' };
+    const gs = live.text
+      ? live
+      : (state.reauthNotice ? { text: state.reauthNotice, type: 'error' } : { text: '', type: '' });
 
     if (connected) {
       return `<section class="page">
@@ -920,15 +960,20 @@ h1 {
         <form id="ownerLoginForm" novalidate>
           <div class="field">
             <label for="ghToken">GitHub Token</label>
-            <input class="input" id="ghToken" type="password" value="" placeholder="github_pat_..." autocomplete="new-password" spellcheck="false">
+            <input class="input" id="ghToken" type="password" value="" placeholder="ghp_..." autocomplete="new-password" spellcheck="false">
           </div>
           <div class="gh-actions">
             <button class="btn" id="ghSave" type="submit">登录</button>
-            <a class="gh-help" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">去 GitHub 获取 Token</a>
+            <a class="gh-help" href="https://github.com/settings/tokens/new?scopes=repo&amp;description=LuckyPotion%20Blog" target="_blank" rel="noopener">去 GitHub 生成 Token（已勾好 repo）</a>
           </div>
         </form>
+        <ol class="token-steps">
+          <li>点上面的链接打开 GitHub，<strong>repo</strong> 权限已经帮你勾好了。</li>
+          <li>拉到最下面点 <strong>Generate token</strong>，复制 <strong>ghp_</strong> 开头的 Token。</li>
+          <li>粘贴到上面，点登录。</li>
+        </ol>
         <p class="status ${gs.type || ''}" id="ghStatus" ${gs.text ? '' : 'hidden'}>${esc(gs.text || '')}</p>
-        <p class="hint">Token 只保存在当前浏览器，不会公开。</p>
+        <p class="hint">Token 只保存在当前浏览器，不会公开。请用经典 Token；github_pat_ 开头的 Token 需要额外开启 Contents 读写权限。</p>
       </div>
     </section>`;
   }
@@ -960,6 +1005,7 @@ h1 {
 
     return `<section class="page">
       <div class="page-head"><h1>帖子</h1></div>
+      ${(!connected && state.reauthNotice) ? `<p class="status error site-notice">${esc(state.reauthNotice)} <a href="#/91vip">重新登录</a></p>` : ''}
 
       ${connected ? composer : ''}
 
@@ -1365,6 +1411,8 @@ h1 {
       state.ghStatus = { text: '', type: '' };
       state.editing = null;
       state.siteStatus = { text: '', type: '' };
+      state.reauthNotice = '';
+      writeReauth('');
       if (state.route === 'owner') {
         location.hash = '#/posts';
       } else {
@@ -1384,7 +1432,30 @@ h1 {
     state.formStatus = { text: '', type: '' };
     state.editing = null;
     state.siteStatus = { text: '', type: '' };
+    state.reauthNotice = '';
+    writeReauth('');
     render();
+  }
+
+  async function verifyStoredLogin(cfg) {
+    if (!cfg || cfg.writeOk) return;
+    try {
+      await testGitHub(cfg);
+      if (state.gh !== cfg) return;
+      cfg.writeOk = true;
+      writeStore(KEYS.gh, cfg);
+    } catch (err) {
+      if (state.gh !== cfg) return;
+      state.gh = null;
+      removeStore(KEYS.gh);
+      state.editing = null;
+      state.formStatus = { text: '', type: '' };
+      state.ghStatus = { text: '', type: '' };
+      const msg = (err && err.message) || '登录已失效，请重新登录。';
+      state.reauthNotice = msg;
+      writeReauth(msg);
+      render();
+    }
   }
 
   /* ===== 事件 ===== */
@@ -1465,9 +1536,13 @@ h1 {
   /* ===== 启动 ===== */
   async function init() {
     state.gh = sanitizeGh(readStore(KEYS.gh));
+    state.reauthNotice = readReauth();
     await loadData();
     state.route = parseRoute();
     render();
+
+    const stored = state.gh;
+    if (stored && !stored.writeOk) verifyStoredLogin(stored);
 
     document.addEventListener('click', handleClick);
     document.addEventListener('submit', handleSubmit);
