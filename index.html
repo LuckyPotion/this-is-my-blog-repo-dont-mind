@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fff4f9">
   <title>LuckyPotion 🍀 的小站</title>
-  <meta name="description" id="metaDescription" content="LuckyPotion 🍀 的个人小站：介绍、作品与日常发帖。">
+  <meta name="description" id="metaDescription" content="LuckyPotion 🍀 的个人小站：介绍、作品与日常帖子。">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -115,6 +115,10 @@ h1 {
 .lead { color: var(--muted); margin: 0 0 28px; font-size: 15.5px; }
 .page-head { margin-bottom: 28px; }
 .page-head .lead { margin-bottom: 0; }
+.page-head-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.page-head-row h1 { margin-bottom: 0; }
+.page-head-row .btn { flex: 0 0 auto; }
+.site-notice { margin: -12px 0 22px; }
 .empty { color: var(--muted); font-size: 14.5px; margin: 0; }
 
 /* ===== 介绍 ===== */
@@ -154,7 +158,21 @@ h1 {
 .work-summary { font-size: 14.5px; line-height: 1.75; color: var(--body); margin: 0; }
 .work-link { display: inline-block; margin-top: 14px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 
-/* ===== 发帖 ===== */
+/* ===== 修改介绍 / 作品 ===== */
+.edit-panel { margin-bottom: 0; }
+.work-rows { display: grid; gap: 14px; margin-bottom: 14px; }
+.work-edit-row {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--pink-mist);
+  box-shadow: 0 0 16px rgba(255, 134, 174, .08);
+}
+.work-edit-row .field { margin-bottom: 12px; }
+.work-edit-row .work-summary-input { min-height: 84px; }
+.works-edit-actions { margin: 0 0 14px; }
+
+/* ===== 帖子 ===== */
 .post-panel {
   background: linear-gradient(180deg, #ffffff, #fff9fc);
   border: 1px solid rgba(255, 148, 184, .38);
@@ -315,7 +333,7 @@ h1 {
       <nav class="nav" aria-label="主导航">
         <a href="#/" data-nav="about">介绍</a>
         <a href="#/works" data-nav="works">作品</a>
-        <a href="#/posts" data-nav="posts">发帖</a>
+        <a href="#/posts" data-nav="posts">帖子</a>
       </nav>
     </div>
   </header>
@@ -370,10 +388,13 @@ h1 {
     gh: null,
     route: 'about',
     openComments: null,
+    editing: null,
+    savingSite: false,
     publishing: false,
     deleting: null,
     formStatus: { text: '', type: '' },
-    ghStatus: { text: '', type: '' }
+    ghStatus: { text: '', type: '' },
+    siteStatus: { text: '', type: '' }
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -611,7 +632,7 @@ h1 {
     }
     const login = String((me && me.login) || '');
     if (login.toLowerCase() !== OWNER_LOGIN.toLowerCase()) {
-      throw new Error('这个 GitHub 账号不是站长 LuckyPotion，只有站长本人可以登录发帖');
+      throw new Error('这个 GitHub 账号没有发布权限');
     }
     let repo;
     try {
@@ -682,6 +703,9 @@ h1 {
   function parseRoute() {
     const raw = String(location.hash || '').replace(/^#\/?/, '').split(/[?#]/)[0].toLowerCase();
     if (raw === 'works' || raw === 'posts') return raw;
+    if (raw === '91vip' || raw === 'owner') return 'owner';
+    if (!raw && window.__BLOG_ENTRY__ === 'owner') return 'owner';
+    if (!raw && /\/(?:91vip|owner)\/?$/i.test(location.pathname)) return 'owner';
     return 'about';
   }
 
@@ -692,10 +716,12 @@ h1 {
     document.title = state.route === 'works'
       ? `作品 · ${brand}`
       : state.route === 'posts'
-        ? `发帖 · ${brand}`
-        : `${brand} 的小站`;
+        ? `帖子 · ${brand}`
+        : state.route === 'owner'
+          ? `登录 · ${brand}`
+          : `${brand} 的小站`;
     const meta = $('#metaDescription');
-    if (meta) meta.setAttribute('content', `${brand} 的个人小站：介绍、作品与日常发帖。`);
+    if (meta) meta.setAttribute('content', `${brand} 的个人小站：介绍、作品与日常帖子。`);
 
     const siteName = $('#siteName');
     if (siteName) siteName.textContent = brand;
@@ -715,9 +741,22 @@ h1 {
       app.innerHTML = renderWorks();
     } else if (state.route === 'posts') {
       app.innerHTML = renderPostsPage();
+    } else if (state.route === 'owner') {
+      app.innerHTML = renderOwnerLogin();
     } else {
       app.innerHTML = renderAbout();
     }
+  }
+
+  function renderSiteNotice() {
+    const ss = state.siteStatus || { text: '', type: '' };
+    if (!ss.text) return '';
+    return `<p class="status ${ss.type || ''} site-notice" id="siteStatus">${esc(ss.text)}</p>`;
+  }
+
+  function renderEditButton(mode, editing) {
+    if (!state.gh) return '';
+    return `<button class="btn btn-ghost btn-sm" type="button" data-edit="${mode}">${editing ? '取消修改' : '修改'}</button>`;
   }
 
   function renderAbout() {
@@ -725,6 +764,46 @@ h1 {
     const name = String(p.name || '').trim();
     const role = String(p.role || '').trim();
     const bio = Array.isArray(p.bio) ? p.bio : [];
+    const editing = !!state.gh && state.editing === 'about';
+    const editBtn = renderEditButton('about', editing);
+
+    if (editing) {
+      const socialsText = (p.socials || []).map(s => `${s.label} | ${s.url}`).join('\n');
+      const ss = state.siteStatus || { text: '', type: '' };
+      return `<section class="page">
+        <div class="page-head page-head-row"><h1>修改介绍</h1>${editBtn}</div>
+        <div class="post-panel edit-panel">
+          <form id="aboutForm" novalidate>
+            <div class="field">
+              <label for="editName">名字</label>
+              <input class="input" id="editName" value="${esc(p.name || '')}" maxlength="40" placeholder="你的名字" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="editRole">一句话</label>
+              <input class="input" id="editRole" value="${esc(p.role || '')}" maxlength="80" placeholder="比如：画画的人 / 学生" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="editBio">简介</label>
+              <textarea class="textarea" id="editBio" placeholder="每行一段…">${esc(bio.join('\n'))}</textarea>
+            </div>
+            <div class="field">
+              <label for="editEmail">邮箱（可选）</label>
+              <input class="input" id="editEmail" type="email" value="${esc(p.email || '')}" placeholder="name@example.com" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="editSocials">社交链接（可选，每行一个）</label>
+              <textarea class="textarea" id="editSocials" placeholder="B站 | https://space.bilibili.com/...">${esc(socialsText)}</textarea>
+            </div>
+            <div class="form-foot">
+              <button class="btn" id="saveSite" type="submit" ${state.savingSite ? 'disabled' : ''}>${state.savingSite ? '保存中…' : '保存'}</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-edit="about">取消</button>
+            </div>
+            <p class="status ${ss.type || ''}" id="siteStatus" ${ss.text ? '' : 'hidden'}>${esc(ss.text || '')}</p>
+          </form>
+        </div>
+      </section>`;
+    }
+
     const contacts = [];
     if (p.email) contacts.push(`<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`);
     (p.socials || []).forEach(s => {
@@ -732,15 +811,18 @@ h1 {
       if (url) contacts.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`);
     });
 
+    const head = `<div class="page-head page-head-row"><h1>${name ? `你好，我是 ${esc(name)}` : '介绍'}</h1>${editBtn}</div>`;
     if (!name && !role && !bio.length && !contacts.length) {
       return `<section class="page">
-        <div class="page-head"><h1>介绍</h1></div>
+        ${head}
+        ${renderSiteNotice()}
         <p class="empty">这里还空着。</p>
       </section>`;
     }
 
     return `<section class="page about">
-      <h1>${name ? `你好，我是 ${esc(name)}` : '介绍'}</h1>
+      ${head}
+      ${renderSiteNotice()}
       ${role ? `<p class="about-role">${esc(role)}</p>` : ''}
       ${bio.length ? `<div class="prose">${bio.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
       ${contacts.length ? `<div class="contact"><span class="contact-label">联系我</span>${contacts.join('')}</div>` : ''}
@@ -749,12 +831,60 @@ h1 {
 
   function renderWorks() {
     const works = (state.site && state.site.works) || [];
+    const editing = !!state.gh && state.editing === 'works';
+    const editBtn = renderEditButton('works', editing);
+
+    if (editing) {
+      const ss = state.siteStatus || { text: '', type: '' };
+      const rows = (works.length ? works : [{}]).map(renderWorkEditRow).join('');
+      return `<section class="page">
+        <div class="page-head page-head-row"><h1>修改作品</h1>${editBtn}</div>
+        <div class="post-panel edit-panel">
+          <form id="worksForm" novalidate>
+            <div id="workRows" class="work-rows">${rows}</div>
+            <div class="works-edit-actions">
+              <button class="btn btn-ghost btn-sm" id="addWorkRow" type="button">添加作品</button>
+            </div>
+            <div class="form-foot">
+              <button class="btn" id="saveSite" type="submit" ${state.savingSite ? 'disabled' : ''}>${state.savingSite ? '保存中…' : '保存'}</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-edit="works">取消</button>
+            </div>
+            <p class="status ${ss.type || ''}" id="siteStatus" ${ss.text ? '' : 'hidden'}>${esc(ss.text || '')}</p>
+          </form>
+        </div>
+      </section>`;
+    }
+
     return `<section class="page">
-      <div class="page-head"><h1>作品</h1></div>
+      <div class="page-head page-head-row"><h1>作品</h1>${editBtn}</div>
+      ${renderSiteNotice()}
       ${works.length
         ? `<div class="works-list">${works.map(renderWork).join('')}</div>`
         : '<p class="empty">这里还空着。</p>'}
     </section>`;
+  }
+
+  function renderWorkEditRow(w) {
+    w = w || {};
+    return `<div class="work-edit-row">
+      <div class="field">
+        <label>标题</label>
+        <input class="input" data-work-field="title" value="${esc(w.title || '')}" maxlength="80" placeholder="作品名字" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>补充信息（可选）</label>
+        <input class="input" data-work-field="meta" value="${esc(w.meta || '')}" maxlength="80" placeholder="比如：2026 · 插画" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>简介（可选）</label>
+        <textarea class="textarea work-summary-input" data-work-field="summary" placeholder="简单介绍一下…">${esc(w.summary || '')}</textarea>
+      </div>
+      <div class="field">
+        <label>链接（可选）</label>
+        <input class="input" data-work-field="link" value="${esc(w.link || '')}" maxlength="300" placeholder="https://..." autocomplete="off">
+      </div>
+      <button class="text-btn" type="button" data-remove-work>删除这个作品</button>
+    </div>`;
   }
 
   function renderWork(w) {
@@ -767,30 +897,45 @@ h1 {
     </article>`;
   }
 
+  function renderOwnerLogin() {
+    const connected = !!state.gh;
+    const gs = state.ghStatus || { text: '', type: '' };
+
+    if (connected) {
+      return `<section class="page">
+        <div class="page-head"><h1>登录</h1></div>
+        <div class="post-panel owner-panel">
+          <div class="post-owner">
+            <span class="owner-signed">已登录：GitHub · ${esc(OWNER_LOGIN)}</span>
+            <button class="text-btn" id="ghClear" type="button">退出登录</button>
+          </div>
+          <p class="owner-note">登录成功，<a href="#/posts">去帖子页</a>。</p>
+        </div>
+      </section>`;
+    }
+
+    return `<section class="page">
+      <div class="page-head"><h1>登录</h1></div>
+      <div class="post-panel owner-panel">
+        <form id="ownerLoginForm" novalidate>
+          <div class="field">
+            <label for="ghToken">GitHub Token</label>
+            <input class="input" id="ghToken" type="password" value="" placeholder="github_pat_..." autocomplete="new-password" spellcheck="false">
+          </div>
+          <div class="gh-actions">
+            <button class="btn" id="ghSave" type="submit">登录</button>
+            <a class="gh-help" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">去 GitHub 获取 Token</a>
+          </div>
+        </form>
+        <p class="status ${gs.type || ''}" id="ghStatus" ${gs.text ? '' : 'hidden'}>${esc(gs.text || '')}</p>
+        <p class="hint">Token 只保存在当前浏览器，不会公开。</p>
+      </div>
+    </section>`;
+  }
+
   function renderPostsPage() {
     const connected = !!state.gh;
     const fs = state.formStatus || { text: '', type: '' };
-    const gs = state.ghStatus || { text: '', type: '' };
-    const gh = state.gh || { token: '' };
-    const c = (state.site && state.site.comments) || {};
-    const sharedReplies = c.provider === 'giscus' && c.repo && c.repoId && c.categoryId;
-
-    const ownerPanel = `<div class="post-panel owner-panel">
-      <h2 class="owner-title">站长登录</h2>
-      <p class="owner-note">只有 LuckyPotion 本人可以发帖。用 GitHub 账号登录后就能发布和删除文章，其他人只能${sharedReplies ? '看和回复' : '看'}。</p>
-      <form id="ownerLoginForm" novalidate>
-        <div class="field">
-          <label for="ghToken">GitHub 登录 Token</label>
-          <input class="input" id="ghToken" type="password" value="${esc(gh.token || '')}" placeholder="github_pat_..." autocomplete="new-password" spellcheck="false">
-        </div>
-        <div class="gh-actions">
-          <button class="btn" id="ghSave" type="submit">用 GitHub 登录</button>
-          <a class="gh-help" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">去 GitHub 获取 Token</a>
-        </div>
-      </form>
-      <p class="status ${gs.type || ''}" id="ghStatus" ${gs.text ? '' : 'hidden'}>${esc(gs.text || '')}</p>
-      <p class="hint">Token 只保存在当前浏览器，不会公开。登录后文章会直接发到线上博客，约 1 分钟后更新。</p>
-    </div>`;
 
     const composer = `<div class="post-panel">
       <div class="post-owner">
@@ -814,20 +959,17 @@ h1 {
     </div>`;
 
     return `<section class="page">
-      <div class="page-head">
-        <h1>发帖</h1>
-        <p class="lead">这里只有站长 LuckyPotion 可以发帖${sharedReplies ? '，文章下面大家都可以回复。' : '。'}</p>
-      </div>
+      <div class="page-head"><h1>帖子</h1></div>
 
-      ${connected ? composer : ownerPanel}
+      ${connected ? composer : ''}
 
-      <h2 class="posts-title">全部文章</h2>
+      <h2 class="posts-title">全部帖子</h2>
       <div id="postsList">${renderPostsListInner()}</div>
     </section>`;
   }
 
   function renderPostsListInner() {
-    if (!state.posts.length) return '<p class="empty">还没有文章。</p>';
+    if (!state.posts.length) return '<p class="empty">还没有帖子。</p>';
     return state.posts.map(renderPost).join('');
   }
 
@@ -973,11 +1115,11 @@ h1 {
     el.hidden = !text;
   }
 
-  /* ===== 发帖 ===== */
+  /* ===== 帖子 ===== */
   async function handlePublish() {
     if (state.publishing) return;
     if (!state.gh) {
-      setFormStatus('请先用站长 GitHub 账号登录', 'error');
+      setFormStatus('请先登录', 'error');
       return;
     }
     const titleEl = $('#postTitle');
@@ -1072,6 +1214,127 @@ h1 {
     }
   }
 
+  /* ===== 修改介绍与作品 ===== */
+  function setSiteStatus(text, type = '') {
+    state.siteStatus = { text: text || '', type: type || '' };
+    const el = $('#siteStatus');
+    if (!el) return;
+    const isNotice = el.classList.contains('site-notice');
+    el.textContent = text || '';
+    el.className = 'status' + (type ? ' ' + type : '') + (isNotice ? ' site-notice' : '');
+    el.hidden = !text;
+  }
+
+  async function saveSitePatch(patch, message) {
+    if (state.savingSite) return;
+    if (!state.gh) {
+      setSiteStatus('请先登录', 'error');
+      return;
+    }
+    state.savingSite = true;
+    const btn = $('#saveSite');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '保存中…';
+    }
+    setSiteStatus('正在保存…', '');
+
+    try {
+      const cfg = state.gh;
+      const remote = await ghGetFile(cfg, 'data/site.json');
+      const baseRaw = remote && remote.data && typeof remote.data === 'object'
+        ? remote.data
+        : {
+            brand: state.site.brand,
+            profile: state.site.profile,
+            works: state.site.works,
+            comments: state.site.comments
+          };
+      const merged = normalizeSite(Object.assign({}, baseRaw, patch));
+      await ghPutFile(
+        cfg,
+        'data/site.json',
+        JSON.stringify(merged, null, 2) + '\n',
+        message,
+        remote ? remote.sha : null
+      );
+      state.site = merged;
+      state.savingSite = false;
+      state.editing = null;
+      state.siteStatus = { text: '已保存，约 1 分钟后所有人可见。', type: 'ok' };
+      render();
+    } catch (err) {
+      state.savingSite = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '保存';
+      }
+      setSiteStatus((err && err.message) || '保存失败，请稍后重试', 'error');
+    }
+  }
+
+  function handleSaveAbout() {
+    if (!state.gh || state.savingSite) return;
+    const name = String(($('#editName') || {}).value || '').trim();
+    const role = String(($('#editRole') || {}).value || '').trim();
+    const bio = String(($('#editBio') || {}).value || '')
+      .split(/\r?\n/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    const email = String(($('#editEmail') || {}).value || '').trim();
+
+    const socials = [];
+    const lines = String(($('#editSocials') || {}).value || '').split(/\r?\n/);
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      const idx = trimmed.indexOf('|');
+      if (idx === -1) {
+        setSiteStatus('社交链接每行请写成「名字 | 链接」', 'error');
+        return;
+      }
+      const label = trimmed.slice(0, idx).trim();
+      const url = trimmed.slice(idx + 1).trim();
+      if (!label || !safeUrl(url)) {
+        setSiteStatus('社交链接需要以 http:// 或 https:// 开头', 'error');
+        return;
+      }
+      socials.push({ label, url });
+    }
+
+    saveSitePatch({ profile: { name, role, bio, email, socials } }, 'update profile');
+  }
+
+  function handleSaveWorks() {
+    if (!state.gh || state.savingSite) return;
+    const rows = Array.from(document.querySelectorAll('#workRows .work-edit-row'));
+    const works = [];
+    for (const row of rows) {
+      const val = field => String((row.querySelector(`[data-work-field="${field}"]`) || {}).value || '').trim();
+      const title = val('title');
+      const meta = val('meta');
+      const summary = val('summary');
+      const link = val('link');
+      if (!title) {
+        if (meta || summary || link) {
+          setSiteStatus('每个作品都要填标题', 'error');
+          const titleInput = row.querySelector('[data-work-field="title"]');
+          if (titleInput) titleInput.focus();
+          return;
+        }
+        continue;
+      }
+      if (link && !/^https?:\/\//i.test(link)) {
+        setSiteStatus('作品链接需要以 http:// 或 https:// 开头', 'error');
+        const linkInput = row.querySelector('[data-work-field="link"]');
+        if (linkInput) linkInput.focus();
+        return;
+      }
+      works.push({ title, meta, summary, link });
+    }
+    saveSitePatch({ works }, 'update works');
+  }
+
   /* ===== GitHub 连接 ===== */
   async function connectGitHub(btn) {
     if (btn.disabled) return;
@@ -1100,7 +1363,13 @@ h1 {
       state.posts = merged;
       state.formStatus = { text: '', type: '' };
       state.ghStatus = { text: '', type: '' };
-      render();
+      state.editing = null;
+      state.siteStatus = { text: '', type: '' };
+      if (state.route === 'owner') {
+        location.hash = '#/posts';
+      } else {
+        render();
+      }
     } catch (err) {
       setGhStatus((err && err.message) || '登录失败，请稍后重试', 'error');
       btn.disabled = false;
@@ -1113,6 +1382,8 @@ h1 {
     removeStore(KEYS.gh);
     state.ghStatus = { text: '', type: '' };
     state.formStatus = { text: '', type: '' };
+    state.editing = null;
+    state.siteStatus = { text: '', type: '' };
     render();
   }
 
@@ -1129,6 +1400,31 @@ h1 {
     if (btn.id === 'ghClear') {
       e.preventDefault();
       disconnectGitHub();
+      return;
+    }
+    if (btn.dataset.edit) {
+      e.preventDefault();
+      if (!state.gh) return;
+      const mode = btn.dataset.edit;
+      state.editing = state.editing === mode ? null : mode;
+      state.siteStatus = { text: '', type: '' };
+      render();
+      return;
+    }
+    if (btn.id === 'addWorkRow') {
+      e.preventDefault();
+      const rows = $('#workRows');
+      if (!rows) return;
+      rows.insertAdjacentHTML('beforeend', renderWorkEditRow({}));
+      const lastRow = rows.lastElementChild;
+      const titleInput = lastRow && lastRow.querySelector('[data-work-field="title"]');
+      if (titleInput) titleInput.focus();
+      return;
+    }
+    if (btn.hasAttribute('data-remove-work')) {
+      e.preventDefault();
+      const row = btn.closest('.work-edit-row');
+      if (row) row.remove();
       return;
     }
     if (btn.dataset.commentsToggle) {
@@ -1153,6 +1449,16 @@ h1 {
     if (form && form.id === 'postForm') {
       e.preventDefault();
       handlePublish();
+      return;
+    }
+    if (form && form.id === 'aboutForm') {
+      e.preventDefault();
+      handleSaveAbout();
+      return;
+    }
+    if (form && form.id === 'worksForm') {
+      e.preventDefault();
+      handleSaveWorks();
     }
   }
 
@@ -1168,8 +1474,10 @@ h1 {
     window.addEventListener('hashchange', () => {
       state.route = parseRoute();
       state.openComments = null;
+      state.editing = null;
       state.formStatus = { text: '', type: '' };
       state.ghStatus = { text: '', type: '' };
+      state.siteStatus = { text: '', type: '' };
       render();
       window.scrollTo(0, 0);
     });
