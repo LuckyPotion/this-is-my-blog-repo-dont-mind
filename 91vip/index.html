@@ -2122,11 +2122,13 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     registerGiscusFrame(iframe, { kind: 'reply', postId, commentId: String(commentId) });
   }
 
-  function closeReplyModal(keepState) {
+  function closeReplyModal() {
+    state.giscusFrames.forEach((info, win) => {
+      if (info && info.kind === 'reply') state.giscusFrames.delete(win);
+    });
     if (modalRoot) modalRoot.innerHTML = '';
     document.body.classList.remove('modal-open');
-    if (!keepState) state.replyModal = null;
-    else state.replyModal = null;
+    state.replyModal = null;
   }
 
   /* ===== 帖子页 ===== */
