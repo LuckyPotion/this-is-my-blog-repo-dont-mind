@@ -260,6 +260,12 @@ h1 {
 
 /* ===== 留言 ===== */
 .comments { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.comments-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.comments-label { font-size: 15px; color: var(--ink); }
+.comments-toggle { flex: 0 0 auto; }
+.comments-note { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+.comments .giscus { margin-top: 14px; }
+.comments .giscus iframe { border-radius: 16px; box-shadow: 0 0 18px rgba(255, 134, 174, .10); }
 .comments-title { font-size: 15px; font-weight: 400; color: var(--ink); margin: 0 0 12px; }
 .comment-list { display: grid; gap: 10px; margin-bottom: 14px; }
 .comment { font-size: 14.5px; line-height: 1.75; color: var(--body); }
@@ -334,11 +340,11 @@ h1 {
   },
   "works": [],
   "comments": {
-    "provider": "local",
-    "repo": "",
-    "repoId": "",
+    "provider": "giscus",
+    "repo": "LuckyPotion/this-is-my-blog-repo-dont-mind",
+    "repoId": "R_kgDOWatBnw",
     "category": "General",
-    "categoryId": ""
+    "categoryId": "DIC_kwDOWatBn84DN7gS"
   }
 };
     const DEFAULT_POSTS = [];
@@ -351,6 +357,7 @@ h1 {
   const BLOG_REPO = 'LuckyPotion/this-is-my-blog-repo-dont-mind';
   const BLOG_BRANCH = 'main';
   const OWNER_LOGIN = 'LuckyPotion';
+  const GISCUS_THEME = 'https://luckypotion.cc/assets/giscus-pink.css';
   const KEYS = {
     gh: 'pinkblog_gh_v1',
     posts: 'pinkblog_posts_v1',
@@ -362,6 +369,7 @@ h1 {
     posts: [],
     gh: null,
     route: 'about',
+    openComments: null,
     publishing: false,
     deleting: null,
     formStatus: { text: '', type: '' },
@@ -707,7 +715,6 @@ h1 {
       app.innerHTML = renderWorks();
     } else if (state.route === 'posts') {
       app.innerHTML = renderPostsPage();
-      mountAllComments();
     } else {
       app.innerHTML = renderAbout();
     }
@@ -833,22 +840,40 @@ h1 {
       </div>
       <p class="post-date">${esc(formatDate(post.date))}</p>
       <div class="post-body">${esc(post.content)}</div>
-      <div class="comments" data-comments="${esc(post.id)}"></div>
+      <div class="comments" data-comments="${esc(post.id)}">${renderCommentsSlot(post.id)}</div>
     </article>`;
+  }
+
+  function renderCommentsSlot(postId) {
+    const open = state.openComments === postId;
+    return `<div class="comments-bar">
+      <span class="comments-label">留言</span>
+      <button class="btn btn-ghost btn-sm comments-toggle" type="button" data-comments-toggle="${esc(postId)}" aria-expanded="${open ? 'true' : 'false'}">${open ? '收起留言' : '查看留言 / 回复'}</button>
+    </div>
+    <p class="comments-note">用 GitHub 账号登录后就可以回复。</p>`;
   }
 
   function refreshPostsList() {
     const list = $('#postsList');
     if (!list) return;
+    state.openComments = null;
     list.innerHTML = renderPostsListInner();
-    mountAllComments();
   }
 
-  function mountAllComments() {
+  function toggleComments(postId) {
+    const target = Array.from(document.querySelectorAll('[data-comments]'))
+      .find(el => el.dataset.comments === postId);
+    if (!target) return;
+    const closing = state.openComments === postId;
+    state.openComments = closing ? null : postId;
     document.querySelectorAll('[data-comments]').forEach(el => {
-      const post = state.posts.find(p => p.id === el.dataset.comments);
-      if (post) mountComments(el, post);
+      el.innerHTML = renderCommentsSlot(el.dataset.comments);
     });
+    document.querySelectorAll('script[data-giscus-loader]').forEach(s => s.remove());
+    if (closing) return;
+    const post = state.posts.find(p => p.id === postId);
+    if (!post) return;
+    mountComments(target, post);
   }
 
   /* ===== 留言 ===== */
@@ -857,11 +882,17 @@ h1 {
     const giscusReady = c.provider === 'giscus' && c.repo && c.repoId && c.categoryId;
 
     if (giscusReady) {
-      el.innerHTML = '<p class="comments-title">留言</p><div class="giscus"></div>';
+      el.innerHTML = `<div class="comments-bar">
+          <span class="comments-label">留言</span>
+          <button class="btn btn-ghost btn-sm comments-toggle" type="button" data-comments-toggle="${esc(post.id)}" aria-expanded="true">收起留言</button>
+        </div>
+        <p class="comments-note">用 GitHub 账号登录后就可以回复。</p>
+        <div class="giscus"></div>`;
       const s = document.createElement('script');
       s.src = 'https://giscus.app/client.js';
       s.async = true;
       s.crossOrigin = 'anonymous';
+      s.dataset.giscusLoader = post.id;
       const attrs = {
         'data-repo': c.repo,
         'data-repo-id': c.repoId,
@@ -873,7 +904,7 @@ h1 {
         'data-reactions-enabled': '1',
         'data-emit-metadata': '0',
         'data-input-position': 'top',
-        'data-theme': 'light',
+        'data-theme': GISCUS_THEME,
         'data-lang': 'zh-CN',
         'data-loading': 'lazy'
       };
@@ -1100,6 +1131,11 @@ h1 {
       disconnectGitHub();
       return;
     }
+    if (btn.dataset.commentsToggle) {
+      e.preventDefault();
+      toggleComments(btn.dataset.commentsToggle);
+      return;
+    }
     if (btn.dataset.deletePost) {
       e.preventDefault();
       deletePost(btn.dataset.deletePost);
@@ -1131,6 +1167,7 @@ h1 {
     document.addEventListener('submit', handleSubmit);
     window.addEventListener('hashchange', () => {
       state.route = parseRoute();
+      state.openComments = null;
       state.formStatus = { text: '', type: '' };
       state.ghStatus = { text: '', type: '' };
       render();

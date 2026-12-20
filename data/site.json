@@ -11,10 +11,10 @@
   },
   "works": [],
   "comments": {
-    "provider": "local",
-    "repo": "",
-    "repoId": "",
+    "provider": "giscus",
+    "repo": "LuckyPotion/this-is-my-blog-repo-dont-mind",
+    "repoId": "R_kgDOWatBnw",
     "category": "General",
-    "categoryId": ""
+    "categoryId": "DIC_kwDOWatBn84DN7gS"
   }
 }
