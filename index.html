@@ -125,24 +125,13 @@ h1 {
 .about-role { color: var(--pink-deep); font-size: 15px; margin: 0 0 28px; }
 .prose p { margin: 0 0 16px; color: var(--body); font-size: 16.5px; line-height: 1.95; }
 .prose p:last-child { margin-bottom: 0; }
-.contact {
-  margin-top: 36px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 22px;
-  font-size: 15px;
-}
-.contact-label { color: var(--muted); }
-.contact a {
+.prose a {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: #ffb3ca;
   text-underline-offset: 4px;
 }
-.contact a:hover { color: var(--pink-deep); text-decoration-color: currentColor; }
+.prose a:hover { color: var(--pink-deep); text-decoration-color: currentColor; }
 
 /* ===== 作品 ===== */
 .works-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -318,7 +307,6 @@ h1 {
   h1 { font-size: 27px; }
   .lead { font-size: 14.5px; margin-bottom: 24px; }
   .prose p { font-size: 16px; line-height: 1.9; }
-  .contact { margin-top: 30px; gap: 8px 16px; font-size: 14.5px; }
   .works-list { grid-template-columns: 1fr; gap: 12px; }
   .work, .post, .post-panel { padding: 18px; }
   .gh-row { grid-template-columns: 1fr; gap: 0; }
@@ -352,11 +340,20 @@ h1 {
     "name": "LuckyPotion 🍀"
   },
   "profile": {
-    "name": "",
-    "role": "",
-    "bio": [],
-    "email": "",
-    "socials": []
+    "name": "你好呀，我的网名是LuckyPotio，真名是徐雅欣。这是我的个人博客",
+    "role": "我是一个很猪很猪的人，喜欢聊天 不爱游戏（除了minecraft），很喜欢定制属于自己的东西！",
+    "bio": [
+      "在写下这段文字的时候我是一个21岁的社畜，平日里的生活就是三点一线，很枯燥很无聊，但是有💰拿。",
+      "因为生活所以我比较麻木，夸我还是骂我其实都没什么感觉，情绪非常非常稳定所以即使是很讨厌的人也会假装礼貌。",
+      "我大概真的非常喜欢和人聊天，除了童童的QQ南梁和见证小子以外我都有心情聊下去！所以如果你遇到了什么开心或是难过的事情都可以和我聊聊！至于游戏，实在是没有独自游玩的兴趣，对于我来说和朋友组排属于一种的社交手段。",
+      "不过我很热衷于创作标签含有“LuckyPotion”的东西，也就是我很喜欢属于自己的作品，有种“他人没有专属自己”的感觉。我不是世界的主角，但可以是自己的全世界。",
+      "我以前很喜欢看番，但后来再没有很好看的青春校园剧了，所以我到现在都特别喜欢广井菊里。",
+      "然后我不知道说什么了，祝大家天天开心吧！"
+    ],
+    "socials": [
+      "关注 https://space.bilibili.com/1739798750 谢谢喵！",
+      "开心或不开心都可以随时找我聊天！QQ：3563474397"
+    ]
   },
   "works": [],
   "comments": {
@@ -419,6 +416,23 @@ h1 {
     return /^(https?:|mailto:)/i.test(s) ? s : '';
   }
 
+  function linkifyText(raw) {
+    const text = String(raw == null ? '' : raw);
+    const re = /https?:\/\/[A-Za-z0-9\-._~:\/?#\[\]@!$&'()*+,;=%]+/g;
+    let out = '';
+    let last = 0;
+    let m;
+    while ((m = re.exec(text))) {
+      out += esc(text.slice(last, m.index));
+      const url = m[0].replace(/[.,;:!?)\]]+$/, '');
+      const trail = m[0].slice(url.length);
+      out += `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>${esc(trail)}`;
+      last = m.index + m[0].length;
+    }
+    out += esc(text.slice(last));
+    return out;
+  }
+
   function readStore(key) {
     try {
       const raw = localStorage.getItem(key);
@@ -478,7 +492,7 @@ h1 {
   function normalizeSite(raw) {
     const base = {
       brand: { name: 'LuckyPotion 🍀' },
-      profile: { name: '', role: '', bio: [], email: '', socials: [] },
+      profile: { name: '', role: '', bio: [], socials: [] },
       works: [],
       comments: { provider: 'local', repo: '', repoId: '', category: 'General', categoryId: '' }
     };
@@ -493,16 +507,26 @@ h1 {
       let bio = [];
       if (Array.isArray(p.bio)) bio = p.bio.map(v => String(v == null ? '' : v).trim()).filter(Boolean);
       else if (typeof p.bio === 'string' && p.bio.trim()) bio = [p.bio.trim()];
+      let socials = [];
+      if (Array.isArray(p.socials)) {
+        socials = p.socials
+          .map(s => {
+            if (typeof s === 'string') return s.trim();
+            if (s && typeof s === 'object') {
+              const label = String(s.label || '').trim();
+              const url = String(s.url || '').trim();
+              if (label && url) return label + ' ' + url;
+              return label || url;
+            }
+            return '';
+          })
+          .filter(Boolean);
+      }
       base.profile = {
         name: String(p.name || '').trim(),
         role: String(p.role || '').trim(),
         bio,
-        email: String(p.email || '').trim(),
-        socials: Array.isArray(p.socials)
-          ? p.socials
-              .filter(s => s && typeof s === 'object' && String(s.label || '').trim() && safeUrl(s.url))
-              .map(s => ({ label: String(s.label).trim(), url: String(s.url).trim() }))
-          : []
+        socials
       };
     }
 
@@ -801,11 +825,12 @@ h1 {
     const name = String(p.name || '').trim();
     const role = String(p.role || '').trim();
     const bio = Array.isArray(p.bio) ? p.bio : [];
+    const socials = Array.isArray(p.socials) ? p.socials.filter(s => typeof s === 'string' && s.trim()) : [];
     const editing = !!state.gh && state.editing === 'about';
     const editBtn = renderEditButton('about', editing);
 
     if (editing) {
-      const socialsText = (p.socials || []).map(s => `${s.label} | ${s.url}`).join('\n');
+      const socialsText = socials.join('\n');
       const ss = state.siteStatus || { text: '', type: '' };
       return `<section class="page">
         <div class="page-head page-head-row"><h1>修改介绍</h1>${editBtn}</div>
@@ -824,12 +849,9 @@ h1 {
               <textarea class="textarea" id="editBio" placeholder="每行一段…">${esc(bio.join('\n'))}</textarea>
             </div>
             <div class="field">
-              <label for="editEmail">邮箱（可选）</label>
-              <input class="input" id="editEmail" type="email" value="${esc(p.email || '')}" placeholder="name@example.com" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="editSocials">社交链接（可选，每行一个）</label>
-              <textarea class="textarea" id="editSocials" placeholder="B站 | https://space.bilibili.com/...">${esc(socialsText)}</textarea>
+              <label for="editSocials">社交链接 / 想说的话（可选，每行一条）</label>
+              <textarea class="textarea" id="editSocials" placeholder="关注 https://space.bilibili.com/... 谢谢喵！">${esc(socialsText)}</textarea>
+              <p class="hint">直接写文字和链接就行，网址会自动变成可点击的。</p>
             </div>
             <div class="form-foot">
               <button class="btn" id="saveSite" type="submit" ${state.savingSite ? 'disabled' : ''}>${state.savingSite ? '保存中…' : '保存'}</button>
@@ -841,15 +863,8 @@ h1 {
       </section>`;
     }
 
-    const contacts = [];
-    if (p.email) contacts.push(`<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`);
-    (p.socials || []).forEach(s => {
-      const url = safeUrl(s.url);
-      if (url) contacts.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`);
-    });
-
     const head = `<div class="page-head page-head-row"><h1>${name ? `你好，我是 ${esc(name)}` : '介绍'}</h1>${editBtn}</div>`;
-    if (!name && !role && !bio.length && !contacts.length) {
+    if (!name && !role && !bio.length && !socials.length) {
       return `<section class="page">
         ${head}
         ${renderSiteNotice()}
@@ -857,12 +872,12 @@ h1 {
       </section>`;
     }
 
+    const paragraphs = bio.map(t => `<p>${esc(t)}</p>`).concat(socials.map(t => `<p>${linkifyText(t)}</p>`));
     return `<section class="page about">
       ${head}
       ${renderSiteNotice()}
       ${role ? `<p class="about-role">${esc(role)}</p>` : ''}
-      ${bio.length ? `<div class="prose">${bio.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
-      ${contacts.length ? `<div class="contact"><span class="contact-label">联系我</span>${contacts.join('')}</div>` : ''}
+      ${paragraphs.length ? `<div class="prose">${paragraphs.join('')}</div>` : ''}
     </section>`;
   }
 
@@ -1327,28 +1342,12 @@ h1 {
       .split(/\r?\n/)
       .map(s => s.trim())
       .filter(Boolean);
-    const email = String(($('#editEmail') || {}).value || '').trim();
+    const socials = String(($('#editSocials') || {}).value || '')
+      .split(/\r?\n/)
+      .map(s => s.trim())
+      .filter(Boolean);
 
-    const socials = [];
-    const lines = String(($('#editSocials') || {}).value || '').split(/\r?\n/);
-    for (const line of lines) {
-      const trimmed = line.trim();
-      if (!trimmed) continue;
-      const idx = trimmed.indexOf('|');
-      if (idx === -1) {
-        setSiteStatus('社交链接每行请写成「名字 | 链接」', 'error');
-        return;
-      }
-      const label = trimmed.slice(0, idx).trim();
-      const url = trimmed.slice(idx + 1).trim();
-      if (!label || !safeUrl(url)) {
-        setSiteStatus('社交链接需要以 http:// 或 https:// 开头', 'error');
-        return;
-      }
-      socials.push({ label, url });
-    }
-
-    saveSitePatch({ profile: { name, role, bio, email, socials } }, 'update profile');
+    saveSitePatch({ profile: { name, role, bio, socials } }, 'update profile');
   }
 
   function handleSaveWorks() {
