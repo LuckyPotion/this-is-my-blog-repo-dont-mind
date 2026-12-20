@@ -291,27 +291,336 @@ h1 {
 .post:last-child { margin-bottom: 0; }
 .post-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
 .post-title { font-size: 19px; line-height: 1.5; font-weight: 400; margin: 0; word-break: break-word; color: var(--ink); }
-.post-delete { flex: 0 0 auto; margin-top: 4px; }
+.post-tools { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; margin-top: 3px; }
+.post-tools .text-btn { white-space: nowrap; }
+.post-edit { color: var(--pink-deep); }
 .post-date { font-size: 13px; color: var(--muted); margin: 2px 0 14px; }
 .post-body { white-space: pre-wrap; word-break: break-word; color: var(--body); font-size: 15.5px; line-height: 1.9; }
+.post-rich { white-space: normal; }
+.post-rich p { margin: 0 0 .72em; white-space: pre-wrap; }
+.post-rich p:last-child { margin-bottom: 0; }
+.post-rich b, .post-rich strong { font-weight: 700; color: var(--ink); }
+.post-rich u { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 95, 147, .65); }
+.post-rich i, .post-rich em { font-style: italic; }
+.post-rich a { text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+.post-rich img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 10px 0;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .7), 0 8px 22px rgba(255, 132, 171, .14);
+}
+.post-rich ul, .post-rich ol { margin: .5em 0 .8em; padding-left: 1.5em; }
+.post-rich li { margin: .2em 0; }
+.post-rich blockquote {
+  margin: .8em 0;
+  padding: 8px 14px;
+  border-left: 4px solid var(--pink);
+  border-radius: 4px 14px 14px 4px;
+  background: #fff4f9;
+  color: #a05a78;
+}
+.rt-big { font-size: 1.35em; line-height: 1.6; }
+.post-rich .rt-tip, .rich-editor .rt-tip {
+  position: relative;
+  margin: 12px 0;
+  padding: 11px 14px 11px 15px;
+  border-radius: 4px 14px 14px 4px;
+  border-left: 4px solid var(--pink-deep);
+  background: linear-gradient(135deg, #fff2f8 0%, #fff8f2 100%);
+  color: #a34367;
+  box-shadow: 0 0 18px rgba(255, 134, 174, .13);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+.post-rich .rt-tip::before, .rich-editor .rt-tip::before {
+  content: "Tips";
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff7faa, #ff927f);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.6;
+  vertical-align: 1px;
+  box-shadow: 0 0 12px rgba(255, 108, 145, .22);
+  letter-spacing: .03em;
+}
+.post-rich .rt-tip p, .rich-editor .rt-tip p { margin: 0; }
 
-/* ===== 留言 ===== */
-.comments { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+/* ===== 表情与留言 ===== */
+.post-reactions-slot { margin-top: 18px; }
+.giscus-board-frame {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  border: 0;
+  overflow: hidden;
+  color-scheme: light;
+}
+.comments { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
 .comments-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.comments-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .comments-label { font-size: 15px; color: var(--ink); }
+.comments-hint { font-size: 12.5px; color: var(--muted); }
 .comments-toggle { flex: 0 0 auto; }
-.comments-note { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+.comments-note { font-size: 12.5px; color: var(--muted); margin: 5px 0 12px; }
 .comments .giscus { margin-top: 14px; }
 .comments .giscus iframe { border-radius: 16px; box-shadow: 0 0 18px rgba(255, 134, 174, .10); }
 .comments-title { font-size: 15px; font-weight: 400; color: var(--ink); margin: 0 0 12px; }
-.comment-list { display: grid; gap: 10px; margin-bottom: 14px; }
-.comment { font-size: 14.5px; line-height: 1.75; color: var(--body); }
-.comment-meta { color: var(--muted); font-size: 12.5px; margin-right: 10px; }
-.comment-text { white-space: pre-wrap; word-break: break-word; }
-.comment-empty { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
-.comment-form { display: grid; grid-template-columns: 116px 1fr auto; gap: 8px; align-items: center; }
-.comment-form .input { padding: 8px 10px; font-size: 14px; }
-.comment-note { color: var(--muted); font-size: 12.5px; margin: 9px 0 0; }
+.comment-list-slot { min-height: 28px; }
+.comments-loading { font-size: 13.5px; color: var(--muted); padding: 4px 0; }
+.comment-empty { color: var(--muted); font-size: 13.5px; margin: 0; padding: 2px 0; }
+.comment-error { color: #d63d66; font-size: 13.5px; margin: 0; }
+.comment-list { display: grid; gap: 18px; margin: 0; }
+.comment-item { display: flex; gap: 11px; align-items: flex-start; }
+.comment-avatar-wrap { flex: 0 0 auto; padding-top: 1px; }
+.comment-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  background: #fff2f7;
+  box-shadow: 0 0 0 1px rgba(255, 166, 195, .55), 0 0 12px rgba(255, 134, 174, .16);
+}
+.comment-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pink-deep);
+  font-size: 15px;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #ffe6f0;
+  box-shadow: 0 0 0 1px rgba(255, 166, 195, .55), 0 0 12px rgba(255, 134, 174, .16);
+}
+.comment-main { flex: 1; min-width: 0; }
+.comment-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 2px; color: var(--muted); font-size: 12.5px; }
+.comment-author { color: var(--pink-deep); font-size: 13.5px; line-height: 1.6; }
+.comment-author:hover { color: #ff7b68; }
+.comment-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff7faa, #ff6493);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.5;
+  box-shadow: 0 0 10px rgba(255, 134, 174, .24);
+}
+.comment-time { color: var(--muted); font-size: 12px; }
+.comment-body { white-space: pre-wrap; word-break: break-word; color: var(--body); font-size: 14.5px; line-height: 1.75; }
+.comment-body a, .reply-body a { text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+.comment-actions { margin-top: 4px; }
+.reply-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.reply-btn:hover { color: var(--pink-deep); }
+.replies-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 166, 195, .48);
+  background: linear-gradient(180deg, #fff8fb, #ffeef5);
+  color: var(--pink-deep);
+  font-size: 12.5px;
+  line-height: 1.5;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .55) inset, 0 0 14px rgba(255, 134, 174, .09);
+  transition: border-color .16s ease, box-shadow .16s ease, color .16s ease;
+}
+.replies-toggle:hover { border-color: var(--pink); box-shadow: 0 0 16px rgba(255, 134, 174, .20); color: var(--pink-deep); }
+.replies-chevron { flex: 0 0 auto; transition: transform .18s ease; }
+.replies-toggle.is-open .replies-chevron { transform: rotate(180deg); }
+.replies-panel {
+  display: grid;
+  gap: 11px;
+  margin-top: 8px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 196, 216, .68);
+  background: linear-gradient(180deg, #fff8fb, #fff2f7);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .55) inset, 0 0 16px rgba(255, 134, 174, .07);
+}
+.replies-panel[hidden] { display: none; }
+.reply-item { display: flex; gap: 8px; align-items: flex-start; }
+.reply-avatar-wrap { flex: 0 0 auto; padding-top: 1px; }
+.reply-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 166, 195, .45), 0 0 10px rgba(255, 134, 174, .14);
+}
+span.reply-avatar { width: 26px; height: 26px; font-size: 12px; }
+.reply-main { flex: 1; min-width: 0; }
+.reply-body { white-space: pre-wrap; word-break: break-word; color: var(--body); font-size: 13.5px; line-height: 1.7; }
+
+/* ===== 富文本编辑 ===== */
+.rich-field {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--field);
+  overflow: hidden;
+  box-shadow: 0 0 0 3px rgba(255, 196, 216, .14), 0 4px 14px rgba(255, 132, 171, .06);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.rich-field:focus-within {
+  border-color: var(--pink);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 134, 174, .16), 0 0 18px rgba(255, 134, 174, .22);
+}
+.rich-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, #fff4f9, #ffeaf2);
+  border-bottom: 1px solid var(--line);
+}
+.rt-btn {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 166, 195, .46);
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .6) inset, 0 2px 8px rgba(255, 132, 171, .08);
+  transition: border-color .16s ease, box-shadow .16s ease, color .16s ease;
+}
+.rt-btn:hover { border-color: var(--pink); color: var(--pink-deep); box-shadow: 0 0 12px rgba(255, 134, 174, .22); }
+.rt-btn-text { font-size: 13px; padding: 0 11px; color: var(--pink-deep); }
+.rt-sep { width: 1px; height: 20px; background: var(--line); margin: 0 2px; }
+.rt-swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--sw);
+  box-shadow: 0 0 0 1px rgba(255, 166, 195, .55), 0 2px 8px rgba(255, 132, 171, .14);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.rt-swatch:hover { transform: scale(1.12); box-shadow: 0 0 0 2px rgba(255, 134, 174, .5), 0 0 12px rgba(255, 134, 174, .28); }
+.rt-uploading { font-size: 12px; color: var(--pink-deep); margin-left: 2px; }
+.rt-uploading[hidden] { display: none; }
+.rich-editor {
+  min-height: 170px;
+  max-height: 70vh;
+  overflow: auto;
+  padding: 14px 16px;
+  outline: none;
+  color: var(--body);
+  font-size: 15.5px;
+  line-height: 1.9;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.rich-editor.is-empty::before { content: attr(data-placeholder); color: #cfafbe; pointer-events: none; }
+.rich-editor div, .rich-editor p { margin: 0 0 .65em; white-space: pre-wrap; }
+.rich-editor p:last-child, .rich-editor div:last-child { margin-bottom: 0; }
+.rich-editor b, .rich-editor strong { font-weight: 700; color: var(--ink); }
+.rich-editor u { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 95, 147, .65); }
+.rich-editor img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .7), 0 8px 22px rgba(255, 132, 171, .14);
+}
+.rich-editor ul, .rich-editor ol { margin: .5em 0 .8em; padding-left: 1.5em; }
+.rich-editor blockquote {
+  margin: .8em 0;
+  padding: 8px 14px;
+  border-left: 4px solid var(--pink);
+  border-radius: 4px 14px 14px 4px;
+  background: #fff4f9;
+  color: #a05a78;
+}
+.form-foot { margin-top: 14px; }
+
+/* ===== 回复弹窗 ===== */
+body.modal-open { overflow: hidden; }
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(90, 52, 68, .26);
+  backdrop-filter: blur(6px);
+}
+.reply-modal {
+  width: min(560px, 100%);
+  max-height: min(84vh, 700px);
+  overflow: auto;
+  padding: 18px 18px 15px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 148, 184, .5);
+  background: linear-gradient(180deg, #ffffff, #fff8fb);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .9) inset, 0 20px 60px rgba(255, 108, 145, .24), 0 0 40px rgba(255, 159, 143, .22);
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.modal-title { margin: 0; font-size: 17px; font-weight: 400; color: var(--ink); word-break: break-word; }
+.modal-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff5f9;
+  color: var(--pink-deep);
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-close:hover { border-color: var(--pink); }
+.modal-hint, .modal-foot-hint { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin: 4px 0 10px; }
+.modal-foot-hint { margin: 10px 0 0; text-align: center; }
+.modal-login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  margin: 8px 0 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff4f8;
+}
+.modal-login p { margin: 0; font-size: 13.5px; color: var(--body); }
+.reply-giscus-slot { min-height: 80px; }
+.reply-giscus-frame { display: block; width: 100%; min-height: 80px; border: 0; overflow: hidden; color-scheme: light; }
 
 /* ===== 页脚 ===== */
 .site-footer {
@@ -344,6 +653,15 @@ h1 {
   .posts-title { margin-top: 4px; }
   .comment-form { grid-template-columns: 1fr auto; }
   .comment-form .c-name { grid-column: 1 / -1; }
+  .rich-toolbar { gap: 5px; padding: 8px; }
+  .rt-btn { min-width: 30px; height: 29px; padding: 0 7px; }
+  .rt-btn-text { padding: 0 9px; }
+  .rt-swatch { width: 21px; height: 21px; }
+  .rich-editor { padding: 12px 13px; min-height: 150px; }
+  .comment-item { gap: 8px; }
+  .comment-avatar, .comment-avatar-fallback { width: 32px; height: 32px; }
+  .reply-modal { padding: 16px 14px 14px; border-radius: 18px; }
+  .modal-backdrop { padding: 12px; }
 }
   </style>
 </head>
@@ -395,7 +713,14 @@ h1 {
     "categoryId": "DIC_kwDOWatBn84DN7gS"
   }
 };
-    const DEFAULT_POSTS = [];
+    const DEFAULT_POSTS = [
+  {
+    "id": "p-mxw181qrm18g",
+    "title": "吉他手似乎很纯良？",
+    "date": "2026-12-20",
+    "content": "前两天又认识了一个吉他学者（算认识吗？）感觉都是那种特别纯良和腼腆的，和我印象中摇滚乐队的吉他手完全不一样呀。我以为都很狂野。\n说起来我也很喜欢乐器，而且以前还想学吉他来着。（其实是把动漫角色手中的贝斯当成吉他了）不过我只有一个木吉他和笛子Σ(⊙▽⊙\"a 。而且病弱的我根本就按不动和弦，真羡慕会弹吉他的人🎸"
+  }
+];
   </script>
   <script>
 (() => {
@@ -405,7 +730,19 @@ h1 {
   const BLOG_REPO = 'LuckyPotion/this-is-my-blog-repo-dont-mind';
   const BLOG_BRANCH = 'main';
   const OWNER_LOGIN = 'LuckyPotion';
+  const GISCUS_ORIGIN = 'https://giscus.app';
+  const GISCUS_SESSION_KEY = 'giscus-session';
+  const PENDING_REPLY_KEY = 'pinkblog_pending_reply_v1';
   const GISCUS_THEME = 'https://luckypotion.cc/assets/giscus-pink.css';
+  const RICH_COLORS = [
+    { value: '#5a3444', label: '默认' },
+    { value: '#ff5f93', label: '桃红' },
+    { value: '#ff8a65', label: '蜜桃' },
+    { value: '#d99a00', label: '奶黄' },
+    { value: '#2ea88a', label: '薄荷' },
+    { value: '#3f8fd8', label: '天蓝' },
+    { value: '#9b6cd6', label: '葡萄' }
+  ];
   const KEYS = {
     gh: 'pinkblog_gh_v1',
     posts: 'pinkblog_posts_v1',
@@ -418,16 +755,29 @@ h1 {
     posts: [],
     gh: null,
     route: 'about',
-    openComments: null,
     editing: null,
+    editingPostId: null,
     savingSite: false,
     publishing: false,
     deleting: null,
+    uploadingImages: 0,
     formStatus: { text: '', type: '' },
     ghStatus: { text: '', type: '' },
     siteStatus: { text: '', type: '' },
-    reauthNotice: ''
+    reauthNotice: '',
+    commentData: {},
+    openReplies: {},
+    commentRefreshTimers: {},
+    discussionsCache: null,
+    discussionsPromise: null,
+    giscusFrames: new Map(),
+    giscusNotice: '',
+    replyModal: null,
+    pendingReply: null
   };
+
+  let lastEditorRange = null;
+  let modalRoot = null;
 
   const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -519,6 +869,217 @@ h1 {
     return 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   }
 
+  /* ===== 帖子富文本 ===== */
+  function toHexColor(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    try {
+      const ctx = document.createElement('canvas').getContext('2d');
+      if (!ctx) return '';
+      ctx.fillStyle = '#000000';
+      ctx.fillStyle = s;
+      const out = String(ctx.fillStyle || '');
+      return /^#[0-9a-f]{6}$/i.test(out) ? out : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function safeRichImageSrc(src) {
+    const s = String(src || '').trim();
+    if (!s || s.length > 600) return '';
+    try {
+      const u = new URL(s, location.href);
+      if (!/^https?:$/i.test(u.protocol)) return '';
+      if (!/\/assets\/uploads\/[A-Za-z0-9._-]+$/.test(u.pathname)) return '';
+      return u.href;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function sanitizeRichHtml(html) {
+    const raw = String(html == null ? '' : html);
+    if (!raw.trim()) return '';
+    let doc;
+    try {
+      doc = new DOMParser().parseFromString('<div id="rt-sanitize-root">' + raw + '</div>', 'text/html');
+    } catch (e) {
+      return esc(raw);
+    }
+    const root = doc.getElementById('rt-sanitize-root');
+    if (!root) return '';
+    const wrapTag = (tag, kids) => {
+      if (!kids.length) return [];
+      const el = document.createElement(tag);
+      kids.forEach(k => el.appendChild(k));
+      return [el];
+    };
+    const collect = src => {
+      const arr = [];
+      Array.from(src.childNodes).forEach(node => {
+        cleanNode(node).forEach(x => arr.push(x));
+      });
+      return arr;
+    };
+    const isBlockEl = el => el && el.nodeType === 1 && /^(P|DIV|UL|OL|BLOCKQUOTE)$/i.test(el.tagName);
+    const groupBlocks = nodes => {
+      const result = [];
+      let inline = [];
+      const flush = () => {
+        if (!inline.length) return;
+        const p = document.createElement('p');
+        inline.forEach(x => p.appendChild(x));
+        result.push(p);
+        inline = [];
+      };
+      nodes.forEach(n => {
+        if (isBlockEl(n)) {
+          flush();
+          result.push(n);
+        } else {
+          inline.push(n);
+        }
+      });
+      flush();
+      return result;
+    };
+    const cleanNode = node => {
+      if (node.nodeType === 3) return [document.createTextNode(node.nodeValue || '')];
+      if (node.nodeType !== 1) return [];
+      const tag = node.tagName.toLowerCase();
+      if (/^(script|style|iframe|object|embed|link|meta|base|form|input|button|textarea|select|svg|math|canvas|video|audio|source|template|noscript)$/.test(tag)) return [];
+      if (tag === 'br') return [document.createElement('br')];
+      if (tag === 'img') {
+        const src = safeRichImageSrc(node.getAttribute('src'));
+        if (!src) return [];
+        const img = document.createElement('img');
+        img.setAttribute('src', src);
+        img.setAttribute('alt', String(node.getAttribute('alt') || '图片').slice(0, 120));
+        img.setAttribute('loading', 'lazy');
+        return [img];
+      }
+      if (tag === 'font') {
+        const color = toHexColor(node.getAttribute('color') || (node.style && node.style.color) || '');
+        const size = String(node.getAttribute('size') || '');
+        const big = /^[5-7]$/.test(size);
+        const kids = collect(node);
+        if (!color && !big) return kids;
+        const span = document.createElement('span');
+        if (big) span.className = 'rt-big';
+        if (color) span.style.color = color;
+        kids.forEach(k => span.appendChild(k));
+        return [span];
+      }
+      if (tag === 'span') {
+        const kids = collect(node);
+        if (!kids.length) return [];
+        let big = !!(node.classList && node.classList.contains('rt-big'));
+        const color = toHexColor(node.style && node.style.color);
+        const fw = String((node.style && node.style.fontWeight) || '');
+        const td = String((node.style && (node.style.textDecorationLine || node.style.textDecoration)) || '');
+        const fs = String((node.style && node.style.fontSize) || '');
+        const bold = fw === 'bold' || fw === 'bolder' || Number(fw) >= 600;
+        const underline = /underline/i.test(td);
+        const italic = /italic|oblique/i.test(String((node.style && node.style.fontStyle) || ''));
+        if (fs && (/large/i.test(fs) || Number.parseFloat(fs) >= 20)) big = true;
+        let wrapped = kids;
+        if (bold) wrapped = wrapTag('b', wrapped);
+        if (underline) wrapped = wrapTag('u', wrapped);
+        if (italic) wrapped = wrapTag('i', wrapped);
+        if (big || color) {
+          const span = document.createElement('span');
+          if (big) span.className = 'rt-big';
+          if (color) span.style.color = color;
+          wrapped.forEach(k => span.appendChild(k));
+          wrapped = [span];
+        }
+        return wrapped;
+      }
+      if (tag === 'b' || tag === 'strong') return wrapTag('b', collect(node));
+      if (tag === 'u' || tag === 'ins') return wrapTag('u', collect(node));
+      if (tag === 'i' || tag === 'em') return wrapTag('i', collect(node));
+      if (tag === 'a') {
+        const href = safeUrl(node.getAttribute('href'));
+        const kids = collect(node);
+        if (!href || !kids.length) return kids;
+        const a = document.createElement('a');
+        a.setAttribute('href', href);
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener nofollow');
+        kids.forEach(k => a.appendChild(k));
+        return [a];
+      }
+      if (tag === 'p' || tag === 'div' || tag === 'section' || tag === 'article' || tag === 'header' || tag === 'footer' || tag === 'main') {
+        if (tag === 'div' && node.classList && node.classList.contains('rt-tip')) {
+          const tip = document.createElement('div');
+          tip.className = 'rt-tip';
+          const kids = collect(node);
+          kids.forEach(k => tip.appendChild(k));
+          if (!tip.childNodes.length) tip.appendChild(document.createTextNode('写点提示…'));
+          return [tip];
+        }
+        const kids = collect(node);
+        if (!kids.length) return [document.createElement('br')];
+        if (kids.some(isBlockEl)) return kids;
+        const p = document.createElement('p');
+        kids.forEach(k => p.appendChild(k));
+        return [p];
+      }
+      if (tag === 'ul' || tag === 'ol') {
+        const list = document.createElement(tag);
+        const kids = collect(node);
+        kids.forEach(k => {
+          if (k.nodeType === 1 && /^(LI)$/i.test(k.tagName)) list.appendChild(k);
+          else {
+            const li = document.createElement('li');
+            li.appendChild(k);
+            list.appendChild(li);
+          }
+        });
+        return list.childNodes.length ? [list] : [];
+      }
+      if (tag === 'li') {
+        const li = document.createElement('li');
+        const kids = collect(node);
+        kids.forEach(k => {
+          if (isBlockEl(k)) {
+            const p = document.createElement('p');
+            while (k.firstChild) p.appendChild(k.firstChild);
+            li.appendChild(p);
+          } else li.appendChild(k);
+        });
+        return [li];
+      }
+      if (tag === 'blockquote') {
+        const bq = document.createElement('blockquote');
+        const kids = collect(node);
+        if (!kids.length) return [];
+        groupBlocks(kids).forEach(k => bq.appendChild(k));
+        return [bq];
+      }
+      if (tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4' || tag === 'h5' || tag === 'h6') {
+        const p = document.createElement('p');
+        const b = document.createElement('b');
+        const kids = collect(node);
+        kids.forEach(k => b.appendChild(k));
+        p.appendChild(b);
+        return [p];
+      }
+      return collect(node);
+    };
+    const nodes = collect(root);
+    const out = document.createElement('div');
+    groupBlocks(nodes).forEach(n => out.appendChild(n));
+    return out.innerHTML;
+  }
+
+  function plainToRichHtml(text) {
+    const raw = String(text == null ? '' : text);
+    if (!raw.trim()) return '';
+    return '<p>' + esc(raw).replace(/\r?\n/g, '<br>') + '</p>';
+  }
+
   /* ===== 数据整理 ===== */
   function normalizeSite(raw) {
     const base = {
@@ -599,13 +1160,18 @@ h1 {
       if (!id || seen.has(id)) id = 'p-' + Date.now().toString(36) + '-' + i;
       seen.add(id);
       const date = /^\d{4}-\d{2}-\d{2}$/.test(String(p.date || '')) ? String(p.date) : todayStr();
-      out.push({ id, title, date, content });
+      const format = p.format === 'html' ? 'html' : '';
+      const item = { id, title, date, content };
+      if (format) item.format = 'html';
+      out.push(item);
     });
     return out;
   }
 
   function stripLocal(p) {
-    return { id: p.id, title: p.title, date: p.date, content: p.content };
+    const out = { id: p.id, title: p.title, date: p.date, content: p.content };
+    if (p.format === 'html') out.format = 'html';
+    return out;
   }
 
   function toPlain(posts) {
@@ -829,10 +1395,13 @@ h1 {
 
     const app = $('#app');
     if (!app) return;
+    closeReplyModal();
+    state.giscusFrames = new Map();
     if (state.route === 'works') {
       app.innerHTML = renderWorks();
     } else if (state.route === 'posts') {
       app.innerHTML = renderPostsPage();
+      initPostsPage();
     } else if (state.route === 'owner') {
       app.innerHTML = renderOwnerLogin();
     } else {
@@ -1037,11 +1606,540 @@ h1 {
     </section>`;
   }
 
+  /* ===== 留言与表情（GitHub Discussions） ===== */
+  function giscusConfig() {
+    const c = (state.site && state.site.comments) || {};
+    if (c.provider !== 'giscus' || !c.repo || !c.repoId || !c.categoryId) return null;
+    return c;
+  }
+
+  function getGiscusSession() {
+    try {
+      const raw = localStorage.getItem(GISCUS_SESSION_KEY);
+      if (!raw) return '';
+      const v = JSON.parse(raw);
+      return typeof v === 'string' ? v : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function setGiscusSession(session) {
+    try { localStorage.setItem(GISCUS_SESSION_KEY, JSON.stringify(String(session))); } catch (e) { /* ignore */ }
+  }
+
+  function clearGiscusSession() {
+    try { localStorage.removeItem(GISCUS_SESSION_KEY); } catch (e) { /* ignore */ }
+  }
+
+  function consumeGiscusSessionFromUrl() {
+    try {
+      const url = new URL(location.href);
+      const s = url.searchParams.get('giscus');
+      if (!s) return false;
+      setGiscusSession(s);
+      url.searchParams.delete('giscus');
+      history.replaceState(null, '', url.pathname + (url.search || '') + (url.hash || ''));
+      state.giscusNotice = '';
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function currentPageUrlForGiscus() {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.delete('giscus');
+      return url.toString();
+    } catch (e) {
+      return 'https://luckypotion.cc/';
+    }
+  }
+
+  function giscusLoginUrl() {
+    return GISCUS_ORIGIN + '/api/oauth/authorize?redirect_uri=' + encodeURIComponent(currentPageUrlForGiscus());
+  }
+
+  function readPendingReply() {
+    try {
+      const raw = sessionStorage.getItem(PENDING_REPLY_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writePendingReply(value) {
+    try {
+      if (value) sessionStorage.setItem(PENDING_REPLY_KEY, JSON.stringify(value));
+      else sessionStorage.removeItem(PENDING_REPLY_KEY);
+    } catch (e) { /* ignore */ }
+  }
+
+  const GISCUS_FONT_CSS = '@font-face{font-family:"ZCOOL KuaiLe";src:url("https://luckypotion.cc/assets/zcool-kuaile.ttf") format("truetype");font-display:swap;}';
+  const GISCUS_BOARD_CSS = `@import url('${GISCUS_THEME}');
+${GISCUS_FONT_CSS}
+main{padding:0!important;background:transparent!important;font-family:"ZCOOL KuaiLe","YouYuan","Microsoft YaHei",sans-serif!important}
+.gsc-header,.gsc-timeline{display:none!important}
+.gsc-comments{padding:0!important;margin:0!important;border:0!important}
+.gsc-reactions{padding:4px 2px 0!important;margin:0!important;border:0!important;align-items:flex-start!important}
+.gsc-reactions-count{display:none!important}
+.gsc-reactions>div{margin:0!important;justify-content:flex-start!important;max-width:100%!important}
+.gsc-reactions-menu{max-width:100%!important}
+.gsc-reactions-popover{position:static!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;margin-top:8px!important;transform:none!important;box-shadow:0 8px 22px rgba(255,132,171,.16)!important;border-radius:14px!important}
+.gsc-reactions-popover::before,.gsc-reactions-popover::after{display:none!important}
+.gsc-comment-box{margin-top:10px!important;border-radius:16px!important;border-color:#ffd3e3!important;box-shadow:none!important;overflow:hidden}
+.gsc-comment-box-tabs{background:#fff2f7!important;border-color:#ffd3e3!important}
+.gsc-comment-box-main,.gsc-comment-box-preview{background:#fffbfd!important}
+.gsc-comment-box-textarea-extras{border-color:#ffd3e3!important;background:#fffbfd!important}
+.gsc-comment-box-bottom{background:transparent!important;border:0!important}
+.gsc-reply-box{margin-top:10px!important}`;
+
+  function giscusReplyCss(comment) {
+    const id = String((comment && comment.id) || '').replace(/[^0-9]/g, '');
+    const anchor = '#discussioncomment-' + id;
+    return `@import url('${GISCUS_THEME}');
+${GISCUS_FONT_CSS}
+main{padding:0!important;background:transparent!important;font-family:"ZCOOL KuaiLe","YouYuan","Microsoft YaHei",sans-serif!important}
+.gsc-reactions,.gsc-header,.gsc-comments>.gsc-comment-box{display:none!important}
+.gsc-comments{padding:0!important;margin:0!important;border:0!important}
+.gsc-timeline{margin:0!important;padding:0!important}
+.gsc-timeline>.gsc-comment{display:none!important}
+.gsc-timeline>.gsc-comment:has(.gsc-comment-header a[href$="${anchor}"]){display:block!important}
+.gsc-replies,.gsc-comment-replies-count{display:none!important}
+.gsc-comment{border:0!important;padding:0!important;margin:0!important}
+.gsc-comment>div{border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important}
+.gsc-comment-header{padding:0 0 6px!important}
+.gsc-comment-content{padding:0 0 4px!important}
+.gsc-comment-footer{margin-top:4px!important}
+.gsc-reply-box button{background:#fff5f9!important;border-color:#ffc8dc!important;color:#ff5f93!important;border-radius:12px!important;padding:8px 14px!important}
+.gsc-reply-box{margin-top:10px!important}
+.gsc-comment-box-is-reply{margin-top:8px!important;border-radius:16px!important;border:1px solid #ffd3e3!important;box-shadow:none!important;overflow:hidden}`;
+  }
+
+  function themeDataUrl(css) {
+    return 'data:text/css;charset=utf-8,' + encodeURIComponent(css);
+  }
+
+  function buildGiscusUrl(postId, opts) {
+    const c = giscusConfig();
+    if (!c) return '';
+    const origin = currentPageUrlForGiscus();
+    const params = new URLSearchParams({
+      origin,
+      session: getGiscusSession() || '',
+      theme: themeDataUrl(opts.css || ''),
+      reactionsEnabled: opts.reactions ? '1' : '0',
+      emitMetadata: '1',
+      inputPosition: 'top',
+      repo: c.repo,
+      repoId: c.repoId,
+      category: c.category || 'General',
+      categoryId: c.categoryId,
+      mapping: 'specific',
+      term: 'post:' + postId,
+      strict: '0',
+      backLink: origin
+    });
+    return GISCUS_ORIGIN + '/zh-CN/widget?' + params.toString();
+  }
+
+  function registerGiscusFrame(iframe, info) {
+    const win = iframe && iframe.contentWindow;
+    if (!win) return;
+    state.giscusFrames.set(win, Object.assign({ iframe, baseline: null }, info));
+  }
+
+  function handleGiscusMessage(e) {
+    if (e.origin !== GISCUS_ORIGIN) return;
+    const data = e.data && e.data.giscus;
+    if (!data) return;
+    const frame = state.giscusFrames.get(e.source);
+    if (!frame) return;
+    if (data.resizeHeight) {
+      const h = Math.max(36, Math.ceil(Number(data.resizeHeight) || 0));
+      if (frame.iframe) frame.iframe.style.height = h + 'px';
+    }
+    if (data.signOut) {
+      clearGiscusSession();
+      state.giscusNotice = '';
+      if (state.route === 'posts') render();
+      return;
+    }
+    if (data.error) {
+      const msg = String(data.error);
+      if (/Bad credentials|Invalid state value|State has expired/i.test(msg)) {
+        clearGiscusSession();
+        state.giscusNotice = 'GitHub 登录已过期，请重新登录。';
+        if (state.route === 'posts') render();
+      } else if (/rate limit/i.test(msg)) {
+        state.giscusNotice = 'GitHub 接口有点忙，请稍后再试。';
+      }
+      return;
+    }
+    if (data.discussion) {
+      const d = data.discussion;
+      const counts = {
+        comments: Number(d.totalCommentCount) || 0,
+        replies: Number(d.totalReplyCount) || 0
+      };
+      if (!frame.baseline) {
+        frame.baseline = counts;
+        if (frame.kind === 'board' && counts.comments + counts.replies > 0) {
+          const entry = state.commentData[frame.postId];
+          if (entry && entry.loaded && entry.comments.length < counts.comments + counts.replies) {
+            scheduleRefreshPostComments(frame.postId);
+          }
+        }
+        return;
+      }
+      const grew = counts.comments > frame.baseline.comments || counts.replies > frame.baseline.replies;
+      frame.baseline = counts;
+      if (!grew) return;
+      if (frame.kind === 'reply') {
+        const modal = state.replyModal;
+        if (modal && String(modal.commentId) === String(frame.commentId)) {
+          state.openReplies[modal.commentId] = true;
+          closeReplyModal();
+        }
+        scheduleRefreshPostComments(frame.postId);
+      } else {
+        scheduleRefreshPostComments(frame.postId);
+      }
+    }
+  }
+
+  function mountBoardGiscus(postId, slot) {
+    if (!slot || slot.dataset.mounted) return;
+    const c = giscusConfig();
+    if (!c) {
+      slot.innerHTML = '<p class="comments-note">留言功能还没配置好。</p>';
+      slot.dataset.mounted = '1';
+      return;
+    }
+    slot.dataset.mounted = '1';
+    slot.innerHTML = '';
+    const iframe = document.createElement('iframe');
+    iframe.className = 'giscus-board-frame';
+    iframe.title = '表情和留言';
+    iframe.setAttribute('scrolling', 'no');
+    iframe.setAttribute('allow', 'clipboard-write');
+    iframe.style.width = '100%';
+    iframe.style.height = '200px';
+    iframe.style.border = '0';
+    iframe.src = buildGiscusUrl(postId, { css: GISCUS_BOARD_CSS, reactions: true });
+    slot.appendChild(iframe);
+    registerGiscusFrame(iframe, { kind: 'board', postId });
+  }
+
+  /* ===== 读取 GitHub 公开留言 ===== */
+  const publicJsonCache = new Map();
+
+  async function ghPublicJson(url) {
+    const cached = publicJsonCache.get(url);
+    const headers = { 'Accept': 'application/vnd.github+json' };
+    if (cached && cached.etag) headers['If-None-Match'] = cached.etag;
+    let res;
+    try {
+      res = await fetch(url, { headers });
+    } catch (e) {
+      throw new Error('网络请求失败，请稍后重试');
+    }
+    if (res.status === 304 && cached) return cached.data;
+    if (!res.ok) {
+      const remaining = res.headers.get('x-ratelimit-remaining');
+      if (res.status === 403 || res.status === 429) {
+        if (remaining === '0' || res.status === 429) throw new Error('留言加载太频繁了，等一会儿再试');
+      }
+      throw new Error('留言加载失败（' + res.status + '）');
+    }
+    const data = await res.json();
+    publicJsonCache.set(url, { etag: res.headers.get('etag') || '', data });
+    return data;
+  }
+
+  async function fetchDiscussions(force) {
+    const now = Date.now();
+    if (!force && state.discussionsCache && now - state.discussionsCache.at < 4000) {
+      return state.discussionsCache.data;
+    }
+    if (state.discussionsPromise) return state.discussionsPromise;
+    const p = ghPublicJson(`https://api.github.com/repos/${BLOG_REPO}/discussions?per_page=100`)
+      .then(data => {
+        state.discussionsCache = { data, at: Date.now() };
+        return data;
+      })
+      .finally(() => { state.discussionsPromise = null; });
+    state.discussionsPromise = p;
+    return p;
+  }
+
+  function findDiscussionForPost(list, postId) {
+    if (!Array.isArray(list)) return null;
+    const title = 'post:' + postId;
+    const found = list.find(d => d && d.title === title);
+    if (!found) return null;
+    return { number: found.number, html_url: found.html_url, title: found.title };
+  }
+
+  async function loadPostComments(postId, opts) {
+    opts = opts || {};
+    let entry = state.commentData[postId];
+    if (!entry) {
+      entry = state.commentData[postId] = { loading: false, loaded: false, error: '', discussion: null, comments: [], at: 0 };
+    }
+    if (entry.loading) {
+      entry.pendingRefresh = true;
+      return;
+    }
+    entry.loading = true;
+    if (!entry.loaded) updateCommentSlotLoading(postId, true);
+    try {
+      if (!entry.discussion || opts.forceDiscussions) {
+        const list = await fetchDiscussions(true);
+        entry.discussion = findDiscussionForPost(list, postId);
+      }
+      let raw = [];
+      if (entry.discussion) {
+        raw = await ghPublicJson(`https://api.github.com/repos/${BLOG_REPO}/discussions/${entry.discussion.number}/comments?per_page=100`);
+        if (!Array.isArray(raw)) raw = [];
+      }
+      entry.comments = raw;
+      entry.loaded = true;
+      entry.error = '';
+      entry.at = Date.now();
+    } catch (err) {
+      if (!entry.loaded) entry.error = (err && err.message) || '留言加载失败';
+    } finally {
+      entry.loading = false;
+      renderCommentSlot(postId);
+      if (entry.pendingRefresh) {
+        entry.pendingRefresh = false;
+        scheduleRefreshPostComments(postId);
+      }
+    }
+  }
+
+  function scheduleRefreshPostComments(postId) {
+    clearTimeout(state.commentRefreshTimers[postId]);
+    state.commentRefreshTimers[postId] = setTimeout(() => {
+      const entry = state.commentData[postId];
+      if (entry) loadPostComments(postId, { forceDiscussions: !entry.discussion });
+    }, 450);
+  }
+
+  function commentSlot(postId) {
+    const slots = document.querySelectorAll('[data-comment-list]');
+    for (const slot of slots) {
+      if (slot.dataset.commentList === postId) return slot;
+    }
+    return null;
+  }
+
+  function updateCommentSlotHint(postId, text) {
+    const hints = document.querySelectorAll('[data-comments-count]');
+    for (const hint of hints) {
+      if (hint.dataset.commentsCount === postId) {
+        hint.textContent = text || '';
+        return;
+      }
+    }
+  }
+
+  function updateCommentSlotLoading(postId, loading) {
+    const slot = commentSlot(postId);
+    if (!slot) return;
+    const entry = state.commentData[postId];
+    if (loading && (!entry || !entry.loaded)) {
+      slot.innerHTML = '<div class="comments-loading">正在加载留言…</div>';
+    }
+  }
+
+  function renderCommentSlot(postId) {
+    const slot = commentSlot(postId);
+    const entry = state.commentData[postId];
+    if (!slot || !entry) return;
+    if (!entry.loaded) {
+      if (entry.error) {
+        slot.innerHTML = `<div class="comment-error">${esc(entry.error)} <button type="button" class="text-btn" data-comments-retry="${esc(postId)}">重试</button></div>`;
+        updateCommentSlotHint(postId, '加载失败');
+      } else {
+        slot.innerHTML = '<div class="comments-loading">正在加载留言…</div>';
+        updateCommentSlotHint(postId, '加载中…');
+      }
+      return;
+    }
+    const raw = entry.comments || [];
+    const top = [];
+    const byParent = {};
+    raw.forEach(c => {
+      if (!c) return;
+      if (c.parent_id == null) top.push(c);
+      else {
+        const key = String(c.parent_id);
+        if (!byParent[key]) byParent[key] = [];
+        byParent[key].push(c);
+      }
+    });
+    const topIds = new Set(top.map(c => String(c.id)));
+    raw.forEach(c => {
+      if (c && c.parent_id != null && !topIds.has(String(c.parent_id))) top.push(c);
+    });
+    const byTime = (a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0);
+    top.sort(byTime);
+    Object.keys(byParent).forEach(k => byParent[k].sort(byTime));
+    const total = raw.length;
+    slot.innerHTML = total
+      ? `<div class="comment-list">${top.map(c => renderCommentItem(c, byParent[String(c.id)] || [])).join('')}</div>`
+      : '<div class="comment-empty">还没有留言，来抢个沙发吧～</div>';
+    updateCommentSlotHint(postId, total ? `共 ${total} 条` : '还没有留言');
+    if (entry.loaded && state.pendingReply && state.pendingReply.postId === postId) {
+      const pending = state.pendingReply;
+      state.pendingReply = null;
+      writePendingReply(null);
+      setTimeout(() => openReplyModal(postId, pending.commentId, pending.login), 0);
+    }
+  }
+
+  function commentUserInfo(comment) {
+    const user = (comment && comment.user) || {};
+    const login = String(user.login || '访客');
+    const profile = safeUrl(user.html_url);
+    const avatar = safeUrl(user.avatar_url);
+    const owner = login.toLowerCase() === OWNER_LOGIN.toLowerCase() || String(comment.author_association || '').toUpperCase() === 'OWNER';
+    return { login, profile, avatar, owner };
+  }
+
+  function commentAvatarHtml(info, cls) {
+    const size = cls === 'comment-avatar' ? 36 : 26;
+    if (info.avatar) {
+      return `<img class="${cls}" src="${esc(info.avatar)}" alt="@${esc(info.login)}" width="${size}" height="${size}" loading="lazy">`;
+    }
+    return `<span class="${cls} comment-avatar-fallback" aria-hidden="true">${esc(info.login.slice(0, 1).toUpperCase())}</span>`;
+  }
+
+  function commentAuthorHtml(info) {
+    const name = info.profile
+      ? `<a class="comment-author" href="${esc(info.profile)}" target="_blank" rel="noopener nofollow">${esc(info.login)}</a>`
+      : `<span class="comment-author">${esc(info.login)}</span>`;
+    return name + (info.owner ? '<span class="comment-badge">博主</span>' : '');
+  }
+
+  function renderCommentItem(c, replies) {
+    const info = commentUserInfo(c);
+    const open = !!state.openReplies[c.id];
+    const repliesHtml = replies.length
+      ? `<button type="button" class="replies-toggle" data-replies-toggle="${esc(String(c.id))}" aria-expanded="${open ? 'true' : 'false'}">
+          <svg class="replies-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="replies-toggle-text">${open ? '收起回复' : `共 ${replies.length} 条回复`}</span>
+        </button>
+        <div class="replies-panel" data-replies-panel="${esc(String(c.id))}" ${open ? '' : 'hidden'}>${replies.map(renderReplyItem).join('')}</div>`
+      : '';
+    return `<div class="comment-item" data-comment-id="${esc(String(c.id))}">
+      <div class="comment-avatar-wrap">${commentAvatarHtml(info, 'comment-avatar')}</div>
+      <div class="comment-main">
+        <div class="comment-meta">${commentAuthorHtml(info)}<span class="comment-time">${esc(formatCommentTime(c.created_at))}</span></div>
+        <div class="comment-body">${linkifyText(c.body || '')}</div>
+        <div class="comment-actions"><button type="button" class="reply-btn" data-reply-to="${esc(String(c.id))}" data-reply-login="${esc(info.login)}">回复</button></div>
+        ${repliesHtml}
+      </div>
+    </div>`;
+  }
+
+  function renderReplyItem(r) {
+    const info = commentUserInfo(r);
+    return `<div class="reply-item" data-reply-id="${esc(String(r.id))}">
+      <div class="reply-avatar-wrap">${commentAvatarHtml(info, 'reply-avatar')}</div>
+      <div class="reply-main">
+        <div class="comment-meta">${commentAuthorHtml(info)}<span class="comment-time">${esc(formatCommentTime(r.created_at))}</span></div>
+        <div class="reply-body">${linkifyText(r.body || '')}</div>
+      </div>
+    </div>`;
+  }
+
+  function findComment(postId, commentId) {
+    const entry = state.commentData[postId];
+    if (!entry || !entry.comments) return null;
+    return entry.comments.find(c => String(c.id) === String(commentId)) || null;
+  }
+
+  function renderReplyModal(postId, comment) {
+    const info = commentUserInfo(comment);
+    const hasSession = !!getGiscusSession();
+    return `<div class="modal-backdrop" data-modal-close>
+      <div class="reply-modal" role="dialog" aria-modal="true" aria-labelledby="replyModalTitle">
+        <div class="modal-head">
+          <h3 class="modal-title" id="replyModalTitle">回复 @${esc(info.login)}</h3>
+          <button type="button" class="modal-close" data-modal-close aria-label="关闭">×</button>
+        </div>
+        ${hasSession
+          ? '<p class="modal-hint">点下面这条评论下的「写回复」，输入后发送就好～</p>'
+          : `<div class="modal-login"><p>用 GitHub 登录后才能回复。</p><button type="button" class="btn btn-sm" data-giscus-login>使用 GitHub 登录</button></div>`}
+        <div class="reply-giscus-slot" id="replyGiscusSlot"><div class="comments-loading">正在加载回复框…</div></div>
+        ${hasSession
+          ? '<p class="modal-foot-hint">看不到回复框？<button type="button" class="text-btn" data-giscus-login>重新登录 GitHub</button></p>'
+          : ''}
+      </div>
+    </div>`;
+  }
+
+  function openReplyModal(postId, commentId, fallbackLogin) {
+    const comment = findComment(postId, commentId);
+    if (!comment) return;
+    closeReplyModal(true);
+    state.replyModal = { postId, commentId: String(commentId), comment };
+    if (!modalRoot) {
+      modalRoot = document.getElementById('modalRoot');
+      if (!modalRoot) {
+        modalRoot = document.createElement('div');
+        modalRoot.id = 'modalRoot';
+        document.body.appendChild(modalRoot);
+      }
+    }
+    modalRoot.innerHTML = renderReplyModal(postId, comment);
+    document.body.classList.add('modal-open');
+    const slot = document.getElementById('replyGiscusSlot');
+    if (!slot) return;
+    if (!giscusConfig()) {
+      slot.innerHTML = '<p class="comments-note">留言功能还没配置好。</p>';
+      return;
+    }
+    const iframe = document.createElement('iframe');
+    iframe.className = 'reply-giscus-frame';
+    iframe.title = '写回复';
+    iframe.setAttribute('scrolling', 'no');
+    iframe.setAttribute('allow', 'clipboard-write');
+    iframe.style.width = '100%';
+    iframe.style.height = '220px';
+    iframe.style.border = '0';
+    iframe.src = buildGiscusUrl(postId, { css: giscusReplyCss(comment), reactions: false });
+    slot.innerHTML = '';
+    slot.appendChild(iframe);
+    registerGiscusFrame(iframe, { kind: 'reply', postId, commentId: String(commentId) });
+  }
+
+  function closeReplyModal(keepState) {
+    if (modalRoot) modalRoot.innerHTML = '';
+    document.body.classList.remove('modal-open');
+    if (!keepState) state.replyModal = null;
+    else state.replyModal = null;
+  }
+
+  /* ===== 帖子页 ===== */
   function renderPostsPage() {
     const connected = !!state.gh;
     const fs = state.formStatus || { text: '', type: '' };
+    const editingPost = state.editingPostId ? state.posts.find(p => p.id === state.editingPostId) : null;
+    const notice = state.giscusNotice
+      ? `<p class="status error site-notice">${esc(state.giscusNotice)} <button type="button" class="text-btn" data-giscus-login>重新登录</button></p>`
+      : '';
 
-    const composer = `<div class="post-panel">
+    const colorButtons = RICH_COLORS.map(c =>
+      `<button type="button" class="rt-swatch" data-rt-color="${esc(c.value)}" title="${esc(c.label)}文字" aria-label="${esc(c.label)}文字" style="--sw:${esc(c.value)}"></button>`
+    ).join('');
+
+    const composer = `<div class="post-panel" id="postComposerPanel">
       <div class="post-owner">
         <span class="owner-signed">已登录：GitHub · ${esc(OWNER_LOGIN)}</span>
         <button class="text-btn" id="ghClear" type="button">退出登录</button>
@@ -1049,14 +2147,30 @@ h1 {
       <form id="postForm" novalidate>
         <div class="field">
           <label for="postTitle">标题</label>
-          <input class="input" id="postTitle" name="title" maxlength="80" placeholder="写个标题" autocomplete="off">
+          <input class="input" id="postTitle" name="title" maxlength="80" placeholder="写个标题" autocomplete="off" value="${editingPost ? esc(editingPost.title) : ''}">
         </div>
         <div class="field">
-          <label for="postContent">正文</label>
-          <textarea class="textarea" id="postContent" name="content" placeholder="写点什么…"></textarea>
+          <label>正文</label>
+          <div class="rich-field">
+            <div class="rich-toolbar" id="richToolbar" role="toolbar" aria-label="正文格式">
+              <button type="button" class="rt-btn" data-rt="bold" title="加粗"><b>B</b></button>
+              <button type="button" class="rt-btn" data-rt="underline" title="下划线"><u>U</u></button>
+              <button type="button" class="rt-btn" data-rt="big" title="放大字体">A+</button>
+              <button type="button" class="rt-btn" data-rt="normal" title="恢复字体大小">A-</button>
+              <span class="rt-sep" aria-hidden="true"></span>
+              ${colorButtons}
+              <span class="rt-sep" aria-hidden="true"></span>
+              <button type="button" class="rt-btn rt-btn-text" data-rt="tip" title="插入 Tips 提示块">Tips</button>
+              <button type="button" class="rt-btn rt-btn-text" data-rt="image" title="插入图片">图片</button>
+              <input type="file" id="rtImageInput" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
+              <span class="rt-uploading" id="rtUploading" hidden></span>
+            </div>
+            <div class="rich-editor" id="postContent" contenteditable="true" role="textbox" aria-multiline="true" aria-label="正文" data-placeholder="写点什么…"></div>
+          </div>
         </div>
         <div class="form-foot">
-          <button class="btn" id="postSubmit" type="submit" ${state.publishing ? 'disabled' : ''}>${state.publishing ? '发布中…' : '发布'}</button>
+          <button class="btn" id="postSubmit" type="submit" ${state.publishing ? 'disabled' : ''}>${state.publishing ? '保存中…' : (editingPost ? '保存修改' : '发布')}</button>
+          ${editingPost ? '<button class="btn btn-ghost btn-sm" type="button" id="cancelEditPost">取消编辑</button>' : ''}
         </div>
         <p class="status ${fs.type || ''}" id="formStatus" ${fs.text ? '' : 'hidden'}>${esc(fs.text || '')}</p>
       </form>
@@ -1065,9 +2179,8 @@ h1 {
     return `<section class="page">
       <div class="page-head"><h1>帖子</h1></div>
       ${(!connected && state.reauthNotice) ? `<p class="status error site-notice">${esc(state.reauthNotice)} <a href="#/91vip">重新登录</a></p>` : ''}
-
+      ${notice}
       ${connected ? composer : ''}
-
       <h2 class="posts-title">全部帖子</h2>
       <div id="postsList">${renderPostsListInner()}</div>
     </section>`;
@@ -1080,125 +2193,370 @@ h1 {
 
   function renderPost(post) {
     const canDelete = !!state.gh || !!post._local;
+    const isRich = post.format === 'html';
+    let bodyHtml;
+    if (isRich) {
+      const clean = sanitizeRichHtml(post.content);
+      bodyHtml = clean || esc(post.content);
+    } else {
+      bodyHtml = esc(post.content);
+    }
     return `<article class="post" id="post-${esc(post.id)}">
       <div class="post-head">
         <h3 class="post-title">${esc(post.title)}</h3>
-        ${canDelete ? `<button class="text-btn post-delete" type="button" data-delete-post="${esc(post.id)}">删除</button>` : ''}
+        ${canDelete ? `<div class="post-tools">${state.gh ? `<button class="text-btn post-edit" type="button" data-edit-post="${esc(post.id)}">编辑</button>` : ''}<button class="text-btn post-delete" type="button" data-delete-post="${esc(post.id)}">删除</button></div>` : ''}
       </div>
       <p class="post-date">${esc(formatDate(post.date))}</p>
-      <div class="post-body">${esc(post.content)}</div>
-      <div class="comments" data-comments="${esc(post.id)}">${renderCommentsSlot(post.id)}</div>
+      <div class="post-body${isRich ? ' post-rich' : ''}">${bodyHtml}</div>
+      <div class="post-reactions-slot" data-giscus-board="${esc(post.id)}"></div>
+      <div class="comments" data-comments="${esc(post.id)}">
+        <div class="comments-head">
+          <span class="comments-label">留言</span>
+          <span class="comments-hint" data-comments-count="${esc(post.id)}">加载中…</span>
+        </div>
+        <p class="comments-note">用 GitHub 账号登录后就可以留言和回复。</p>
+        <div class="comment-list-slot" data-comment-list="${esc(post.id)}"><div class="comments-loading">正在加载留言…</div></div>
+      </div>
     </article>`;
   }
 
-  function renderCommentsSlot(postId) {
-    const open = state.openComments === postId;
-    return `<div class="comments-bar">
-      <span class="comments-label">留言</span>
-      <button class="btn btn-ghost btn-sm comments-toggle" type="button" data-comments-toggle="${esc(postId)}" aria-expanded="${open ? 'true' : 'false'}">${open ? '收起留言' : '查看留言 / 回复'}</button>
-    </div>
-    <p class="comments-note">用 GitHub 账号登录后就可以回复。</p>`;
+  function initPostsPage() {
+    if (state.route !== 'posts') return;
+    const editingPost = state.editingPostId ? state.posts.find(p => p.id === state.editingPostId) : null;
+    if (document.getElementById('postContent')) initRichEditor(editingPost);
+    mountPostsDiscussions();
+    if (state.pendingReply && !getGiscusSession()) {
+      state.pendingReply = null;
+      writePendingReply(null);
+    }
+  }
+
+  function mountPostsDiscussions() {
+    document.querySelectorAll('[data-giscus-board]').forEach(slot => {
+      mountBoardGiscus(slot.dataset.giscusBoard, slot);
+    });
+    document.querySelectorAll('[data-comment-list]').forEach(slot => {
+      const postId = slot.dataset.commentList;
+      const entry = state.commentData[postId];
+      if (entry && entry.loaded) renderCommentSlot(postId);
+      loadPostComments(postId, { forceDiscussions: true });
+    });
   }
 
   function refreshPostsList() {
     const list = $('#postsList');
     if (!list) return;
-    state.openComments = null;
+    state.giscusFrames = new Map();
     list.innerHTML = renderPostsListInner();
+    mountPostsDiscussions();
   }
 
-  function toggleComments(postId) {
-    const target = Array.from(document.querySelectorAll('[data-comments]'))
-      .find(el => el.dataset.comments === postId);
-    if (!target) return;
-    const closing = state.openComments === postId;
-    state.openComments = closing ? null : postId;
-    document.querySelectorAll('[data-comments]').forEach(el => {
-      el.innerHTML = renderCommentsSlot(el.dataset.comments);
-    });
-    document.querySelectorAll('script[data-giscus-loader]').forEach(s => s.remove());
-    if (closing) return;
-    const post = state.posts.find(p => p.id === postId);
-    if (!post) return;
-    mountComments(target, post);
+  function toggleReplies(commentId) {
+    const panel = document.querySelector(`[data-replies-panel="${commentId}"]`);
+    const btn = document.querySelector(`[data-replies-toggle="${commentId}"]`);
+    if (!panel || !btn) return;
+    const willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    state.openReplies[commentId] = willOpen;
+    const text = btn.querySelector('.replies-toggle-text');
+    const count = panel.querySelectorAll('.reply-item').length;
+    if (text) text.textContent = willOpen ? '收起回复' : `共 ${count} 条回复`;
+    btn.classList.toggle('is-open', willOpen);
   }
 
-  /* ===== 留言 ===== */
-  function mountComments(el, post) {
-    const c = (state.site && state.site.comments) || {};
-    const giscusReady = c.provider === 'giscus' && c.repo && c.repoId && c.categoryId;
+  /* ===== 富文本编辑器 ===== */
+  function updateEditorEmpty(editor) {
+    if (!editor) return;
+    const has = editor.textContent.trim().length > 0 || !!editor.querySelector('img, .rt-tip');
+    editor.classList.toggle('is-empty', !has);
+  }
 
-    if (giscusReady) {
-      el.innerHTML = `<div class="comments-bar">
-          <span class="comments-label">留言</span>
-          <button class="btn btn-ghost btn-sm comments-toggle" type="button" data-comments-toggle="${esc(post.id)}" aria-expanded="true">收起留言</button>
-        </div>
-        <p class="comments-note">用 GitHub 账号登录后就可以回复。</p>
-        <div class="giscus"></div>`;
-      const s = document.createElement('script');
-      s.src = 'https://giscus.app/client.js';
-      s.async = true;
-      s.crossOrigin = 'anonymous';
-      s.dataset.giscusLoader = post.id;
-      const attrs = {
-        'data-repo': c.repo,
-        'data-repo-id': c.repoId,
-        'data-category': c.category || 'General',
-        'data-category-id': c.categoryId,
-        'data-mapping': 'specific',
-        'data-term': 'post:' + post.id,
-        'data-strict': '0',
-        'data-reactions-enabled': '1',
-        'data-emit-metadata': '0',
-        'data-input-position': 'top',
-        'data-theme': GISCUS_THEME,
-        'data-lang': 'zh-CN',
-        'data-loading': 'lazy'
-      };
-      Object.keys(attrs).forEach(k => s.setAttribute(k, attrs[k]));
-      el.querySelector('.giscus').appendChild(s);
+  function rememberEditorRange() {
+    const editor = document.getElementById('postContent');
+    if (!editor) return;
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    const range = sel.getRangeAt(0);
+    if (editor.contains(range.commonAncestorContainer)) lastEditorRange = range.cloneRange();
+  }
+
+  function restoreEditorRange(editor) {
+    if (!editor) return;
+    editor.focus();
+    const sel = window.getSelection();
+    if (!sel) return;
+    if (lastEditorRange && editor.contains(lastEditorRange.commonAncestorContainer)) {
+      sel.removeAllRanges();
+      sel.addRange(lastEditorRange);
       return;
     }
-
-    renderLocalComments(el, post);
+    const range = document.createRange();
+    range.selectNodeContents(editor);
+    range.collapse(false);
+    sel.removeAllRanges();
+    sel.addRange(range);
   }
 
-  function renderLocalComments(el, post) {
-    const key = 'p:' + post.id;
-    const all = readStore(KEYS.comments);
-    const list = all && typeof all === 'object' && Array.isArray(all[key]) ? all[key] : [];
-
-    el.innerHTML = `<p class="comments-title">留言</p>
-      ${list.length
-        ? `<div class="comment-list">${list.map(c => `<div class="comment"><span class="comment-meta">${esc(c.name || '匿名')} · ${esc(formatCommentTime(c.time))}</span><span class="comment-text">${esc(c.text)}</span></div>`).join('')}</div>`
-        : '<p class="comment-empty">还没有留言。</p>'}
-      <form class="comment-form" novalidate>
-        <input class="input c-name" name="name" maxlength="20" placeholder="昵称（可选）" autocomplete="nickname" aria-label="昵称">
-        <input class="input c-text" name="text" maxlength="300" placeholder="写下留言…" autocomplete="off" aria-label="留言内容">
-        <button class="btn btn-sm" type="submit">留言</button>
-      </form>
-      <p class="comment-note">留言只保存在当前浏览器。</p>`;
-
-    const form = el.querySelector('form');
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const text = String(form.elements.text.value || '').trim();
-      const name = String(form.elements.name.value || '').trim().slice(0, 20) || '匿名';
-      if (!text) {
-        form.elements.text.focus();
-        return;
+  function normalizeEditorInline(editor) {
+    if (!editor) return;
+    Array.from(editor.querySelectorAll('font')).forEach(font => {
+      const size = String(font.getAttribute('size') || '');
+      const colorRaw = font.getAttribute('color') || (font.style && font.style.color) || '';
+      const color = toHexColor(colorRaw);
+      const big = /^[5-7]$/.test(size);
+      if (big || color) {
+        const span = document.createElement('span');
+        if (big) span.className = 'rt-big';
+        if (color) span.style.color = color;
+        while (font.firstChild) span.appendChild(font.firstChild);
+        font.replaceWith(span);
+      } else if (size === '3') {
+        const frag = document.createDocumentFragment();
+        while (font.firstChild) frag.appendChild(font.firstChild);
+        font.replaceWith(frag);
+      } else {
+        const frag = document.createDocumentFragment();
+        while (font.firstChild) frag.appendChild(font.firstChild);
+        font.replaceWith(frag);
       }
-      const stored = readStore(KEYS.comments);
-      const data = stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
-      const arr = Array.isArray(data[key]) ? data[key] : [];
-      arr.push({ name, text: text.slice(0, 300), time: Date.now() });
-      data[key] = arr;
-      if (!writeStore(KEYS.comments, data)) {
-        window.alert('留言保存失败：浏览器存储不可用。');
-        return;
-      }
-      renderLocalComments(el, post);
     });
+    Array.from(editor.querySelectorAll('span')).forEach(span => {
+      const fs = String((span.style && span.style.fontSize) || '');
+      if (fs && (/large/i.test(fs) || Number.parseFloat(fs) >= 20)) span.classList.add('rt-big');
+      if (fs) span.style.removeProperty('font-size');
+    });
+  }
+
+  function applyRichCommand(cmd, value) {
+    const editor = document.getElementById('postContent');
+    if (!editor) return;
+    restoreEditorRange(editor);
+    try {
+      document.execCommand('styleWithCSS', false, false);
+      if (cmd === 'bold' || cmd === 'underline') {
+        document.execCommand(cmd, false, null);
+      } else if (cmd === 'big') {
+        document.execCommand('fontSize', false, '6');
+        normalizeEditorInline(editor);
+      } else if (cmd === 'normal') {
+        document.execCommand('fontSize', false, '3');
+        normalizeEditorInline(editor);
+      } else if (cmd === 'color') {
+        document.execCommand('styleWithCSS', false, true);
+        document.execCommand('foreColor', false, value || RICH_COLORS[1].value);
+        document.execCommand('styleWithCSS', false, false);
+        normalizeEditorInline(editor);
+      } else if (cmd === 'tip') {
+        insertTipBlock(editor);
+      }
+    } catch (e) { /* ignore */ }
+    updateEditorEmpty(editor);
+    rememberEditorRange();
+  }
+
+  function insertTipBlock(editor) {
+    restoreEditorRange(editor);
+    const sel = window.getSelection();
+    const picked = sel && sel.rangeCount ? sel.toString().trim() : '';
+    const tip = document.createElement('div');
+    tip.className = 'rt-tip';
+    tip.textContent = picked || '写点提示…';
+    const after = document.createElement('p');
+    after.appendChild(document.createElement('br'));
+    const range = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+    let inserted = false;
+    if (range && editor.contains(range.commonAncestorContainer)) {
+      let block = range.startContainer;
+      while (block && block !== editor && !(block.nodeType === 1 && /^(P|DIV)$/i.test(block.tagName))) {
+        block = block.parentNode;
+      }
+      if (block && block !== editor && block.parentNode) {
+        if (!range.collapsed) {
+          range.deleteContents();
+          if (!block.textContent.trim() && !block.querySelector('img')) {
+            block.parentNode.insertBefore(tip, block.nextSibling);
+            block.parentNode.insertBefore(after, tip.nextSibling);
+            block.remove();
+          } else {
+            block.parentNode.insertBefore(tip, block.nextSibling);
+            block.parentNode.insertBefore(after, tip.nextSibling);
+          }
+        } else {
+          block.parentNode.insertBefore(tip, block.nextSibling);
+          block.parentNode.insertBefore(after, tip.nextSibling);
+        }
+        inserted = true;
+      }
+    }
+    if (!inserted) {
+      editor.appendChild(tip);
+      editor.appendChild(after);
+    }
+    const r = document.createRange();
+    if (!picked && tip.firstChild) {
+      r.setStart(tip.firstChild, 0);
+      r.setEnd(tip.firstChild, tip.firstChild.nodeValue.length);
+    } else {
+      r.selectNodeContents(after);
+      r.collapse(true);
+    }
+    const s = window.getSelection();
+    if (s) {
+      s.removeAllRanges();
+      s.addRange(r);
+    }
+    updateEditorEmpty(editor);
+    rememberEditorRange();
+  }
+
+  function initRichEditor(editingPost) {
+    const editor = document.getElementById('postContent');
+    if (!editor) return;
+    if (editingPost) {
+      editor.innerHTML = editingPost.format === 'html'
+        ? sanitizeRichHtml(editingPost.content)
+        : plainToRichHtml(editingPost.content);
+    }
+    lastEditorRange = null;
+    updateEditorEmpty(editor);
+    editor.addEventListener('input', () => {
+      updateEditorEmpty(editor);
+      if (editor.innerHTML === '<br>' || editor.innerHTML === '<div><br></div>') {
+        editor.innerHTML = '';
+        updateEditorEmpty(editor);
+      }
+    });
+    editor.addEventListener('keyup', rememberEditorRange);
+    editor.addEventListener('mouseup', rememberEditorRange);
+    editor.addEventListener('blur', rememberEditorRange);
+    editor.addEventListener('paste', handleEditorPaste);
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const s = String(reader.result || '');
+        const i = s.indexOf(',');
+        resolve(i >= 0 ? s.slice(i + 1) : s);
+      };
+      reader.onerror = () => reject(new Error('读取图片失败'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function imageExt(file) {
+    if (/png/i.test(file.type || '')) return 'png';
+    if (/jpe?g/i.test(file.type || '')) return 'jpg';
+    if (/gif/i.test(file.type || '')) return 'gif';
+    if (/webp/i.test(file.type || '')) return 'webp';
+    const m = /\.([a-z0-9]+)$/i.exec(String(file.name || ''));
+    return m ? m[1].toLowerCase() : 'png';
+  }
+
+  async function uploadPostImage(file) {
+    if (!state.gh) throw new Error('请先登录');
+    if (!/^image\/(png|jpe?g|gif|webp)$/i.test(file.type || '')) {
+      throw new Error('只支持 png / jpg / gif / webp 图片');
+    }
+    if (file.size > 8 * 1024 * 1024) throw new Error('单张图片不能超过 8MB');
+    const ext = imageExt(file);
+    const name = `img-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+    const path = `assets/uploads/${name}`;
+    const b64 = await fileToBase64(file);
+    await ghRequest(state.gh, 'PUT', `/repos/${state.gh.repo}/contents/${path}`, {
+      message: 'upload image: ' + name,
+      content: b64,
+      branch: state.gh.branch
+    });
+    return `${location.origin}/assets/uploads/${name}`;
+  }
+
+  function updateUploadIndicator() {
+    const el = document.getElementById('rtUploading');
+    const btn = document.getElementById('postSubmit');
+    if (el) {
+      if (state.uploadingImages > 0) {
+        el.hidden = false;
+        el.textContent = `图片上传中（${state.uploadingImages}）…`;
+      } else {
+        el.hidden = true;
+        el.textContent = '';
+      }
+    }
+    if (btn && !state.publishing) btn.disabled = state.uploadingImages > 0;
+  }
+
+  function insertImageAtEditor(url, alt) {
+    const editor = document.getElementById('postContent');
+    if (!editor) return;
+    restoreEditorRange(editor);
+    const imgHtml = `<img src="${esc(url)}" alt="${esc(alt || '图片')}">`;
+    try {
+      document.execCommand('insertHTML', false, imgHtml);
+    } catch (e) { /* ignore */ }
+    updateEditorEmpty(editor);
+    rememberEditorRange();
+  }
+
+  async function handleEditorImageFiles(fileList) {
+    const files = Array.from(fileList || []).filter(f => f && /^image\//i.test(f.type || ''));
+    if (!files.length) return;
+    if (!state.gh) {
+      setFormStatus('请先登录', 'error');
+      return;
+    }
+    rememberEditorRange();
+    const savedRange = lastEditorRange ? lastEditorRange.cloneRange() : null;
+    state.uploadingImages += files.length;
+    updateUploadIndicator();
+    let uploaded = 0;
+    for (const file of files) {
+      try {
+        const url = await uploadPostImage(file);
+        if (savedRange) {
+          lastEditorRange = savedRange.cloneRange();
+        }
+        insertImageAtEditor(url, file.name || '图片');
+        uploaded += 1;
+      } catch (err) {
+        setFormStatus('图片上传失败：' + ((err && err.message) || '请稍后重试'), 'error');
+      } finally {
+        state.uploadingImages = Math.max(0, state.uploadingImages - 1);
+        updateUploadIndicator();
+      }
+    }
+    if (uploaded > 0) setFormStatus(`已上传 ${uploaded} 张图片，发布后就能看到。`, 'ok');
+  }
+
+  function handleEditorPaste(e) {
+    const editor = e.currentTarget;
+    const cd = e.clipboardData;
+    if (!cd) return;
+    const files = [];
+    if (cd.items) {
+      for (const item of cd.items) {
+        if (item && item.kind === 'file' && /^image\//i.test(item.type || '')) {
+          const f = item.getAsFile();
+          if (f) files.push(f);
+        }
+      }
+    }
+    if (files.length) {
+      e.preventDefault();
+      rememberEditorRange();
+      handleEditorImageFiles(files);
+      return;
+    }
+    const text = cd.getData('text/plain') || '';
+    if (text) {
+      e.preventDefault();
+      restoreEditorRange(editor);
+      try { document.execCommand('insertText', false, text); } catch (err) { /* ignore */ }
+      updateEditorEmpty(editor);
+      rememberEditorRange();
+    }
   }
 
   /* ===== 状态提示 ===== */
@@ -1228,66 +2586,88 @@ h1 {
       return;
     }
     const titleEl = $('#postTitle');
-    const contentEl = $('#postContent');
+    const editor = $('#postContent');
     const btn = $('#postSubmit');
     const title = String((titleEl && titleEl.value) || '').trim();
-    const content = String((contentEl && contentEl.value) || '').trim();
+    const content = sanitizeRichHtml(editor ? editor.innerHTML : '');
+    const plain = editor ? editor.textContent.replace(/\u00a0/g, ' ').trim() : '';
+    const hasVisual = !!(editor && editor.querySelector('img, .rt-tip'));
 
     if (!title) {
       setFormStatus('请填写标题', 'error');
       if (titleEl) titleEl.focus();
       return;
     }
-    if (!content) {
+    if (!plain && !hasVisual) {
       setFormStatus('请填写正文', 'error');
-      if (contentEl) contentEl.focus();
+      if (editor) restoreEditorRange(editor);
+      return;
+    }
+    if (state.uploadingImages > 0) {
+      setFormStatus('图片还在上传中，稍等一下再发布～', 'error');
       return;
     }
 
+    const editingPost = state.editingPostId ? state.posts.find(p => p.id === state.editingPostId) : null;
     state.publishing = true;
     setFormStatus('', '');
     if (btn) {
       btn.disabled = true;
-      btn.textContent = '发布中…';
+      btn.textContent = editingPost ? '保存中…' : '发布中…';
     }
 
-    const post = { id: newId(), title, date: todayStr(), content };
+    const post = editingPost
+      ? { id: editingPost.id, title, date: editingPost.date, content, format: 'html' }
+      : { id: newId(), title, date: todayStr(), content, format: 'html' };
 
     try {
-      await publishRemote(post);
-
+      await publishRemote(post, !!editingPost);
       state.publishing = false;
+      state.editingPostId = null;
       if (titleEl) titleEl.value = '';
-      if (contentEl) contentEl.value = '';
+      if (editor) {
+        editor.innerHTML = '';
+        updateEditorEmpty(editor);
+      }
+      lastEditorRange = null;
+      const cancel = $('#cancelEditPost');
+      if (cancel) cancel.remove();
       if (btn) {
         btn.disabled = false;
         btn.textContent = '发布';
       }
-      setFormStatus('已发布。', 'ok');
+      setFormStatus(editingPost ? '已保存修改。' : '已发布。', 'ok');
       refreshPostsList();
     } catch (err) {
       state.publishing = false;
       if (btn) {
         btn.disabled = false;
-        btn.textContent = '发布';
+        btn.textContent = editingPost ? '保存修改' : '发布';
       }
       setFormStatus((err && err.message) || '发布失败，请稍后重试', 'error');
     }
   }
 
-  async function publishRemote(post) {
+  async function publishRemote(post, editing) {
     const cfg = state.gh;
     const remote = await ghGetFile(cfg, 'data/posts.json');
     let base = remote && Array.isArray(remote.data) ? normalizePosts(remote.data) : [];
     const sha = remote ? remote.sha : null;
+    let message = 'post: ' + post.title;
 
-    const ids = new Set(base.map(p => p.id));
-    const extra = state.posts
-      .filter(p => p._local && !ids.has(p.id))
-      .map(stripLocal);
-
-    base = [stripLocal(post)].concat(extra, base);
-    await ghPutFile(cfg, 'data/posts.json', JSON.stringify(base, null, 2) + '\n', 'post: ' + post.title, sha);
+    if (editing) {
+      const idx = base.findIndex(p => p.id === post.id);
+      if (idx >= 0) base[idx] = stripLocal(Object.assign({}, base[idx], post));
+      else base.unshift(stripLocal(post));
+      message = 'edit post: ' + post.title;
+    } else {
+      const ids = new Set(base.map(p => p.id));
+      const extra = state.posts
+        .filter(p => p._local && !ids.has(p.id))
+        .map(stripLocal);
+      base = [stripLocal(post)].concat(extra, base);
+    }
+    await ghPutFile(cfg, 'data/posts.json', JSON.stringify(base, null, 2) + '\n', message, sha);
     state.posts = base;
     removeStore(KEYS.posts);
   }
@@ -1311,7 +2691,12 @@ h1 {
       }
       state.posts = base;
       setFormStatus('已删除。', 'ok');
-      refreshPostsList();
+      if (state.editingPostId === id) {
+        state.editingPostId = null;
+        render();
+      } else {
+        refreshPostsList();
+      }
     } catch (err) {
       setFormStatus((err && err.message) || '删除失败，请稍后重试', 'error');
     } finally {
@@ -1503,9 +2888,30 @@ h1 {
 
   /* ===== 事件 ===== */
   function handleClick(e) {
+    const closeTarget = e.target && e.target.closest ? e.target.closest('[data-modal-close]') : null;
+    if (closeTarget) {
+      const modal = closeTarget.closest('.reply-modal');
+      if (!modal || e.target === closeTarget || closeTarget.classList.contains('modal-close')) {
+        e.preventDefault();
+        closeReplyModal();
+        return;
+      }
+    }
     const btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
 
+    if (btn.hasAttribute('data-giscus-login')) {
+      e.preventDefault();
+      if (state.replyModal && state.replyModal.comment) {
+        writePendingReply({
+          postId: state.replyModal.postId,
+          commentId: String(state.replyModal.commentId),
+          login: commentUserInfo(state.replyModal.comment).login
+        });
+      }
+      location.href = giscusLoginUrl();
+      return;
+    }
     if (btn.id === 'ghSave') {
       e.preventDefault();
       connectGitHub(btn);
@@ -1541,14 +2947,79 @@ h1 {
       if (row) row.remove();
       return;
     }
-    if (btn.dataset.commentsToggle) {
+    if (btn.hasAttribute('data-replies-toggle')) {
       e.preventDefault();
-      toggleComments(btn.dataset.commentsToggle);
+      toggleReplies(btn.dataset.repliesToggle);
+      return;
+    }
+    if (btn.hasAttribute('data-reply-to')) {
+      e.preventDefault();
+      const postEl = btn.closest('[data-comments]');
+      if (!postEl) return;
+      openReplyModal(postEl.dataset.comments, btn.dataset.replyTo, btn.dataset.replyLogin);
+      return;
+    }
+    if (btn.hasAttribute('data-comments-retry')) {
+      e.preventDefault();
+      const postId = btn.dataset.commentsRetry;
+      const entry = state.commentData[postId];
+      if (entry) {
+        entry.error = '';
+        loadPostComments(postId, { forceDiscussions: !entry.discussion });
+      }
+      return;
+    }
+    if (btn.hasAttribute('data-edit-post')) {
+      e.preventDefault();
+      if (!state.gh) return;
+      const id = btn.dataset.editPost;
+      if (!state.posts.some(p => p.id === id)) return;
+      state.editingPostId = id;
+      state.formStatus = { text: '', type: '' };
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (btn.id === 'cancelEditPost') {
+      e.preventDefault();
+      state.editingPostId = null;
+      state.formStatus = { text: '', type: '' };
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (btn.dataset.rt) {
+      e.preventDefault();
+      const cmd = btn.dataset.rt;
+      if (cmd === 'image') {
+        rememberEditorRange();
+        const input = $('#rtImageInput');
+        if (input) {
+          input.value = '';
+          input.click();
+        }
+      } else {
+        applyRichCommand(cmd);
+      }
+      return;
+    }
+    if (btn.dataset.rtColor) {
+      e.preventDefault();
+      applyRichCommand('color', btn.dataset.rtColor);
       return;
     }
     if (btn.dataset.deletePost) {
       e.preventDefault();
       deletePost(btn.dataset.deletePost);
+    }
+  }
+
+  function handleChange(e) {
+    const t = e.target;
+    if (t && t.id === 'rtImageInput') {
+      const files = t.files ? Array.from(t.files) : [];
+      t.value = '';
+      if (files.length) handleEditorImageFiles(files);
     }
   }
 
@@ -1578,24 +3049,44 @@ h1 {
 
   /* ===== 启动 ===== */
   async function init() {
+    modalRoot = document.getElementById('modalRoot');
+    if (!modalRoot) {
+      modalRoot = document.createElement('div');
+      modalRoot.id = 'modalRoot';
+      document.body.appendChild(modalRoot);
+    }
     state.gh = sanitizeGh(readStore(KEYS.gh));
     state.reauthNotice = readReauth();
+    state.pendingReply = readPendingReply();
+    consumeGiscusSessionFromUrl();
     await loadData();
     state.route = parseRoute();
+
+    window.addEventListener('message', handleGiscusMessage);
+    document.addEventListener('click', handleClick);
+    document.addEventListener('change', handleChange);
+    document.addEventListener('submit', handleSubmit);
+    document.addEventListener('mousedown', e => {
+      const t = e.target && e.target.closest ? e.target.closest('#richToolbar button') : null;
+      if (t) e.preventDefault();
+    });
+    document.addEventListener('selectionchange', () => {
+      if (document.getElementById('postContent')) rememberEditorRange();
+    });
+
     render();
 
     const stored = state.gh;
     if (stored && !stored.writeOk) verifyStoredLogin(stored);
 
-    document.addEventListener('click', handleClick);
-    document.addEventListener('submit', handleSubmit);
     window.addEventListener('hashchange', () => {
       state.route = parseRoute();
-      state.openComments = null;
       state.editing = null;
+      state.editingPostId = null;
       state.formStatus = { text: '', type: '' };
       state.ghStatus = { text: '', type: '' };
       state.siteStatus = { text: '', type: '' };
+      state.pendingReply = null;
       render();
       window.scrollTo(0, 0);
     });
