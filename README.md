@@ -25,37 +25,29 @@ new-chat/
 
 ---
 
-## 一、部署到 GitHub Pages
+## 一、GitHub Pages 部署
 
-### 1. 建仓库并推送
+博客已经上线：
 
-在 GitHub 新建一个**公开仓库**（免费账号的 GitHub Pages 和 Giscus 留言都需要公开仓库），然后在本项目目录执行：
+- 仓库：<https://github.com/LuckyPotion/fuyu>（公开）
+- 线上地址：<https://luckypotion.github.io/fuyu/>
+- Pages 设置：`main` 分支 / `/(root)`，由 GitHub Pages 自动构建
+
+以后更新只需要在项目目录提交并推送：
 
 ```powershell
 cd "C:\Users\Administrator\DoubaoWork\chats\2026-12-20\new-chat"
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-git push -u origin main
+git add -A
+git commit -m "update"
+git push
 ```
 
-- 本仓库已有 `main` 分支和提交，推送时按提示完成 GitHub 登录即可。
-- 现有提交作者是占位身份，不影响部署；想换成自己可以执行 `git config user.name "..."` 与 `git config user.email "..."` 后再提交。
-- 不要使用 GitHub 网页上传 `.zip`，那样不会自动解压；用 Git 推送，或确保 `index.html`、`data/` 位于仓库**根目录**。
+推送后等 1 分钟左右自动生效。如果之后改了仓库名或换了仓库，到新仓库 **Settings → Pages** 确认 Source 为 `Deploy from a branch` → `main` / `/(root)`。
 
-### 2. 打开 Pages
-
-1. 仓库页面 → **Settings** → **Pages**
-2. **Build and deployment** → **Source** 选 `Deploy from a branch`
-3. **Branch** 选 `main`，目录选 `/(root)` → **Save**
-4. 等 1–3 分钟，访问：
-   - 普通仓库：`https://<你的用户名>.github.io/<仓库名>/`
-   - 如果仓库名正好是 `<你的用户名>.github.io`：`https://<你的用户名>.github.io/`
-
-之后每次推送都会自动重新发布，通常 1 分钟内生效。
-
-### 3. 以后找到域名了
+### 以后找到域名了
 
 1. 先在域名服务商处添加 DNS 解析：
-   - 子域名（如 `blog.example.com`）：添加 `CNAME` 记录，指向 `<你的用户名>.github.io`
+   - 子域名（如 `blog.example.com`）：添加 `CNAME` 记录，指向 `luckypotion.github.io`
    - 根域名（如 `example.com`）：添加 4 条 `A` 记录，指向 GitHub Pages 当前文档列出的地址（`185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`，以 GitHub 官方文档为准）
 2. 回到仓库 **Settings → Pages → Custom domain**，填入域名并保存（GitHub 会在仓库根目录自动生成 `CNAME` 文件）
 3. 等 DNS 生效（可能几十分钟），勾选 **Enforce HTTPS**
@@ -78,7 +70,7 @@ git push -u origin main
     ],
     "email": "hello@example.com",
     "socials": [
-      { "label": "GitHub", "url": "https://github.com/你的用户名" }
+      { "label": "GitHub", "url": "https://github.com/LuckyPotion" }
     ]
   },
   "works": [
