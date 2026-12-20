@@ -67,6 +67,168 @@ button:disabled { cursor: default; }
 
 .wrap { width: min(100% - 40px, 760px); margin: 0 auto; }
 
+/* ===== 泡在粉桃色酒液里的流光背景 ===== */
+.wine-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 14% 8%, rgba(255, 158, 194, .46), transparent 42%),
+    radial-gradient(ellipse at 88% 14%, rgba(255, 198, 172, .40), transparent 40%),
+    radial-gradient(ellipse at 48% 102%, rgba(255, 131, 174, .40), transparent 50%),
+    linear-gradient(155deg, #fff4f9 0%, #ffe4ef 34%, #ffd7e6 60%, #ffedf2 100%);
+}
+.wine-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 44%, rgba(255, 118, 160, .13) 100%);
+}
+.wine-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(68px);
+  pointer-events: none;
+  will-change: transform;
+}
+.wine-orb-1 {
+  width: 58vmax;
+  height: 58vmax;
+  left: -24vmax;
+  top: -26vmax;
+  background: radial-gradient(circle at 40% 42%, rgba(255, 113, 165, .56) 0%, rgba(255, 151, 190, .32) 42%, rgba(255, 186, 208, 0) 70%);
+  animation: wine-orb-1 24s ease-in-out infinite alternate;
+}
+.wine-orb-2 {
+  width: 54vmax;
+  height: 54vmax;
+  right: -22vmax;
+  bottom: -26vmax;
+  background: radial-gradient(circle at 46% 44%, rgba(255, 163, 134, .45) 0%, rgba(255, 200, 180, .25) 44%, rgba(255, 218, 205, 0) 72%);
+  animation: wine-orb-2 28s ease-in-out infinite alternate;
+}
+.wine-orb-3 {
+  width: 44vmax;
+  height: 44vmax;
+  left: 28%;
+  top: 20%;
+  background: radial-gradient(circle, rgba(255, 244, 248, .68) 0%, rgba(255, 184, 210, .28) 46%, rgba(255, 184, 210, 0) 70%);
+  animation: wine-orb-3 21s ease-in-out infinite alternate;
+}
+.wine-orb-4 {
+  width: 36vmax;
+  height: 36vmax;
+  right: 2%;
+  top: 2%;
+  background: radial-gradient(circle, rgba(255, 208, 224, .62) 0%, rgba(255, 139, 182, .20) 52%, rgba(255, 139, 182, 0) 72%);
+  animation: wine-orb-4 19s ease-in-out infinite alternate-reverse;
+}
+.wine-swirl {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 138vmax;
+  height: 138vmax;
+  margin: -69vmax 0 0 -69vmax;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, transparent 0deg, rgba(255, 255, 255, .32) 38deg, transparent 92deg, rgba(255, 128, 174, .20) 142deg, transparent 205deg, rgba(255, 212, 188, .24) 260deg, transparent 318deg, rgba(255, 255, 255, .18) 350deg, transparent 360deg);
+  filter: blur(44px);
+  opacity: .58;
+  will-change: transform;
+  animation: wine-swirl 52s linear infinite;
+}
+.wine-sheen {
+  position: absolute;
+  left: -24vw;
+  width: 150vw;
+  height: 46vh;
+  border-radius: 50%;
+  filter: blur(34px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: linear-gradient(100deg, transparent 12%, rgba(255, 255, 255, .28) 34%, rgba(255, 243, 247, .44) 46%, rgba(255, 255, 255, .10) 58%, transparent 76%);
+}
+.wine-sheen-1 {
+  top: 2%;
+  animation: wine-sheen-1 17s ease-in-out infinite alternate;
+}
+.wine-sheen-2 {
+  top: 50%;
+  background: linear-gradient(100deg, transparent 14%, rgba(255, 234, 221, .20) 36%, rgba(255, 255, 255, .34) 48%, rgba(255, 233, 242, .12) 60%, transparent 78%);
+  animation: wine-sheen-2 23s ease-in-out infinite alternate;
+}
+.wine-bubbles { position: absolute; inset: 0; }
+.wine-bubble {
+  position: absolute;
+  bottom: -14vh;
+  left: var(--x, 10%);
+  width: var(--s, 12px);
+  height: var(--s, 12px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .58);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .95) 0%, rgba(255, 246, 250, .55) 26%, rgba(255, 192, 220, .26) 55%, rgba(255, 160, 200, .06) 76%);
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, .55), 0 0 9px rgba(255, 146, 192, .18);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: wine-bubble var(--d, 22s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.wine-bubble:nth-child(1) { --x: 7%; --s: 13px; --d: 24s; --delay: -3s; --sway: 4vw; --o: .48; }
+.wine-bubble:nth-child(2) { --x: 17%; --s: 8px; --d: 19s; --delay: -11s; --sway: -3vw; --o: .40; }
+.wine-bubble:nth-child(3) { --x: 29%; --s: 18px; --d: 29s; --delay: -17s; --sway: 5vw; --o: .38; }
+.wine-bubble:nth-child(4) { --x: 41%; --s: 6px; --d: 22s; --delay: -6s; --sway: -4vw; --o: .44; }
+.wine-bubble:nth-child(5) { --x: 54%; --s: 11px; --d: 26s; --delay: -21s; --sway: 4vw; --o: .40; }
+.wine-bubble:nth-child(6) { --x: 66%; --s: 16px; --d: 31s; --delay: -13s; --sway: -5vw; --o: .36; }
+.wine-bubble:nth-child(7) { --x: 77%; --s: 7px; --d: 20s; --delay: -8s; --sway: 3vw; --o: .44; }
+.wine-bubble:nth-child(8) { --x: 87%; --s: 12px; --d: 25s; --delay: -19s; --sway: -3vw; --o: .40; }
+.wine-bubble:nth-child(9) { --x: 94%; --s: 9px; --d: 21s; --delay: -1s; --sway: 2vw; --o: .38; }
+@keyframes wine-orb-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate3d(5vmax, 4vmax, 0) scale(1.09) rotate(16deg); }
+  100% { transform: translate3d(-3vmax, 8vmax, 0) scale(.95) rotate(-10deg); }
+}
+@keyframes wine-orb-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate3d(-4vmax, -4vmax, 0) scale(1.05) rotate(-10deg); }
+  100% { transform: translate3d(-7vmax, -7vmax, 0) scale(1.12) rotate(-18deg); }
+}
+@keyframes wine-orb-3 {
+  0% { transform: translate3d(-4vmax, 0, 0) scale(.95); }
+  50% { transform: translate3d(3vmax, -4vmax, 0) scale(1.08); }
+  100% { transform: translate3d(5vmax, 5vmax, 0) scale(1); }
+}
+@keyframes wine-orb-4 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-5vmax, 5vmax, 0) scale(1.09); }
+  100% { transform: translate3d(2vmax, -3vmax, 0) scale(.94); }
+}
+@keyframes wine-swirl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes wine-sheen-1 {
+  0% { transform: translate3d(-8vw, 0, 0) rotate(-9deg); opacity: .45; }
+  100% { transform: translate3d(12vw, 4vh, 0) rotate(-6deg); opacity: .78; }
+}
+@keyframes wine-sheen-2 {
+  0% { transform: translate3d(10vw, 2vh, 0) rotate(8deg); opacity: .38; }
+  100% { transform: translate3d(-10vw, -4vh, 0) rotate(5deg); opacity: .68; }
+}
+@keyframes wine-bubble {
+  0% { transform: translate3d(0, 0, 0) scale(.72); opacity: 0; }
+  10% { opacity: var(--o, .42); }
+  55% { transform: translate3d(var(--sway, 3vw), -62vh, 0) scale(1); }
+  90% { opacity: var(--o, .42); }
+  100% { transform: translate3d(calc(var(--sway, 3vw) * -0.5), -124vh, 0) scale(1.15); opacity: 0; }
+}
+@keyframes kikuri-peek-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-3px) rotate(1.4deg); }
+}
+
 /* ===== 加载页 ===== */
 .page-loader {
   position: fixed;
@@ -127,10 +289,13 @@ button:disabled { cursor: default; }
 
 /* ===== 顶部 ===== */
 .site-header {
+  position: relative;
+  z-index: 2;
   border-bottom: 1px solid rgba(255, 196, 216, .72);
-  background: rgba(255, 250, 253, .78);
+  background: rgba(255, 250, 253, .64);
   box-shadow: 0 10px 30px rgba(255, 164, 194, .12);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(14px) saturate(1.06);
+  -webkit-backdrop-filter: blur(14px) saturate(1.06);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px; }
 .site-name {
@@ -159,7 +324,7 @@ button:disabled { cursor: default; }
 }
 
 /* ===== 页面 ===== */
-main { flex: 1; padding: 46px 0 68px; }
+main { position: relative; z-index: 1; flex: 1; padding: 46px 0 68px; }
 .page { max-width: 720px; }
 h1 {
   font-size: 32px;
@@ -215,7 +380,9 @@ h1 {
   border-radius: 16px;
   border: 1px solid rgba(255, 148, 184, .42);
   border-left: 4px solid var(--pink);
-  background: linear-gradient(135deg, #fff1f7 0%, #fff8f4 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .72) 0%, rgba(255, 244, 248, .56) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--ink);
   font-size: 15px;
   line-height: 1.8;
@@ -239,7 +406,9 @@ h1 {
   padding: 16px 22px 18px;
   border: 1px dashed rgba(255, 148, 184, .58);
   border-radius: 22px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .80), rgba(255, 242, 247, .88));
+  background: linear-gradient(180deg, rgba(255, 255, 255, .74), rgba(255, 242, 247, .64));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .85) inset, 0 10px 26px rgba(255, 132, 171, .12), 0 0 24px var(--glow-peach);
   overflow: hidden;
 }
@@ -255,7 +424,9 @@ h1 {
 .works-empty .empty { padding-bottom: 6px; }
 .works-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .work {
-  background: linear-gradient(180deg, #ffffff, #fff9fc);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .86), rgba(255, 247, 251, .80));
+  backdrop-filter: blur(12px) saturate(1.04);
+  -webkit-backdrop-filter: blur(12px) saturate(1.04);
   border: 1px solid rgba(255, 148, 184, .38);
   border-radius: var(--radius);
   padding: 22px;
@@ -282,7 +453,9 @@ h1 {
 
 /* ===== 帖子 ===== */
 .post-panel {
-  background: linear-gradient(180deg, #ffffff, #fff9fc);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .86), rgba(255, 247, 251, .80));
+  backdrop-filter: blur(12px) saturate(1.04);
+  -webkit-backdrop-filter: blur(12px) saturate(1.04);
   border: 1px solid rgba(255, 148, 184, .38);
   border-radius: var(--radius);
   padding: 22px;
@@ -372,7 +545,9 @@ h1 {
 
 .posts-title { font-size: 19px; font-weight: 400; margin: 0 0 14px; color: var(--ink); }
 .post {
-  background: linear-gradient(180deg, #ffffff, #fff9fc);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .86), rgba(255, 247, 251, .80));
+  backdrop-filter: blur(12px) saturate(1.04);
+  -webkit-backdrop-filter: blur(12px) saturate(1.04);
   border: 1px solid rgba(255, 148, 184, .38);
   border-radius: var(--radius);
   padding: 22px;
@@ -470,19 +645,55 @@ h1 {
   overflow: hidden;
   color-scheme: light;
 }
-.comments { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.comments { position: relative; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
 .comments-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.comments-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.comments-label { font-size: 15px; color: var(--ink); }
-.comments-hint { font-size: 12.5px; color: var(--muted); }
+.comments-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.comments-title-wrap { display: flex; align-items: flex-end; gap: 4px; min-width: 0; }
+.comments-label { font-size: 15px; color: var(--ink); line-height: 1.5; padding-bottom: 3px; }
+.comments-peek {
+  display: block;
+  flex: 0 0 auto;
+  width: 48px;
+  height: auto;
+  margin: -18px 0 -6px;
+  filter: drop-shadow(0 4px 7px rgba(255, 120, 160, .18));
+  animation: kikuri-peek-bob 3.9s ease-in-out infinite;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.comments-hint { font-size: 12.5px; color: var(--muted); padding-bottom: 3px; }
 .comments-toggle { flex: 0 0 auto; }
 .comments-note { font-size: 12.5px; color: var(--muted); margin: 5px 0 12px; }
 .comments .giscus { margin-top: 14px; }
 .comments .giscus iframe { border-radius: 16px; box-shadow: 0 0 18px rgba(255, 134, 174, .10); }
 .comments-title { font-size: 15px; font-weight: 400; color: var(--ink); margin: 0 0 12px; }
 .comment-list-slot { min-height: 28px; }
-.comments-loading { font-size: 13.5px; color: var(--muted); padding: 4px 0; }
-.comment-empty { color: var(--muted); font-size: 13.5px; margin: 0; padding: 2px 0; }
+.comments-loading { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--muted); padding: 4px 0; }
+.comments-loading-kikuri {
+  display: block;
+  flex: 0 0 auto;
+  width: 28px;
+  height: auto;
+  margin-top: -4px;
+  filter: drop-shadow(0 3px 5px rgba(255, 120, 160, .14));
+  animation: kikuri-peek-bob 3.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.comment-empty { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13.5px; margin: 0; padding: 2px 0 0; }
+.comment-empty-kikuri {
+  display: block;
+  flex: 0 0 auto;
+  width: 80px;
+  height: auto;
+  margin: -6px 0 -12px;
+  filter: drop-shadow(0 6px 10px rgba(255, 120, 160, .16));
+  animation: kikuri-float 4.6s ease-in-out infinite;
+  transform-origin: 50% 75%;
+  pointer-events: none;
+}
+.comment-empty-text { margin: 0; }
 .comment-error { color: #d63d66; font-size: 13.5px; margin: 0; }
 .comment-list { display: grid; gap: 18px; margin: 0; }
 .comment-item { display: flex; gap: 11px; align-items: flex-start; }
@@ -697,11 +908,26 @@ body.modal-open { overflow: hidden; }
   padding: 18px 18px 15px;
   border-radius: 22px;
   border: 1px solid rgba(255, 148, 184, .5);
-  background: linear-gradient(180deg, #ffffff, #fff8fb);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(255, 246, 251, .92));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .9) inset, 0 20px 60px rgba(255, 108, 145, .24), 0 0 40px rgba(255, 159, 143, .22);
 }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
 .modal-title { margin: 0; font-size: 17px; font-weight: 400; color: var(--ink); word-break: break-word; }
+.modal-head-side { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.modal-kikuri {
+  display: block;
+  flex: 0 0 auto;
+  width: 48px;
+  height: auto;
+  margin: -16px 0 -6px;
+  filter: drop-shadow(0 4px 7px rgba(255, 120, 160, .18));
+  animation: kikuri-peek-bob 3.9s ease-in-out infinite;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  user-select: none;
+}
 .modal-close {
   flex: 0 0 auto;
   width: 32px;
@@ -797,11 +1023,16 @@ body.modal-open { overflow: hidden; }
 
 /* ===== 页脚 ===== */
 .site-footer {
+  position: relative;
+  z-index: 1;
   border-top: 1px solid rgba(255, 196, 216, .72);
   padding: 16px 0 24px;
   color: var(--muted);
   font-size: 13px;
   text-align: center;
+  background: rgba(255, 246, 250, .36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 -10px 30px rgba(255, 164, 194, .08);
 }
 .footer-inner { display: flex; flex-direction: column; align-items: center; }
@@ -819,7 +1050,10 @@ body.modal-open { overflow: hidden; }
 .site-footer p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-loader-gif, .page-loader-sub, .about-mascot img, .works-empty-kikuri, .footer-kikuri { animation: none; }
+  .page-loader-gif, .page-loader-sub, .about-mascot img, .works-empty-kikuri, .footer-kikuri,
+  .comments-peek, .comments-loading-kikuri, .comment-empty-kikuri, .modal-kikuri { animation: none; }
+  .wine-orb, .wine-swirl, .wine-sheen { animation: none; }
+  .wine-bubble { display: none; }
 }
 
 /* ===== 手机 ===== */
@@ -854,8 +1088,16 @@ body.modal-open { overflow: hidden; }
   .rich-editor { padding: 12px 13px; min-height: 150px; }
   .comment-item { gap: 8px; }
   .comment-avatar, .comment-avatar-fallback { width: 32px; height: 32px; }
+  .comments-peek { width: 42px; margin: -15px 0 -5px; }
+  .comments-loading-kikuri { width: 24px; }
+  .comment-empty { gap: 8px; }
+  .comment-empty-kikuri { width: 68px; margin: -4px 0 -10px; }
   .reply-modal { padding: 16px 14px 14px; border-radius: 18px; }
+  .modal-kikuri { width: 40px; margin: -12px 0 -4px; }
   .modal-backdrop { padding: 12px; }
+  .wine-orb { filter: blur(52px); }
+  .wine-swirl { filter: blur(36px); opacity: .48; }
+  .wine-bubble:nth-child(n+7) { display: none; }
   .image-lightbox { padding: 14px; }
   .image-lightbox-close { top: 12px; right: 12px; width: 36px; height: 36px; font-size: 22px; }
   .image-lightbox-inner img { border-radius: 12px; }
@@ -864,6 +1106,27 @@ body.modal-open { overflow: hidden; }
   </style>
 </head>
 <body>
+  <!-- 粉桃色酒液流光背景（纯装饰） -->
+  <div class="wine-bg" aria-hidden="true">
+    <span class="wine-orb wine-orb-1"></span>
+    <span class="wine-orb wine-orb-2"></span>
+    <span class="wine-orb wine-orb-3"></span>
+    <span class="wine-orb wine-orb-4"></span>
+    <span class="wine-swirl"></span>
+    <span class="wine-sheen wine-sheen-1"></span>
+    <span class="wine-sheen wine-sheen-2"></span>
+    <span class="wine-bubbles">
+      <i class="wine-bubble"></i>
+      <i class="wine-bubble"></i>
+      <i class="wine-bubble"></i>
+      <i class="wine-bubble"></i>
+      <i class="wine-bubble"></i>
+      <i class="wine-bubble"></i>
+      <i class="wine-bubble"></i>
+      <i class="wine-bubble"></i>
+      <i class="wine-bubble"></i>
+    </span>
+  </div>
   <div class="page-loader" id="pageLoader" role="status" aria-live="polite">
     <div class="page-loader-inner">
       <img class="page-loader-gif" src="assets/kikuri-loading.gif" width="132" height="132" alt="">
@@ -923,13 +1186,6 @@ body.modal-open { overflow: hidden; }
   }
 };
     const DEFAULT_POSTS = [
-  {
-    "id": "p-mxw2qrx3gd4u",
-    "title": "111111",
-    "date": "2026-12-21",
-    "content": "\u003cdiv class=\"rt-tip\"\u003e111\u003cb\u003e11\u003c/b\u003e\u003c/div\u003e\u003cp\u003e正文\u003cspan style=\"color: rgb(255, 95, 147);\"\u003e正文\u003c/span\u003e\u003cspan style=\"color: rgb(90, 52, 68);\"\u003e\u003cb\u003e正文\u003cspan class=\"rt-big\"\u003e\u003cspan class=\"rt-big\"\u003e正\u003c/span\u003e\u003c/span\u003e\u003cu\u003e文 11111 11正文 \u003c/u\u003e正文\u003c/b\u003e正文\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxw2qhlw-0nes4.png\" alt=\"947ca713d8c407081c77444124fbecee.png\" loading=\"lazy\"\u003e\u003c/p\u003e",
-    "format": "html"
-  },
   {
     "id": "p-mxw181qrm18g",
     "title": "吉他手似乎很纯良？",
@@ -2143,7 +2399,46 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
   }
 
   /* ===== 读取 GitHub 公开留言 ===== */
-  const publicJsonCache = new Map();
+  const PUBLIC_CACHE_KEY = 'pinkblog_public_cache_v1';
+  const discussionsUrl = () => `https://api.github.com/repos/${BLOG_REPO}/discussions?per_page=100`;
+  const discussionCommentsUrl = number => `https://api.github.com/repos/${BLOG_REPO}/discussions/${number}/comments?per_page=100`;
+
+  function loadPublicJsonCache() {
+    const map = new Map();
+    const raw = readStore(PUBLIC_CACHE_KEY);
+    if (raw && typeof raw === 'object') {
+      Object.keys(raw).forEach(url => {
+        const entry = raw[url];
+        if (entry && typeof entry === 'object' && entry.data != null) {
+          map.set(url, { etag: String(entry.etag || ''), data: entry.data, at: Number(entry.at) || 0 });
+        }
+      });
+    }
+    return map;
+  }
+
+  const publicJsonCache = loadPublicJsonCache();
+  let publicCacheSaveTimer = 0;
+
+  function persistPublicJsonCache() {
+    try {
+      const items = Array.from(publicJsonCache.entries())
+        .sort((a, b) => (b[1].at || 0) - (a[1].at || 0))
+        .slice(0, 40);
+      writeStore(PUBLIC_CACHE_KEY, Object.fromEntries(items));
+    } catch (e) { /* 本地缓存写不进去也不要紧，内存里还有 */ }
+  }
+
+  function rememberPublicJson(url, entry) {
+    publicJsonCache.set(url, entry);
+    clearTimeout(publicCacheSaveTimer);
+    publicCacheSaveTimer = setTimeout(persistPublicJsonCache, 120);
+  }
+
+  function peekPublicJson(url) {
+    const entry = publicJsonCache.get(url);
+    return entry ? entry.data : null;
+  }
 
   async function ghPublicJson(url) {
     const cached = publicJsonCache.get(url);
@@ -2153,28 +2448,45 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     try {
       res = await fetch(url, { headers });
     } catch (e) {
+      // 断网时宁可显示上次看到的留言，也不要整块变成报错
+      if (cached) return cached.data;
       throw new Error('网络请求失败，请稍后重试');
     }
-    if (res.status === 304 && cached) return cached.data;
+    if (res.status === 304 && cached) {
+      rememberPublicJson(url, { etag: cached.etag || res.headers.get('etag') || '', data: cached.data, at: Date.now() });
+      return cached.data;
+    }
     if (!res.ok) {
+      if (cached) return cached.data;
       const remaining = res.headers.get('x-ratelimit-remaining');
+      const retryAfter = Number(res.headers.get('retry-after') || 0);
       if (res.status === 403 || res.status === 429) {
-        if (remaining === '0' || res.status === 429) throw new Error('留言加载太频繁了，等一会儿再试');
+        if (remaining === '0' || res.status === 429 || retryAfter) {
+          const resetAt = Number(res.headers.get('x-ratelimit-reset') || 0) * 1000;
+          const mins = resetAt > Date.now() ? Math.max(1, Math.ceil((resetAt - Date.now()) / 60000)) : 0;
+          throw new Error(mins ? `留言加载太频繁了，约 ${mins} 分钟后恢复，等一会儿再试` : '留言加载太频繁了，等一会儿再试');
+        }
       }
       throw new Error('留言加载失败（' + res.status + '）');
     }
-    const data = await res.json();
-    publicJsonCache.set(url, { etag: res.headers.get('etag') || '', data });
+    let data;
+    try {
+      data = await res.json();
+    } catch (e) {
+      if (cached) return cached.data;
+      throw new Error('留言数据读取失败');
+    }
+    rememberPublicJson(url, { etag: res.headers.get('etag') || '', data, at: Date.now() });
     return data;
   }
 
   async function fetchDiscussions(force) {
     const now = Date.now();
-    if (!force && state.discussionsCache && now - state.discussionsCache.at < 4000) {
+    if (!force && state.discussionsCache && now - state.discussionsCache.at < 15000) {
       return state.discussionsCache.data;
     }
     if (state.discussionsPromise) return state.discussionsPromise;
-    const p = ghPublicJson(`https://api.github.com/repos/${BLOG_REPO}/discussions?per_page=100`)
+    const p = ghPublicJson(discussionsUrl())
       .then(data => {
         state.discussionsCache = { data, at: Date.now() };
         return data;
@@ -2202,16 +2514,31 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       entry.pendingRefresh = true;
       return;
     }
+    // 先把上次缓存里的留言立刻画出来，再去后台安静地检查更新
+    if (!entry.loaded) {
+      const cachedList = peekPublicJson(discussionsUrl());
+      const cachedDiscussion = findDiscussionForPost(cachedList, postId);
+      if (cachedDiscussion) {
+        const cachedComments = peekPublicJson(discussionCommentsUrl(cachedDiscussion.number));
+        if (Array.isArray(cachedComments)) {
+          entry.discussion = cachedDiscussion;
+          entry.comments = cachedComments;
+          entry.loaded = true;
+          entry.error = '';
+          renderCommentSlot(postId);
+        }
+      }
+    }
     entry.loading = true;
     if (!entry.loaded) updateCommentSlotLoading(postId, true);
     try {
       if (!entry.discussion || opts.forceDiscussions) {
-        const list = await fetchDiscussions(true);
+        const list = await fetchDiscussions(!!opts.forceDiscussions);
         entry.discussion = findDiscussionForPost(list, postId);
       }
       let raw = [];
       if (entry.discussion) {
-        raw = await ghPublicJson(`https://api.github.com/repos/${BLOG_REPO}/discussions/${entry.discussion.number}/comments?per_page=100`);
+        raw = await ghPublicJson(discussionCommentsUrl(entry.discussion.number));
         if (!Array.isArray(raw)) raw = [];
       }
       entry.comments = raw;
@@ -2256,12 +2583,16 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     }
   }
 
+  function commentLoadingHtml(text) {
+    return `<div class="comments-loading"><img class="comments-loading-kikuri" src="assets/kikuri-comment-peek.png" alt="" aria-hidden="true"><span>${esc(text || '正在加载留言…')}</span></div>`;
+  }
+
   function updateCommentSlotLoading(postId, loading) {
     const slot = commentSlot(postId);
     if (!slot) return;
     const entry = state.commentData[postId];
     if (loading && (!entry || !entry.loaded)) {
-      slot.innerHTML = '<div class="comments-loading">正在加载留言…</div>';
+      slot.innerHTML = commentLoadingHtml('正在加载留言…');
     }
   }
 
@@ -2274,7 +2605,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
         slot.innerHTML = `<div class="comment-error">${esc(entry.error)} <button type="button" class="text-btn" data-comments-retry="${esc(postId)}">重试</button></div>`;
         updateCommentSlotHint(postId, '加载失败');
       } else {
-        slot.innerHTML = '<div class="comments-loading">正在加载留言…</div>';
+        slot.innerHTML = commentLoadingHtml('正在加载留言…');
         updateCommentSlotHint(postId, '加载中…');
       }
       return;
@@ -2301,7 +2632,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     const total = raw.length;
     slot.innerHTML = total
       ? `<div class="comment-list">${top.map(c => renderCommentItem(c, byParent[String(c.id)] || [])).join('')}</div>`
-      : '<div class="comment-empty">还没有留言，来抢个沙发吧～</div>';
+      : `<div class="comment-empty"><img class="comment-empty-kikuri" src="assets/kikuri-comment.png" width="300" height="391" alt="" aria-hidden="true" loading="lazy"><p class="comment-empty-text">还没有留言，来抢个沙发吧～</p></div>`;
     updateCommentSlotHint(postId, total ? `共 ${total} 条` : '还没有留言');
     if (entry.loaded && state.pendingReply && state.pendingReply.postId === postId) {
       const pending = state.pendingReply;
@@ -2380,12 +2711,15 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       <div class="reply-modal" role="dialog" aria-modal="true" aria-labelledby="replyModalTitle">
         <div class="modal-head">
           <h3 class="modal-title" id="replyModalTitle">回复 @${esc(info.login)}</h3>
-          <button type="button" class="modal-close" data-modal-close aria-label="关闭">×</button>
+          <div class="modal-head-side">
+            <img class="modal-kikuri" src="assets/kikuri-comment-peek.png" width="280" height="287" alt="" aria-hidden="true">
+            <button type="button" class="modal-close" data-modal-close aria-label="关闭">×</button>
+          </div>
         </div>
         ${hasSession
           ? '<p class="modal-hint">点下面这条评论下的「写回复」，输入后发送就好～</p>'
           : `<div class="modal-login"><p>用 GitHub 登录后才能回复。</p><button type="button" class="btn btn-sm" data-giscus-login>使用 GitHub 登录</button></div>`}
-        <div class="reply-giscus-slot" id="replyGiscusSlot"><div class="comments-loading">正在加载回复框…</div></div>
+        <div class="reply-giscus-slot" id="replyGiscusSlot">${commentLoadingHtml('正在加载回复框…')}</div>
         ${hasSession
           ? '<p class="modal-foot-hint">看不到回复框？<button type="button" class="text-btn" data-giscus-login>重新登录 GitHub</button></p>'
           : ''}
@@ -2578,11 +2912,14 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       <div class="post-reactions-slot" data-giscus-board="${esc(post.id)}"></div>
       <div class="comments" data-comments="${esc(post.id)}">
         <div class="comments-head">
-          <span class="comments-label">留言</span>
+          <div class="comments-title-wrap">
+            <span class="comments-label">留言</span>
+            <img class="comments-peek" src="assets/kikuri-comment-peek.png" width="280" height="287" alt="" aria-hidden="true">
+          </div>
           <span class="comments-hint" data-comments-count="${esc(post.id)}">加载中…</span>
         </div>
         <p class="comments-note">用 GitHub 账号登录后就可以留言和回复。</p>
-        <div class="comment-list-slot" data-comment-list="${esc(post.id)}"><div class="comments-loading">正在加载留言…</div></div>
+        <div class="comment-list-slot" data-comment-list="${esc(post.id)}">${commentLoadingHtml('正在加载留言…')}</div>
       </div>
     </article>`;
   }
@@ -2606,7 +2943,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       const postId = slot.dataset.commentList;
       const entry = state.commentData[postId];
       if (entry && entry.loaded) renderCommentSlot(postId);
-      loadPostComments(postId, { forceDiscussions: true });
+      loadPostComments(postId);
     });
   }
 
