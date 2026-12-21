@@ -753,9 +753,9 @@ h1 {
 }
 .comments-hint { font-size: 12.5px; color: var(--muted); padding-bottom: 3px; }
 .comments-toggle { flex: 0 0 auto; }
-.comments-note { font-size: 12.5px; color: var(--muted); margin: 5px 0 12px; }
-.comments .giscus { margin-top: 14px; }
-.comments .giscus iframe { border-radius: 16px; box-shadow: 0 0 18px rgba(255, 134, 174, .10); }
+.comments-note { font-size: 11.5px; color: var(--muted); opacity: .8; margin: 5px 0 10px; line-height: 1.65; }
+.comments .giscus { margin-top: 12px; }
+.comments .giscus iframe { border-radius: 12px; box-shadow: none; }
 .comments-title { font-size: 15px; font-weight: 400; color: var(--ink); margin: 0 0 12px; }
 .comment-list-slot { min-height: 28px; }
 .comments-loading { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--muted); padding: 4px 0; }
@@ -784,12 +784,12 @@ h1 {
 }
 .comment-empty-text { margin: 0; }
 .comment-error { color: #d63d66; font-size: 13.5px; margin: 0; }
-.comment-list { display: grid; gap: 18px; margin: 0; }
-.comment-item { display: flex; gap: 11px; align-items: flex-start; }
+.comment-list { display: grid; gap: 14px; margin: 0; }
+.comment-item { display: flex; gap: 9px; align-items: flex-start; }
 .comment-avatar-wrap { flex: 0 0 auto; padding-top: 1px; }
 .comment-avatar {
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #fff;
@@ -801,18 +801,18 @@ h1 {
   align-items: center;
   justify-content: center;
   color: var(--pink-deep);
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 2px solid #fff;
   background: #ffe6f0;
   box-shadow: 0 0 0 1px rgba(255, 166, 195, .55), 0 0 12px rgba(255, 134, 174, .16);
 }
 .comment-main { flex: 1; min-width: 0; }
-.comment-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 2px; color: var(--muted); font-size: 12.5px; }
-.comment-author { color: var(--pink-deep); font-size: 13.5px; line-height: 1.6; }
+.comment-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin: 0 0 2px; color: var(--muted); font-size: 12px; }
+.comment-author { color: var(--pink-deep); font-size: 13px; line-height: 1.6; }
 .comment-author:hover { color: #ff7b68; }
 .comment-badge {
   display: inline-block;
@@ -825,7 +825,7 @@ h1 {
   box-shadow: 0 0 10px rgba(255, 134, 174, .24);
 }
 .comment-time { color: var(--muted); font-size: 12px; }
-.comment-body { white-space: pre-wrap; word-break: break-word; color: var(--body); font-size: 14.5px; line-height: 1.75; }
+.comment-body { white-space: pre-wrap; word-break: break-word; color: var(--body); font-size: 13.5px; line-height: 1.72; }
 .comment-body a, .reply-body a { text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
 .comment-actions { margin-top: 4px; }
 .reply-btn {
@@ -920,64 +920,87 @@ span.reply-avatar { width: 22px; height: 22px; font-size: 10px; }
 }
 .comment-hub {
   position: relative;
-  margin-top: 20px;
-  padding: 12px 15px 17px;
-  border: 1px solid rgba(255, 164, 196, .46);
-  border-radius: 20px;
-  background:
-    linear-gradient(155deg, rgba(255, 255, 255, .70) 0%, rgba(255, 245, 250, .48) 52%, rgba(255, 235, 244, .52) 100%);
-  backdrop-filter: blur(14px) saturate(1.28);
-  -webkit-backdrop-filter: blur(14px) saturate(1.28);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .85),
-    0 10px 28px rgba(255, 134, 174, .10),
-    0 0 24px rgba(255, 159, 188, .08);
+  margin-top: 16px;
+  padding: 9px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 148, 184, .20);
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
 }
 html[data-bg="special"] .comment-hub {
-  border-color: rgba(255, 170, 200, .55);
-  background:
-    linear-gradient(155deg, rgba(255, 250, 253, .82) 0%, rgba(255, 239, 247, .68) 55%, rgba(255, 229, 240, .72) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .92),
-    0 10px 26px rgba(120, 50, 80, .10);
+  border-color: rgba(255, 255, 255, .30);
+  background: none;
+  box-shadow: none;
 }
-.comment-tabs {
+.comment-hub-toggle {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  transition: color .16s ease;
+}
+.comment-hub-toggle:hover { color: var(--pink-deep); }
+.comment-hub-toggle-label { letter-spacing: .04em; }
+.comment-hub-toggle-hint { font-size: 11px; opacity: .62; }
+.comment-hub-caret {
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: .68;
+  transition: transform .18s ease, margin-top .18s ease;
+}
+.comment-hub.is-open .comment-hub-caret { transform: rotate(-135deg); margin-top: 2px; }
+.comment-hub-body { margin-top: 8px; }
+.comment-hub-body[hidden] { display: none !important; }
+.comment-tabs {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
   max-width: 100%;
-  gap: 4px;
-  padding: 3px;
-  margin-bottom: 12px;
-  border-radius: 13px;
-  border: 1px solid rgba(255, 190, 212, .50);
-  background: rgba(255, 240, 247, .70);
-  box-shadow: inset 0 1px 2px rgba(255, 120, 160, .06);
+  padding: 0;
+  margin: 0 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 .comment-tab {
   flex: 0 0 auto;
   display: inline-flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   gap: 0;
-  padding: 4px 12px 3px;
-  border: 1px solid transparent;
-  border-radius: 10px;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   background: transparent;
   color: var(--muted);
   line-height: 1.35;
-  transition: background .18s ease, color .18s ease, box-shadow .18s ease, border-color .18s ease;
+  transition: color .16s ease, border-color .16s ease;
 }
-.comment-tab:hover { color: var(--pink-deep); background: rgba(255, 255, 255, .50); }
+.comment-tab:hover { color: var(--pink-deep); background: none; }
 .comment-tab.is-active {
   color: var(--pink-deep);
-  border-color: rgba(255, 166, 195, .55);
-  background: linear-gradient(180deg, #fff8fb, #ffe9f2);
-  box-shadow: 0 3px 10px rgba(255, 134, 174, .16), inset 0 1px 0 rgba(255, 255, 255, .90);
+  border-bottom-color: var(--pink);
+  background: none;
+  box-shadow: none;
 }
 .comment-tab-title { font-size: 13.5px; line-height: 1.5; }
 .comment-tab-sub { font-size: 10.5px; line-height: 1.4; color: var(--muted); }
-.comment-tab.is-active .comment-tab-sub { color: var(--pink-deep); opacity: .85; }
+.comment-tab.is-active .comment-tab-sub { color: var(--pink-deep); opacity: .8; }
 .comment-pane[hidden] { display: none !important; }
 .comment-hub .comments.tz-comments,
 html[data-bg="special"] .comment-hub .comments.tz-comments {
@@ -990,22 +1013,22 @@ html[data-bg="special"] .comment-hub .comments.tz-comments {
   -webkit-backdrop-filter: none;
   box-shadow: none;
 }
-.comment-hub .comments-note { margin: 0 0 10px; }
+.comment-hub .comments-note { margin: 0 0 9px; }
 .gh-pane .post-reactions-slot { margin-top: 0; }
 .gh-pane .comments.gh-comments {
-  margin-top: 10px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
-.gh-pane .comments.gh-comments .comments-note { margin-bottom: 12px; }
-.comment-hub .tz-comments .comments-note { margin: 0 0 10px; }
-.tz-composer-slot { margin: 0 0 13px; }
+.gh-pane .comments.gh-comments .comments-note { margin-bottom: 10px; }
+.comment-hub .tz-comments .comments-note { margin: 0 0 9px; }
+.tz-composer-slot { margin: 0 0 12px; }
 .tz-login {
-  padding: 11px 12px 10px;
-  border-radius: 15px;
-  border: 1px dashed rgba(255, 148, 184, .56);
-  background: rgba(255, 252, 254, .66);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72);
+  padding: 9px 11px;
+  border-radius: 13px;
+  border: 1px dashed rgba(255, 148, 184, .36);
+  background: rgba(255, 252, 254, .36);
+  box-shadow: none;
 }
 .tz-login-lead { margin: 0 0 8px; font-size: 12.5px; color: var(--body); line-height: 1.65; }
 .tz-login-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -1029,11 +1052,11 @@ html[data-bg="special"] .comment-hub .comments.tz-comments {
   align-items: center;
   gap: 9px;
   flex-wrap: wrap;
-  padding: 8px 10px;
-  border-radius: 15px;
-  border: 1px solid rgba(255, 164, 196, .44);
-  background: linear-gradient(135deg, rgba(255, 255, 255, .80), rgba(255, 238, 246, .64));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 4px 12px rgba(255, 134, 174, .08);
+  padding: 7px 9px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 164, 196, .30);
+  background: rgba(255, 255, 255, .44);
+  box-shadow: none;
 }
 .tz-identity-info { flex: 1 1 150px; min-width: 0; }
 .tz-identity-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -1047,8 +1070,8 @@ html[data-bg="special"] .comment-hub .comments.tz-comments {
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   overflow: hidden;
   border: 2px solid #fff;
@@ -1082,11 +1105,11 @@ html[data-bg="special"] .comment-hub .comments.tz-comments {
 .tz-count { color: var(--muted); font-size: 11px; }
 .tz-submit { padding: 6px 16px; font-size: 13.5px; }
 .tz-list-slot { min-height: 28px; }
-.tz-comments .comment-list { gap: 14px; }
-.tz-comment-item { gap: 10px; }
+.tz-comments .comment-list { gap: 12px; }
+.tz-comment-item { gap: 8px; }
 .tz-meta { align-items: center; gap: 5px; margin-bottom: 1px; }
-.tz-author { font-size: 13.5px; }
-.tz-body { margin-top: 1px; font-size: 14px; line-height: 1.75; }
+.tz-author { font-size: 13px; }
+.tz-body { margin-top: 1px; font-size: 13.5px; line-height: 1.72; }
 .tz-source {
   display: inline-flex;
   align-items: center;
@@ -1446,28 +1469,33 @@ html[data-bg="special"] .about {
   box-shadow: none;
 }
 html[data-bg="special"] .about::before {
+  --about-side: calc(50% - 360px);
+  --about-box-w: min(1280px, calc(var(--vp-w, 100vw) - 16px));
   content: "";
   position: absolute;
   z-index: -2;
   top: -140px;
   bottom: -60px;
   left: 50%;
-  width: var(--vp-w, 100vw);
+  width: var(--about-box-w);
   transform: translateX(-50%);
   background:
-    radial-gradient(ellipse 58% 62% at 50% 46%, rgba(255, 255, 255, .13) 0%, rgba(255, 252, 254, .085) 40%, rgba(255, 248, 252, .035) 68%, rgba(255, 248, 252, 0) 100%),
-    linear-gradient(180deg, rgba(255, 255, 255, .035) 0%, rgba(255, 255, 255, .025) 100%);
-  backdrop-filter: blur(20px) saturate(1.16) brightness(1.03);
-  -webkit-backdrop-filter: blur(20px) saturate(1.16) brightness(1.03);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .06) 18px, rgba(0, 0, 0, .22) 48px, rgba(0, 0, 0, .52) 82px, rgba(0, 0, 0, .8) 110px, rgba(0, 0, 0, .96) 130px, #000 140px, #000 calc(100% - 60px), rgba(0, 0, 0, .85) calc(100% - 48px), rgba(0, 0, 0, .55) calc(100% - 34px), rgba(0, 0, 0, .24) calc(100% - 20px), rgba(0, 0, 0, .06) calc(100% - 7px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .06) 18px, rgba(0, 0, 0, .22) 48px, rgba(0, 0, 0, .52) 82px, rgba(0, 0, 0, .8) 110px, rgba(0, 0, 0, .96) 130px, #000 140px, #000 calc(100% - 60px), rgba(0, 0, 0, .85) calc(100% - 48px), rgba(0, 0, 0, .55) calc(100% - 34px), rgba(0, 0, 0, .24) calc(100% - 20px), rgba(0, 0, 0, .06) calc(100% - 7px), transparent 100%);
+    radial-gradient(ellipse 60% 65% at 50% 46%, rgba(255, 255, 255, .30) 0%, rgba(255, 250, 253, .23) 42%, rgba(255, 247, 251, .13) 72%, rgba(255, 247, 251, .04) 92%, rgba(255, 247, 251, 0) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, .04) 0%, rgba(255, 255, 255, .03) 100%);
+  backdrop-filter: blur(10px) saturate(1.12) brightness(1.02);
+  -webkit-backdrop-filter: blur(10px) saturate(1.12) brightness(1.02);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, rgba(0, 0, 0, .12) calc(var(--about-side) * .25), rgba(0, 0, 0, .4) calc(var(--about-side) * .5), rgba(0, 0, 0, .75) calc(var(--about-side) * .75), #000 var(--about-side), #000 calc(100% - var(--about-side)), rgba(0, 0, 0, .75) calc(100% - var(--about-side) * .75), rgba(0, 0, 0, .4) calc(100% - var(--about-side) * .5), rgba(0, 0, 0, .12) calc(100% - var(--about-side) * .25), transparent 100%),
+    linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .06) 18px, rgba(0, 0, 0, .22) 48px, rgba(0, 0, 0, .52) 82px, rgba(0, 0, 0, .8) 110px, rgba(0, 0, 0, .96) 130px, #000 140px, #000 calc(100% - 60px), rgba(0, 0, 0, .85) calc(100% - 48px), rgba(0, 0, 0, .55) calc(100% - 34px), rgba(0, 0, 0, .24) calc(100% - 20px), rgba(0, 0, 0, .06) calc(100% - 7px), transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0, rgba(0, 0, 0, .12) calc(var(--about-side) * .25), rgba(0, 0, 0, .4) calc(var(--about-side) * .5), rgba(0, 0, 0, .75) calc(var(--about-side) * .75), #000 var(--about-side), #000 calc(100% - var(--about-side)), rgba(0, 0, 0, .75) calc(100% - var(--about-side) * .75), rgba(0, 0, 0, .4) calc(100% - var(--about-side) * .5), rgba(0, 0, 0, .12) calc(100% - var(--about-side) * .25), transparent 100%),
+    linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .06) 18px, rgba(0, 0, 0, .22) 48px, rgba(0, 0, 0, .52) 82px, rgba(0, 0, 0, .8) 110px, rgba(0, 0, 0, .96) 130px, #000 140px, #000 calc(100% - 60px), rgba(0, 0, 0, .85) calc(100% - 48px), rgba(0, 0, 0, .55) calc(100% - 34px), rgba(0, 0, 0, .24) calc(100% - 20px), rgba(0, 0, 0, .06) calc(100% - 7px), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
   pointer-events: none;
 }
-@media (min-width: 800px) {
-  html[data-bg="special"] .about::before { transform: translateX(calc(-50% + 20px)); }
-}
-@media (min-width: 761px) and (max-width: 799px) {
-  html[data-bg="special"] .about::before { transform: translateX(calc(-50% + 50vw - 380px)); }
+@media (max-width: 760px) {
+  html[data-bg="special"] .about::before { --about-side: 8px; }
 }
 html[data-bg="special"] .about > * { position: relative; z-index: 1; }
 html[data-bg="special"] .about h1,
@@ -1568,7 +1596,6 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   .works-empty { padding: 14px 16px 16px; gap: 10px; }
   .works-empty-kikuri { width: 94px; margin-bottom: -22px; }
   .footer-kikuri { width: 94px; margin-top: -44px; }
-    .comment-tab { padding: 4px 9px 3px; }
   .bg-switch { margin-top: 6px; gap: 7px; font-size: 12px; }
   .about-socials { margin-top: 24px; gap: 10px; }
   .about-social { font-size: 14.5px; padding: 12px 14px 12px 16px; }
@@ -1782,6 +1809,7 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
     reauthNotice: '',
     commentData: {},
     openReplies: {},
+    openComments: {},
     commentRefreshTimers: {},
     discussionsCache: null,
     discussionsPromise: null,
@@ -3891,28 +3919,60 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
   function renderCommentHub(postId) {
     const pid = esc(postId);
     const isTz = commentTabFor(postId) !== 'gh';
-    return `<div class="comment-hub" data-comment-hub="${pid}">
-      <div class="comment-tabs" role="tablist" aria-label="选择评论区">
-        <button type="button" class="comment-tab${isTz ? ' is-active' : ''}" role="tab" id="comment-tab-tz-${pid}" aria-controls="comment-pane-tz-${pid}" aria-selected="${isTz ? 'true' : 'false'}" tabindex="${isTz ? '0' : '-1'}" data-comment-tab="tz" data-comment-post="${pid}">
-          <span class="comment-tab-title">童站评论</span>
-          <span class="comment-tab-sub" data-tz-comments-count="${pid}">${esc(tzCountText(postId))}</span>
-        </button>
-        <button type="button" class="comment-tab${isTz ? '' : ' is-active'}" role="tab" id="comment-tab-gh-${pid}" aria-controls="comment-pane-gh-${pid}" aria-selected="${isTz ? 'false' : 'true'}" tabindex="${isTz ? '-1' : '0'}" data-comment-tab="gh" data-comment-post="${pid}">
-          <span class="comment-tab-title">GitHub 评论</span>
-          <span class="comment-tab-sub" data-comments-count="${pid}">加载中…</span>
-        </button>
-      </div>
-      <div class="comment-pane tz-pane" id="comment-pane-tz-${pid}" role="tabpanel" aria-labelledby="comment-tab-tz-${pid}" data-comment-pane="tz" data-comment-post="${pid}"${isTz ? '' : ' hidden'}>
-        ${renderTzSection(postId)}
-      </div>
-      <div class="comment-pane gh-pane" id="comment-pane-gh-${pid}" role="tabpanel" aria-labelledby="comment-tab-gh-${pid}" data-comment-pane="gh" data-comment-post="${pid}"${isTz ? ' hidden' : ''}>
-        <div class="post-reactions-slot" data-giscus-board="${pid}"></div>
-        <div class="comments gh-comments" data-comments="${pid}">
-          <p class="comments-note gh-note">这里只有 GitHub 账号可以留言和回复；想用 B 站 UID 留言就切到上面的童站评论～</p>
-          <div class="comment-list-slot" data-comment-list="${pid}">${commentLoadingHtml('正在加载留言…')}</div>
+    const open = !!state.openComments[postId];
+    return `<div class="comment-hub${open ? ' is-open' : ''}" data-comment-hub="${pid}">
+      <button type="button" class="comment-hub-toggle" data-comment-hub-toggle="${pid}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="comment-body-${pid}">
+        <span class="comment-hub-toggle-label">评论</span>
+        <span class="comment-hub-toggle-hint">${open ? '收起' : '展开'}</span>
+        <span class="comment-hub-caret" aria-hidden="true"></span>
+      </button>
+      <div class="comment-hub-body" id="comment-body-${pid}" data-comment-body${open ? '' : ' hidden'}>
+        <div class="comment-tabs" role="tablist" aria-label="选择评论区">
+          <button type="button" class="comment-tab${isTz ? ' is-active' : ''}" role="tab" id="comment-tab-tz-${pid}" aria-controls="comment-pane-tz-${pid}" aria-selected="${isTz ? 'true' : 'false'}" tabindex="${isTz ? '0' : '-1'}" data-comment-tab="tz" data-comment-post="${pid}">
+            <span class="comment-tab-title">童站评论</span>
+            <span class="comment-tab-sub" data-tz-comments-count="${pid}">${esc(tzCountText(postId))}</span>
+          </button>
+          <button type="button" class="comment-tab${isTz ? '' : ' is-active'}" role="tab" id="comment-tab-gh-${pid}" aria-controls="comment-pane-gh-${pid}" aria-selected="${isTz ? 'false' : 'true'}" tabindex="${isTz ? '-1' : '0'}" data-comment-tab="gh" data-comment-post="${pid}">
+            <span class="comment-tab-title">GitHub 评论</span>
+            <span class="comment-tab-sub" data-comments-count="${pid}">加载中…</span>
+          </button>
+        </div>
+        <div class="comment-pane tz-pane" id="comment-pane-tz-${pid}" role="tabpanel" aria-labelledby="comment-tab-tz-${pid}" data-comment-pane="tz" data-comment-post="${pid}"${isTz ? '' : ' hidden'}>
+          ${renderTzSection(postId)}
+        </div>
+        <div class="comment-pane gh-pane" id="comment-pane-gh-${pid}" role="tabpanel" aria-labelledby="comment-tab-gh-${pid}" data-comment-pane="gh" data-comment-post="${pid}"${isTz ? ' hidden' : ''}>
+          <div class="post-reactions-slot" data-giscus-board="${pid}"></div>
+          <div class="comments gh-comments" data-comments="${pid}">
+            <p class="comments-note gh-note">这里只有 GitHub 账号可以留言和回复；想用 B 站 UID 留言就切到上面的童站评论～</p>
+            <div class="comment-list-slot" data-comment-list="${pid}">${commentLoadingHtml('正在加载留言…')}</div>
+          </div>
         </div>
       </div>
     </div>`;
+  }
+
+  function toggleCommentHub(postId, btn) {
+    const hub = btn.closest('[data-comment-hub]');
+    if (!hub) return;
+    const body = hub.querySelector('[data-comment-body]');
+    if (!body) return;
+    const open = body.hidden;
+    body.hidden = !open;
+    state.openComments[postId] = open;
+    hub.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const hint = btn.querySelector('.comment-hub-toggle-hint');
+    if (hint) hint.textContent = open ? '收起' : '展开';
+    if (open) {
+      const pane = hub.querySelector('[data-comment-pane]:not([hidden])');
+      if (pane && pane.dataset.commentPane === 'gh') {
+        const slot = hub.querySelector('[data-giscus-board]');
+        if (slot) mountBoardGiscus(postId, slot);
+      }
+      const listSlot = hub.querySelector('[data-comment-list]');
+      const entry = state.commentData[postId];
+      if (listSlot && entry && entry.loaded) renderCommentSlot(postId);
+    }
   }
 
   function applyCommentTab(postId, tab) {
@@ -4259,6 +4319,8 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     document.querySelectorAll('[data-giscus-board]').forEach(slot => {
       const pane = slot.closest('[data-comment-pane]');
       if (pane && pane.hidden) return;
+      const hubBody = slot.closest('[data-comment-body]');
+      if (hubBody && hubBody.hidden) return;
       mountBoardGiscus(slot.dataset.giscusBoard, slot);
     });
     document.querySelectorAll('[data-comment-list]').forEach(slot => {
@@ -5262,6 +5324,11 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     const btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
 
+    if (btn.hasAttribute('data-comment-hub-toggle')) {
+      e.preventDefault();
+      toggleCommentHub(btn.dataset.commentHubToggle || '', btn);
+      return;
+    }
     if (btn.dataset.commentTab) {
       e.preventDefault();
       setCommentTab(btn.dataset.commentPost || '', btn.dataset.commentTab);
