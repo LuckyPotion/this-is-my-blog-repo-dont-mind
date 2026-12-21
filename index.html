@@ -854,31 +854,208 @@ h1 {
 .replies-toggle.is-open .replies-chevron { transform: rotate(180deg); }
 .replies-panel {
   display: grid;
-  gap: 11px;
-  margin-top: 8px;
-  padding: 11px 12px;
-  border-radius: 14px;
+  gap: 8px;
+  margin-top: 7px;
+  padding: 9px 10px;
+  border-radius: 12px;
   border: 1px solid rgba(255, 196, 216, .68);
   background: linear-gradient(180deg, #fff8fb, #fff2f7);
   box-shadow: 0 0 0 2px rgba(255, 255, 255, .55) inset, 0 0 16px rgba(255, 134, 174, .07);
 }
 .replies-panel[hidden] { display: none; }
-.reply-item { display: flex; gap: 8px; align-items: flex-start; }
+.reply-item { display: flex; gap: 6px; align-items: flex-start; }
 .reply-avatar-wrap { flex: 0 0 auto; padding-top: 1px; }
 .reply-avatar {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #fff;
+  border: 1.5px solid #fff;
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(255, 166, 195, .45), 0 0 10px rgba(255, 134, 174, .14);
+  box-shadow: 0 0 0 1px rgba(255, 166, 195, .45), 0 0 8px rgba(255, 134, 174, .12);
 }
-span.reply-avatar { width: 26px; height: 26px; font-size: 12px; }
+span.reply-avatar { width: 22px; height: 22px; font-size: 10px; }
+.reply-item .comment-meta { gap: 4px; margin-bottom: 1px; font-size: 11px; }
+.reply-item .comment-author { font-size: 12px; line-height: 1.55; }
+.reply-item .comment-badge { padding: 0 5px; font-size: 9.5px; line-height: 1.5; box-shadow: 0 0 8px rgba(255, 134, 174, .18); }
+.reply-item .comment-time { font-size: 10.5px; }
 .reply-main { flex: 1; min-width: 0; }
-.reply-body { white-space: pre-wrap; word-break: break-word; color: var(--body); font-size: 13.5px; line-height: 1.7; }
-.reply-actions { margin-top: 3px; }
-.reply-actions .reply-btn { font-size: 12px; }
+.reply-body { white-space: pre-wrap; word-break: break-word; color: var(--body); font-size: 12.5px; line-height: 1.65; }
+.reply-actions { margin-top: 1px; }
+.reply-actions .reply-btn { font-size: 11px; line-height: 1.5; }
+
+/* ===== 童站评论 ===== */
+.comments-main-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  margin: 0 0 3px 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 154, 188, .40);
+  background: rgba(255, 247, 251, .76);
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.comments.tz-comments {
+  margin-top: 20px;
+  padding: 15px 15px 17px;
+  border: 1px solid rgba(255, 164, 196, .46);
+  border-radius: 20px;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, .70) 0%, rgba(255, 245, 250, .48) 52%, rgba(255, 235, 244, .52) 100%);
+  backdrop-filter: blur(14px) saturate(1.28);
+  -webkit-backdrop-filter: blur(14px) saturate(1.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .85),
+    0 10px 28px rgba(255, 134, 174, .10),
+    0 0 24px rgba(255, 159, 188, .08);
+}
+html[data-bg="special"] .comments.tz-comments {
+  border-color: rgba(255, 170, 200, .55);
+  background:
+    linear-gradient(155deg, rgba(255, 250, 253, .82) 0%, rgba(255, 239, 247, .68) 55%, rgba(255, 229, 240, .72) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .92),
+    0 10px 26px rgba(120, 50, 80, .10);
+}
+.tz-comments .comments-head { align-items: center; }
+.tz-comments .comments-title-wrap { align-items: center; gap: 8px; }
+.tz-comments .comments-label { padding-bottom: 0; font-size: 16px; color: var(--ink); }
+.tz-comments .comments-hint { padding-bottom: 0; }
+.tz-comments .comments-note { margin: 4px 0 10px; }
+.tz-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 150, 185, .40);
+  background: rgba(255, 246, 250, .82);
+  color: var(--pink-deep);
+  font-size: 10.5px;
+  line-height: 1.65;
+  white-space: nowrap;
+}
+.tz-composer-slot { margin: 0 0 13px; }
+.tz-login {
+  padding: 11px 12px 10px;
+  border-radius: 15px;
+  border: 1px dashed rgba(255, 148, 184, .56);
+  background: rgba(255, 252, 254, .66);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72);
+}
+.tz-login-lead { margin: 0 0 8px; font-size: 12.5px; color: var(--body); line-height: 1.65; }
+.tz-login-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tz-uid-input {
+  flex: 1 1 180px;
+  width: auto;
+  min-width: 0;
+  padding: 7px 11px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tz-uid-btn { flex: 0 0 auto; padding: 6px 13px; font-size: 13px; }
+.tz-login-hint { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.tz-login-alt { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.tz-gh-btn { padding: 4px 11px; font-size: 12px; }
+.tz-gh-pending { color: var(--muted); font-size: 11px; }
+.tz-login-error, .tz-form-error { margin: 6px 0 0; color: #d63d66; font-size: 12px; line-height: 1.55; }
+.tz-identity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 164, 196, .44);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .80), rgba(255, 238, 246, .64));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 4px 12px rgba(255, 134, 174, .08);
+}
+.tz-identity-info { flex: 1 1 150px; min-width: 0; }
+.tz-identity-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tz-identity-name { color: var(--pink-deep); font-size: 13.5px; line-height: 1.5; }
+.tz-identity-sub { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.tz-identity-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.tz-identity-actions .text-btn { font-size: 11.5px; }
+.tz-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #fff;
+  background: #fff2f7;
+  box-shadow: 0 0 0 1px rgba(255, 166, 195, .55), 0 0 12px rgba(255, 134, 174, .16);
+  vertical-align: middle;
+}
+.tz-avatar.tz-identity-avatar { width: 31px; height: 31px; }
+.tz-avatar-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tz-avatar-img[hidden], .tz-avatar-fallback[hidden] { display: none !important; }
+.tz-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--pink-deep);
+  font-size: 14px;
+  line-height: 1;
+}
+.tz-form { margin-top: 8px; }
+.tz-textarea {
+  min-height: 86px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  font-size: 14px;
+  line-height: 1.65;
+  resize: vertical;
+}
+.tz-form-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; }
+.tz-count { color: var(--muted); font-size: 11px; }
+.tz-submit { padding: 6px 16px; font-size: 13.5px; }
+.tz-list-slot { min-height: 28px; }
+.tz-comments .comment-list { gap: 14px; }
+.tz-comment-item { gap: 10px; }
+.tz-meta { align-items: center; gap: 5px; margin-bottom: 1px; }
+.tz-author { font-size: 13.5px; }
+.tz-body { margin-top: 1px; font-size: 14px; line-height: 1.75; }
+.tz-source {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 154, 188, .34);
+  background: rgba(255, 246, 250, .72);
+  color: var(--muted);
+  font-size: 9.5px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.tz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  padding: 1px 6px 1px 4px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #ff9dbd 0%, #ff6493 56%, #ff9174 100%);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.55;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 2px 6px rgba(255, 108, 145, .25);
+}
+.tz-badge.tz-badge-gh { background: linear-gradient(135deg, #c69af4 0%, #f27fba 58%, #ff8ea2 100%); }
+.tz-badge svg { display: block; width: 9px; height: 9px; flex: 0 0 auto; }
+.tz-empty .comment-empty-kikuri { width: 68px; margin: -4px 0 -8px; }
+.tz-error { line-height: 1.6; }
 
 /* ===== 富文本编辑 ===== */
 .rich-field {
@@ -1185,16 +1362,39 @@ html[data-bg="special"] .works-empty {
   background: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(255, 244, 249, .84));
 }
 html[data-bg="special"] .about-social {
-  background: linear-gradient(135deg, rgba(255, 255, 255, .86) 0%, rgba(255, 244, 249, .78) 100%);
+  border-color: rgba(255, 255, 255, .66);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .70) 0%, rgba(255, 244, 249, .56) 100%);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82), 0 6px 16px rgba(90, 35, 60, .08);
 }
 html[data-bg="special"] .about {
   padding: 26px 28px 28px;
-  border-radius: 26px;
-  border: 1px solid rgba(255, 255, 255, .62);
-  background: linear-gradient(180deg, rgba(255, 251, 253, .84), rgba(255, 244, 249, .78));
-  backdrop-filter: blur(18px) saturate(1.25);
-  -webkit-backdrop-filter: blur(18px) saturate(1.25);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .5) inset, 0 16px 46px rgba(40, 16, 28, .20), 0 0 34px rgba(255, 159, 188, .18);
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, .66);
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, .58) 0%, rgba(255, 244, 249, .50) 32%, rgba(255, 255, 255, .44) 64%, rgba(255, 226, 240, .54) 100%);
+  backdrop-filter: blur(28px) saturate(1.32) brightness(1.12);
+  -webkit-backdrop-filter: blur(28px) saturate(1.32) brightness(1.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .92),
+    inset 0 0 0 1px rgba(255, 255, 255, .28),
+    inset 0 -18px 36px rgba(255, 196, 220, .14),
+    0 18px 46px rgba(40, 16, 28, .18),
+    0 0 34px rgba(255, 159, 188, .18);
+}
+html[data-bg="special"] .about h1 {
+  color: #f24d87;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .85), 0 0 14px rgba(255, 255, 255, .75);
+}
+html[data-bg="special"] .about .prose p {
+  color: #4f3040;
+}
+html[data-bg="special"] .about .prose p,
+html[data-bg="special"] .about-role,
+html[data-bg="special"] .about-name,
+html[data-bg="special"] .about-social {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .75), 0 0 10px rgba(255, 255, 255, .60);
 }
 .bg-switch {
   display: flex;
@@ -1403,6 +1603,13 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
 };
     const DEFAULT_POSTS = [
   {
+    "id": "p-mxwxys73ynhm",
+    "title": "请不要说生日快乐",
+    "date": "2026-12-21",
+    "content": "\u003cp\u003e这真的很让人尴尬……尴尬程度甚至在\u003cb\u003e叫妈妈\u003c/b\u003e之上\u003c/p\u003e",
+    "format": "html"
+  },
+  {
     "id": "p-mxw181qrm18g",
     "title": "吉他手似乎很纯良？",
     "date": "2026-12-20",
@@ -1422,6 +1629,9 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   const GISCUS_SESSION_KEY = 'giscus-session';
   const PENDING_REPLY_KEY = 'pinkblog_pending_reply_v1';
   const GISCUS_THEME = 'https://luckypotion.cc/assets/giscus-pink.css';
+  const TZ_STORE_URL = 'https://mantledb.sh/v2/luckypotion-tongzhan-v1/comments';
+  const TZ_MAX_BODY = 500;
+  const TZ_MAX_COMMENTS = 200;
   const RICH_COLORS = [
     { value: '#5a3444', label: '默认' },
     { value: '#ff5f93', label: '桃红' },
@@ -1436,7 +1646,10 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
     posts: 'pinkblog_posts_v1',
     comments: 'pinkblog_comments_v1',
     reauth: 'pinkblog_reauth_v1',
-    bgMode: 'pinkblog_bg_mode_v1'
+    bgMode: 'pinkblog_bg_mode_v1',
+    giscusViewer: 'pinkblog_giscus_viewer_v1',
+    tzBili: 'pinkblog_tongzhan_bili_v1',
+    tzCache: 'pinkblog_tongzhan_cache_v1'
   };
 
   const state = {
@@ -1462,13 +1675,24 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
     giscusFrames: new Map(),
     giscusNotice: '',
     replyModal: null,
-    pendingReply: null
+    pendingReply: null,
+    giscusViewer: null,
+    tzBiliUser: null,
+    tzPrefer: '',
+    tzShowBiliLogin: false,
+    tzAuthBusy: false,
+    tzAuthError: '',
+    tzDrafts: {},
+    tzPosting: {},
+    tzPostErrors: {},
+    tzComments: { loaded: false, loading: false, error: '', list: [], at: 0 }
   };
 
   let lastEditorRange = null;
   let selectedEditorImage = null;
   let imageLightboxEl = null;
   let modalRoot = null;
+  let tzLoadPromise = null;
 
   const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -1525,6 +1749,16 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
 
   function removeStore(key) {
     try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  async function fetchWithTimeout(url, options, ms) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, ms || 10000);
+    try {
+      return await fetch(url, Object.assign({}, options || {}, ctrl ? { signal: ctrl.signal } : {}));
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   function currentBgMode() {
@@ -2555,9 +2789,13 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       const h = Math.max(36, Math.ceil(Number(data.resizeHeight) || 0));
       if (frame.iframe) frame.iframe.style.height = h + 'px';
     }
+    if (Object.prototype.hasOwnProperty.call(data, 'viewer')) {
+      setGiscusViewer(data.viewer);
+    }
     if (data.signOut) {
       clearGiscusSession();
       state.giscusNotice = '';
+      setGiscusViewer(null);
       if (state.route === 'posts') render();
       return;
     }
@@ -2566,6 +2804,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       if (/Bad credentials|Invalid state value|State has expired/i.test(msg)) {
         clearGiscusSession();
         state.giscusNotice = 'GitHub 登录已过期，请重新登录。';
+        setGiscusViewer(null);
         if (state.route === 'posts') render();
       } else if (/rate limit/i.test(msg)) {
         state.giscusNotice = 'GitHub 接口有点忙，请稍后再试。';
@@ -3068,6 +3307,481 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     if (!state.replyModal) document.body.classList.remove('modal-open');
   }
 
+  /* ===== 童站评论（B 站 UID 访客 + GitHub 用户） ===== */
+  function normalizeBiliUid(raw) {
+    const s = String(raw == null ? '' : raw).trim();
+    if (!/^\d{1,12}$/.test(s)) return '';
+    const n = Number(s);
+    if (!Number.isSafeInteger(n) || n <= 0) return '';
+    return String(n);
+  }
+
+  function normalizeAvatarUrl(raw) {
+    let s = String(raw || '').trim();
+    if (!s) return '';
+    if (s.startsWith('//')) s = 'https:' + s;
+    if (/^http:\/\//i.test(s)) s = 'https://' + s.slice(7);
+    return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s.slice(0, 600) : '';
+  }
+
+  function sanitizeGiscusViewer(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const login = String(raw.login || '').trim().slice(0, 60);
+    if (!login) return null;
+    // Giscus 匿名读取讨论时用的是它的 GitHub App 机器人身份，不能当成访客已登录。
+    if (/\[bot\]$/i.test(login) || /^giscus(-bot)?$/i.test(login)) return null;
+    return {
+      login,
+      avatar: normalizeAvatarUrl(raw.avatar || raw.avatarUrl),
+      url: safeUrl(raw.url)
+    };
+  }
+
+  function sanitizeBiliUser(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const uid = normalizeBiliUid(raw.uid);
+    const name = String(raw.name || '').trim().slice(0, 40);
+    if (!uid || !name) return null;
+    return { uid, name, face: normalizeAvatarUrl(raw.face) };
+  }
+
+  function sanitizeTzComment(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const body = String(raw.body || '').trim().slice(0, TZ_MAX_BODY);
+    const postId = String(raw.postId || '').trim().slice(0, 80);
+    if (!body || !postId) return null;
+    const provider = raw.provider === 'github' ? 'github' : 'bili';
+    const uid = provider === 'bili' ? normalizeBiliUid(raw.uid) : '';
+    const login = provider === 'github' ? String(raw.login || raw.name || '').trim().slice(0, 60) : '';
+    let name = String(raw.name || login || '').trim().slice(0, 40);
+    if (!name) name = provider === 'bili' ? 'B 站用户' : 'GitHub 用户';
+    const avatar = normalizeAvatarUrl(raw.avatar);
+    let profile = safeUrl(raw.profile);
+    if (!profile) {
+      profile = provider === 'github'
+        ? (login ? 'https://github.com/' + encodeURIComponent(login) : '')
+        : (uid ? 'https://space.bilibili.com/' + uid : '');
+    }
+    const createdAtRaw = String(raw.createdAt || '').trim().slice(0, 40);
+    const createdAt = /^\d{4}-\d{2}-\d{2}T/.test(createdAtRaw) ? createdAtRaw : new Date().toISOString();
+    const id = String(raw.id || '').trim().slice(0, 80) || ('tz-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6));
+    return { id, postId, provider, uid, login, name, avatar, profile, body, createdAt };
+  }
+
+  function sanitizeTzComments(input) {
+    const arr = Array.isArray(input) ? input : [];
+    const seen = {};
+    const out = [];
+    arr.forEach(raw => {
+      const c = sanitizeTzComment(raw);
+      if (!c || seen[c.id]) return;
+      seen[c.id] = 1;
+      out.push(c);
+    });
+    out.sort((a, b) => {
+      const ta = new Date(a.createdAt || 0).getTime() || 0;
+      const tb = new Date(b.createdAt || 0).getTime() || 0;
+      return tb - ta;
+    });
+    return out.slice(0, TZ_MAX_COMMENTS);
+  }
+
+  function parseBiliPayload(json, uid) {
+    if (!json || typeof json !== 'object') return null;
+    const info = json.code === 0 && json.data && json.data.info;
+    if (info && info.uname) {
+      return { uid: String(info.uid || uid), name: String(info.uname).trim(), face: normalizeAvatarUrl(info.face) };
+    }
+    const card = json.data && json.data.card;
+    if (card && card.name) {
+      return { uid, name: String(card.name).trim(), face: normalizeAvatarUrl(card.face) };
+    }
+    return null;
+  }
+
+  async function fetchJsonpProxy(apiUrl) {
+    const url = 'https://json2jsonp.com/?url=' + encodeURIComponent(apiUrl) + '&callback=cb';
+    const res = await fetchWithTimeout(url, { cache: 'no-store' }, 9000);
+    if (!res.ok) throw new Error('资料接口暂时不可用');
+    const text = (await res.text()).trim();
+    const m = /^[^(]*\(([\s\S]*)\)\s*;?\s*$/.exec(text);
+    return JSON.parse(m ? m[1] : text);
+  }
+
+  async function fetchBiliUser(rawUid) {
+    const uid = normalizeBiliUid(rawUid);
+    if (!uid) throw new Error('UID 要填纯数字哦，就是 space.bilibili.com/ 后面那串数字～');
+    const sources = [
+      'https://api.live.bilibili.com/live_user/v1/Master/info?uid=' + uid,
+      'https://bili.owo.nz/card/' + uid
+    ];
+    let responded = false;
+    for (const apiUrl of sources) {
+      try {
+        const data = await fetchJsonpProxy(apiUrl);
+        responded = true;
+        const info = parseBiliPayload(data, uid);
+        if (info && info.name) return Object.assign({ uid }, info);
+      } catch (e) { /* 试下一个来源 */ }
+    }
+    if (responded) throw new Error('没找到这个 B 站账号，检查一下 UID 有没有输错～');
+    throw new Error('B 站资料获取失败了，稍后再试试～');
+  }
+
+  function currentTzIdentity() {
+    const bili = state.tzBiliUser;
+    const gh = state.giscusViewer;
+    const biliId = bili ? {
+      provider: 'bili',
+      uid: bili.uid,
+      login: '',
+      name: bili.name,
+      avatar: bili.face || '',
+      profile: 'https://space.bilibili.com/' + bili.uid
+    } : null;
+    const ghId = gh ? {
+      provider: 'github',
+      uid: '',
+      login: gh.login,
+      name: gh.login,
+      avatar: gh.avatar || '',
+      profile: gh.url || ('https://github.com/' + encodeURIComponent(gh.login))
+    } : null;
+    if (state.tzPrefer === 'github' && ghId) return ghId;
+    if (state.tzPrefer === 'bili' && biliId) return biliId;
+    if (biliId) return biliId;
+    if (ghId) return ghId;
+    return null;
+  }
+
+  function tzBadgeHtml(provider) {
+    return `<span class="tz-badge${provider === 'github' ? ' tz-badge-gh' : ''}" title="${provider === 'github' ? '用 GitHub 登录的童站用户' : '通过 B 站 UID 登录的童站用户'}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5.8 0.4L1.4 5.4h2.5L3 9.6l4.6-5.2H5.1L5.8 0.4z" fill="currentColor"/></svg>童站用户</span>`;
+  }
+
+  function tzAvatarHtml(info, extraCls) {
+    const name = String((info && (info.name || info.login)) || '童').trim();
+    const initial = esc(name.slice(0, 1).toUpperCase() || '童');
+    const avatar = normalizeAvatarUrl(info && info.avatar);
+    const img = avatar
+      ? `<img class="tz-avatar-img" src="${esc(avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+      : '';
+    return `<span class="tz-avatar${extraCls ? ' ' + extraCls : ''}">${img}<span class="tz-avatar-fallback"${img ? ' hidden' : ''} aria-hidden="true">${initial}</span></span>`;
+  }
+
+  function renderTzLoginHtml(postId) {
+    const ghViewer = state.giscusViewer;
+    const ghPending = !ghViewer && !!getGiscusSession();
+    const uidDraft = state.tzDrafts['uid:' + postId] || '';
+    const busy = !!state.tzAuthBusy;
+    const alt = ghViewer
+      ? `<div class="tz-login-alt"><span>或者</span><button type="button" class="btn btn-ghost btn-sm tz-gh-btn" data-tz-cancel-bili>返回 GitHub 身份（@${esc(ghViewer.login)}）</button></div>`
+      : `<div class="tz-login-alt"><span>或者</span><button type="button" class="btn btn-ghost btn-sm tz-gh-btn" data-giscus-login>使用 GitHub 登录</button>${ghPending ? '<span class="tz-gh-pending">正在读取 GitHub 登录状态…</span>' : ''}</div>`;
+    return `<div class="tz-login" data-tz-login>
+      <p class="tz-login-lead">${ghViewer ? '想用 B 站身份留言？输入你的 B 站 UID，会自动获取名字和头像～' : '输入 B 站 UID，自动获取名字和头像，就能在童站评论留言啦～'}</p>
+      <form class="tz-login-form" data-tz-login-form="${esc(postId)}" novalidate>
+        <input class="input tz-uid-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="输入你的 B 站 UID" aria-label="B 站 UID" data-tz-uid-input="${esc(postId)}" value="${esc(uidDraft)}" autocomplete="off" ${busy ? 'disabled' : ''}>
+        <button class="btn btn-sm tz-uid-btn" type="submit" ${busy ? 'disabled' : ''}>${busy ? '查询中…' : '获取资料并登录'}</button>
+      </form>
+      <p class="tz-login-hint">UID 是 space.bilibili.com/ 后面那串数字。</p>
+      ${alt}
+      <p class="tz-login-error" data-tz-login-error ${state.tzAuthError ? '' : 'hidden'}>${esc(state.tzAuthError || '')}</p>
+    </div>`;
+  }
+
+  function renderTzAuthHtml(postId) {
+    const id = currentTzIdentity();
+    if (!id || state.tzShowBiliLogin) return renderTzLoginHtml(postId);
+    const both = !!(state.tzBiliUser && state.giscusViewer);
+    const switchBtn = both
+      ? `<button type="button" class="text-btn" data-tz-switch="${id.provider === 'bili' ? 'github' : 'bili'}">${id.provider === 'bili' ? '换成 GitHub 身份' : '换成 B 站身份'}</button>`
+      : '';
+    const logoutBtn = id.provider === 'bili'
+      ? '<button type="button" class="text-btn" data-tz-logout>退出 B 站登录</button>'
+      : '';
+    const biliLoginBtn = (id.provider === 'github' && !state.tzBiliUser)
+      ? '<button type="button" class="text-btn" data-tz-show-bili>用 B 站 UID 登录</button>'
+      : '';
+    const providerText = id.provider === 'bili' ? `B 站 UID ${esc(id.uid)}` : `GitHub @${esc(id.login)}`;
+    return `<div class="tz-identity">
+      ${tzAvatarHtml(id, 'tz-identity-avatar')}
+      <div class="tz-identity-info">
+        <div class="tz-identity-line"><span class="tz-identity-name">${esc(id.name)}</span>${tzBadgeHtml(id.provider)}</div>
+        <div class="tz-identity-sub">当前以 ${providerText} 的童站用户身份留言</div>
+      </div>
+      <div class="tz-identity-actions">${switchBtn}${biliLoginBtn}${logoutBtn}</div>
+    </div>`;
+  }
+
+  function renderTzFormHtml(postId) {
+    const id = currentTzIdentity();
+    if (!id) return '';
+    const draft = state.tzDrafts[postId] || '';
+    const busy = !!state.tzPosting[postId];
+    const err = state.tzPostErrors[postId] || '';
+    return `<form class="tz-form" data-tz-comment-form="${esc(postId)}" novalidate>
+      <textarea class="textarea tz-textarea" data-tz-input="${esc(postId)}" rows="3" maxlength="${TZ_MAX_BODY}" placeholder="以 ${esc(id.name)} 的身份说点什么吧～" ${busy ? 'disabled' : ''}>${esc(draft)}</textarea>
+      <div class="tz-form-foot">
+        <span class="tz-count" data-tz-count="${esc(postId)}">${draft.length}/${TZ_MAX_BODY}</span>
+        <button type="submit" class="btn tz-submit" ${busy ? 'disabled' : ''}>${busy ? '发表中…' : '发表评论'}</button>
+      </div>
+      <p class="tz-form-error" data-tz-form-error="${esc(postId)}" ${err ? '' : 'hidden'}>${esc(err)}</p>
+    </form>`;
+  }
+
+  function tzCountText(postId) {
+    const st = state.tzComments;
+    if (!st.loaded) return st.error ? '加载失败' : '加载中…';
+    const n = (st.list || []).filter(c => c.postId === postId).length;
+    return n ? `共 ${n} 条` : '还没有评论';
+  }
+
+  function renderTzCommentItem(c) {
+    const info = { name: c.name, login: c.login || c.name, avatar: c.avatar };
+    const nameHtml = c.profile
+      ? `<a class="comment-author tz-author" href="${esc(c.profile)}" target="_blank" rel="noopener nofollow">${esc(c.name)}</a>`
+      : `<span class="comment-author tz-author">${esc(c.name)}</span>`;
+    return `<div class="comment-item tz-comment-item" data-tz-comment-id="${esc(c.id)}">
+      <div class="comment-avatar-wrap">${tzAvatarHtml(info, 'tz-comment-avatar')}</div>
+      <div class="comment-main">
+        <div class="comment-meta tz-meta">${nameHtml}${tzBadgeHtml(c.provider)}<span class="tz-source">${c.provider === 'github' ? 'GitHub' : 'B 站'}</span><span class="comment-time">${esc(formatCommentTime(c.createdAt))}</span></div>
+        <div class="comment-body tz-body">${linkifyText(c.body)}</div>
+      </div>
+    </div>`;
+  }
+
+  function tzListHtml(postId) {
+    const st = state.tzComments;
+    if (!st.loaded) {
+      if (st.error) {
+        return `<div class="comment-error tz-error">${esc(st.error)} <button type="button" class="text-btn" data-tz-retry>重试</button></div>`;
+      }
+      return `<div class="comments-loading tz-loading"><img class="comments-loading-kikuri" src="assets/kikuri-comment-peek.png" alt="" aria-hidden="true"><span>正在加载童站评论…</span></div>`;
+    }
+    const list = (st.list || []).filter(c => c.postId === postId);
+    if (!list.length) {
+      return `<div class="comment-empty tz-empty"><img class="comment-empty-kikuri" src="assets/kikuri-comment.png" width="300" height="391" alt="" aria-hidden="true" loading="lazy"><p class="comment-empty-text">还没有童站评论，来留第一句吧～</p></div>`;
+    }
+    return `<div class="comment-list tz-list">${list.map(renderTzCommentItem).join('')}</div>`;
+  }
+
+  function renderTzSection(postId) {
+    const pid = esc(postId);
+    return `<div class="comments tz-comments" data-tz-comments="${pid}">
+      <div class="comments-head">
+        <div class="comments-title-wrap">
+          <span class="comments-label">童站评论</span>
+          <span class="tz-hero-tag">B 站 UID / GitHub 都能留言</span>
+        </div>
+        <span class="comments-hint" data-tz-comments-count="${pid}">${esc(tzCountText(postId))}</span>
+      </div>
+      <p class="comments-note">游客只要输入 B 站 UID 就会自动获取名字和头像；用 GitHub 登录也可以在这里留言。</p>
+      <div class="tz-composer-slot" data-tz-composer="${pid}">${renderTzAuthHtml(postId)}${renderTzFormHtml(postId)}</div>
+      <div class="tz-list-slot" data-tz-list="${pid}">${tzListHtml(postId)}</div>
+    </div>`;
+  }
+
+  function captureTzDrafts() {
+    document.querySelectorAll('[data-tz-composer]').forEach(slot => {
+      const postId = slot.dataset.tzComposer;
+      const ta = slot.querySelector('[data-tz-input]');
+      if (ta) state.tzDrafts[postId] = ta.value;
+    });
+  }
+
+  function refreshTzComposers() {
+    if (state.route !== 'posts') return;
+    captureTzDrafts();
+    document.querySelectorAll('[data-tz-composer]').forEach(slot => {
+      const postId = slot.dataset.tzComposer;
+      slot.innerHTML = renderTzAuthHtml(postId) + renderTzFormHtml(postId);
+    });
+  }
+
+  function updateTzListSlots() {
+    if (state.route !== 'posts') return;
+    document.querySelectorAll('[data-tz-list]').forEach(slot => {
+      const postId = slot.dataset.tzList;
+      slot.innerHTML = tzListHtml(postId);
+      const count = document.querySelector(`[data-tz-comments-count="${postId}"]`);
+      if (count) count.textContent = tzCountText(postId);
+    });
+  }
+
+  async function fetchTzCommentsRaw() {
+    const res = await fetchWithTimeout(TZ_STORE_URL, { cache: 'no-store' }, 9000);
+    if (!res.ok) throw new Error('童站评论加载失败了，稍后再试试～');
+    const data = await res.json();
+    return sanitizeTzComments(data && data.comments);
+  }
+
+  async function saveTzCommentsRaw(list) {
+    const res = await fetchWithTimeout(TZ_STORE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ comments: list }),
+      cache: 'no-store'
+    }, 12000);
+    if (!res.ok) throw new Error('评论发送失败了，稍后再试试～');
+    let data = null;
+    try { data = await res.json(); } catch (e) { /* ignore */ }
+    if (data && data.success === false) throw new Error('评论发送失败了，稍后再试试～');
+  }
+
+  function loadTzComments(opts) {
+    const force = !!(opts && opts.force);
+    const st = state.tzComments;
+    if (tzLoadPromise) return tzLoadPromise;
+    if (!force && st.loaded && Date.now() - (st.at || 0) < 30000) return Promise.resolve(st.list);
+    st.loading = true;
+    if (!st.loaded) st.error = '';
+    updateTzListSlots();
+    tzLoadPromise = (async () => {
+      try {
+        const list = await fetchTzCommentsRaw();
+        st.list = list;
+        st.loaded = true;
+        st.error = '';
+        st.at = Date.now();
+        writeStore(KEYS.tzCache, { list, at: st.at });
+      } catch (err) {
+        if (!st.loaded) st.error = (err && err.message) || '童站评论加载失败了，稍后再试试～';
+      } finally {
+        st.loading = false;
+        tzLoadPromise = null;
+        updateTzListSlots();
+      }
+    })();
+    return tzLoadPromise;
+  }
+
+  function setGiscusViewer(raw) {
+    const info = sanitizeGiscusViewer(raw);
+    const prev = state.giscusViewer;
+    const same = (!prev && !info) || (prev && info && prev.login === info.login && prev.avatar === info.avatar && prev.url === info.url);
+    if (same) return;
+    state.giscusViewer = info;
+    if (info) writeStore(KEYS.giscusViewer, info);
+    else removeStore(KEYS.giscusViewer);
+    refreshTzComposers();
+  }
+
+  function handleTzAvatarError(e) {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.classList || !img.classList.contains('tz-avatar-img')) return;
+    img.hidden = true;
+    const fb = img.parentNode ? img.parentNode.querySelector('.tz-avatar-fallback') : null;
+    if (fb) fb.hidden = false;
+  }
+
+  async function handleTzLogin(form) {
+    if (state.tzAuthBusy) return;
+    const postId = form.dataset.tzLoginForm || '';
+    const input = form.querySelector('[data-tz-uid-input]');
+    const raw = input ? input.value : '';
+    const uid = normalizeBiliUid(raw);
+    if (!uid) {
+      state.tzAuthError = 'UID 要填纯数字哦，就是 space.bilibili.com/ 后面那串数字～';
+      refreshTzComposers();
+      return;
+    }
+    state.tzAuthBusy = true;
+    state.tzAuthError = '';
+    refreshTzComposers();
+    try {
+      const info = await fetchBiliUser(uid);
+      state.tzBiliUser = info;
+      writeStore(KEYS.tzBili, info);
+      state.tzAuthBusy = false;
+      state.tzAuthError = '';
+      state.tzShowBiliLogin = false;
+      state.tzPrefer = '';
+      if (postId) delete state.tzDrafts['uid:' + postId];
+      refreshTzComposers();
+    } catch (err) {
+      state.tzAuthBusy = false;
+      state.tzAuthError = (err && err.message) || 'B 站资料获取失败了，稍后再试试～';
+      refreshTzComposers();
+    }
+  }
+
+  async function handleTzCommentSubmit(form) {
+    const postId = form.dataset.tzCommentForm || '';
+    if (!postId || state.tzPosting[postId]) return;
+    const identity = currentTzIdentity();
+    if (!identity) {
+      refreshTzComposers();
+      return;
+    }
+    const ta = form.querySelector('[data-tz-input]');
+    const body = String(ta ? ta.value : '').trim();
+    const errEl = form.querySelector('[data-tz-form-error]');
+    const showErr = msg => {
+      state.tzPostErrors[postId] = msg;
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.hidden = false;
+      }
+    };
+    if (!body) {
+      showErr('先写点什么再发表吧～');
+      if (ta) ta.focus();
+      return;
+    }
+    if (body.length > TZ_MAX_BODY) {
+      showErr(`最多写 ${TZ_MAX_BODY} 个字哦～`);
+      return;
+    }
+    state.tzPostErrors[postId] = '';
+    state.tzPosting[postId] = true;
+    if (errEl) errEl.hidden = true;
+    const btn = form.querySelector('.tz-submit');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '发表中…';
+    }
+    if (ta) ta.disabled = true;
+    try {
+      let latest = state.tzComments.list || [];
+      try {
+        latest = await fetchTzCommentsRaw();
+      } catch (e) {
+        if (!state.tzComments.loaded) throw e;
+      }
+      const comment = {
+        id: 'tz-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+        postId,
+        provider: identity.provider,
+        uid: identity.uid || '',
+        login: identity.login || '',
+        name: identity.name,
+        avatar: identity.avatar || '',
+        profile: identity.profile || '',
+        body,
+        createdAt: new Date().toISOString()
+      };
+      let next = sanitizeTzComments([comment].concat(latest));
+      if (next.length > TZ_MAX_COMMENTS) next = next.slice(0, TZ_MAX_COMMENTS);
+      while (next.length > 1 && JSON.stringify({ comments: next }).length > 61000) next.pop();
+      await saveTzCommentsRaw(next);
+      state.tzComments = { loaded: true, loading: false, error: '', list: next, at: Date.now() };
+      writeStore(KEYS.tzCache, { list: next, at: state.tzComments.at });
+      delete state.tzPosting[postId];
+      delete state.tzPostErrors[postId];
+      state.tzDrafts[postId] = '';
+      if (ta) ta.value = '';
+      refreshTzComposers();
+      updateTzListSlots();
+    } catch (err) {
+      delete state.tzPosting[postId];
+      showErr((err && err.message) || '评论发送失败了，稍后再试试～');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '发表评论';
+      }
+      if (ta) ta.disabled = false;
+    }
+  }
+
   /* ===== 帖子页 ===== */
   function renderPostsPage() {
     const connected = !!state.gh;
@@ -3153,16 +3867,18 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       </div>
       <p class="post-date">${esc(formatDate(post.date))}</p>
       <div class="post-body${isRich ? ' post-rich' : ''}">${bodyHtml}</div>
+      ${renderTzSection(post.id)}
       <div class="post-reactions-slot" data-giscus-board="${esc(post.id)}"></div>
       <div class="comments" data-comments="${esc(post.id)}">
         <div class="comments-head">
           <div class="comments-title-wrap">
             <span class="comments-label">留言</span>
+            <span class="comments-main-tag">主评论区 · 仅 GitHub</span>
             <img class="comments-peek" src="assets/kikuri-comment-peek.png" width="280" height="287" alt="" aria-hidden="true">
           </div>
           <span class="comments-hint" data-comments-count="${esc(post.id)}">加载中…</span>
         </div>
-        <p class="comments-note">用 GitHub 账号登录后就可以留言和回复。</p>
+        <p class="comments-note">主评论区只有 GitHub 账号可以留言和回复；想用 B 站 UID 留言就去上面的童站评论～</p>
         <div class="comment-list-slot" data-comment-list="${esc(post.id)}">${commentLoadingHtml('正在加载留言…')}</div>
       </div>
     </article>`;
@@ -3172,6 +3888,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     if (state.route !== 'posts') return;
     const editingPost = state.editingPostId ? state.posts.find(p => p.id === state.editingPostId) : null;
     if (document.getElementById('postContent')) initRichEditor(editingPost);
+    loadTzComments();
     mountPostsDiscussions();
     if (state.pendingReply && !getGiscusSession()) {
       state.pendingReply = null;
@@ -4201,6 +4918,42 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       location.href = giscusLoginUrl();
       return;
     }
+    if (btn.hasAttribute('data-tz-logout')) {
+      e.preventDefault();
+      state.tzBiliUser = null;
+      removeStore(KEYS.tzBili);
+      state.tzPrefer = '';
+      state.tzShowBiliLogin = false;
+      state.tzAuthError = '';
+      refreshTzComposers();
+      return;
+    }
+    if (btn.dataset.tzSwitch) {
+      e.preventDefault();
+      state.tzPrefer = btn.dataset.tzSwitch;
+      state.tzAuthError = '';
+      refreshTzComposers();
+      return;
+    }
+    if (btn.hasAttribute('data-tz-show-bili')) {
+      e.preventDefault();
+      state.tzShowBiliLogin = true;
+      state.tzAuthError = '';
+      refreshTzComposers();
+      return;
+    }
+    if (btn.hasAttribute('data-tz-cancel-bili')) {
+      e.preventDefault();
+      state.tzShowBiliLogin = false;
+      state.tzAuthError = '';
+      refreshTzComposers();
+      return;
+    }
+    if (btn.hasAttribute('data-tz-retry')) {
+      e.preventDefault();
+      loadTzComments({ force: true });
+      return;
+    }
     if (btn.id === 'ghSave') {
       e.preventDefault();
       connectGitHub(btn);
@@ -4303,6 +5056,21 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     }
   }
 
+  function handleInput(e) {
+    const t = e.target;
+    if (!t || !t.hasAttribute) return;
+    if (t.hasAttribute('data-tz-input')) {
+      const postId = t.dataset.tzInput;
+      state.tzDrafts[postId] = t.value;
+      const form = t.closest('[data-tz-comment-form]');
+      const count = form ? form.querySelector('[data-tz-count]') : null;
+      if (count) count.textContent = `${t.value.length}/${TZ_MAX_BODY}`;
+    } else if (t.hasAttribute('data-tz-uid-input')) {
+      const postId = t.dataset.tzUidInput;
+      state.tzDrafts['uid:' + postId] = t.value;
+    }
+  }
+
   function handleChange(e) {
     const t = e.target;
     if (t && t.id === 'rtImageInput') {
@@ -4314,6 +5082,16 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
 
   function handleSubmit(e) {
     const form = e.target;
+    if (form && form.hasAttribute && form.hasAttribute('data-tz-login-form')) {
+      e.preventDefault();
+      handleTzLogin(form);
+      return;
+    }
+    if (form && form.hasAttribute && form.hasAttribute('data-tz-comment-form')) {
+      e.preventDefault();
+      handleTzCommentSubmit(form);
+      return;
+    }
     if (form && form.id === 'ownerLoginForm') {
       e.preventDefault();
       const btn = $('#ghSave');
@@ -4358,13 +5136,25 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     state.gh = sanitizeGh(readStore(KEYS.gh));
     state.reauthNotice = readReauth();
     state.pendingReply = readPendingReply();
-    consumeGiscusSessionFromUrl();
+    const freshGiscusSession = consumeGiscusSessionFromUrl();
+    const storedViewerRaw = readStore(KEYS.giscusViewer);
+    state.giscusViewer = freshGiscusSession ? null : sanitizeGiscusViewer(storedViewerRaw);
+    if (freshGiscusSession || (storedViewerRaw && !state.giscusViewer)) removeStore(KEYS.giscusViewer);
+    state.tzBiliUser = sanitizeBiliUser(readStore(KEYS.tzBili));
+    const tzCache = readStore(KEYS.tzCache);
+    if (tzCache && Array.isArray(tzCache.list)) {
+      state.tzComments.loaded = true;
+      state.tzComments.list = sanitizeTzComments(tzCache.list);
+      state.tzComments.at = Number(tzCache.at) || 0;
+    }
     await loadData();
     state.route = parseRoute();
 
     window.addEventListener('message', handleGiscusMessage);
     document.addEventListener('click', handleClick);
+    document.addEventListener('input', handleInput);
     document.addEventListener('error', handlePostImageError, true);
+    document.addEventListener('error', handleTzAvatarError, true);
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeImageLightbox();
     });
@@ -4393,6 +5183,8 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       state.ghStatus = { text: '', type: '' };
       state.siteStatus = { text: '', type: '' };
       state.pendingReply = null;
+      state.tzShowBiliLogin = false;
+      state.tzAuthError = '';
       render();
       window.scrollTo(0, 0);
     });
