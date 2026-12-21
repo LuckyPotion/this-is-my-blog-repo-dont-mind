@@ -854,35 +854,35 @@ h1 {
 .replies-toggle.is-open .replies-chevron { transform: rotate(180deg); }
 .replies-panel {
   display: grid;
-  gap: 8px;
-  margin-top: 7px;
-  padding: 9px 10px;
-  border-radius: 12px;
+  gap: 5px;
+  margin-top: 5px;
+  padding: 7px 8px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 196, 216, .68);
   background: linear-gradient(180deg, #fff8fb, #fff2f7);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, .55) inset, 0 0 16px rgba(255, 134, 174, .07);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .55) inset, 0 0 12px rgba(255, 134, 174, .06);
 }
 .replies-panel[hidden] { display: none; }
-.reply-item { display: flex; gap: 6px; align-items: flex-start; }
-.reply-avatar-wrap { flex: 0 0 auto; padding-top: 1px; }
+.reply-item { display: flex; gap: 5px; align-items: flex-start; }
+.reply-avatar-wrap { flex: 0 0 auto; padding-top: 0; }
 .reply-avatar {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1.5px solid #fff;
+  border: 1px solid #fff;
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(255, 166, 195, .45), 0 0 8px rgba(255, 134, 174, .12);
+  box-shadow: 0 0 0 1px rgba(255, 166, 195, .42), 0 0 6px rgba(255, 134, 174, .10);
 }
-span.reply-avatar { width: 22px; height: 22px; font-size: 10px; }
-.reply-item .comment-meta { gap: 4px; margin-bottom: 1px; font-size: 11px; }
-.reply-item .comment-author { font-size: 12px; line-height: 1.55; }
-.reply-item .comment-badge { padding: 0 5px; font-size: 9.5px; line-height: 1.5; box-shadow: 0 0 8px rgba(255, 134, 174, .18); }
-.reply-item .comment-time { font-size: 10.5px; }
+span.reply-avatar { width: 18px; height: 18px; font-size: 8.5px; }
+.reply-item .comment-meta { gap: 3px; margin-bottom: 0; font-size: 10px; }
+.reply-item .comment-author { font-size: 11px; line-height: 1.45; }
+.reply-item .comment-badge { padding: 0 4px; font-size: 8.5px; line-height: 1.45; box-shadow: 0 0 6px rgba(255, 134, 174, .16); }
+.reply-item .comment-time { font-size: 9.5px; }
 .reply-main { flex: 1; min-width: 0; }
-.reply-body { white-space: pre-wrap; word-break: break-word; color: var(--body); font-size: 12.5px; line-height: 1.65; }
-.reply-actions { margin-top: 1px; }
-.reply-actions .reply-btn { font-size: 11px; line-height: 1.5; }
+.reply-body { white-space: pre-wrap; word-break: break-word; color: var(--body); font-size: 11px; line-height: 1.55; }
+.reply-actions { margin-top: 0; }
+.reply-actions .reply-btn { font-size: 10px; line-height: 1.4; }
 
 /* ===== 童站评论 ===== */
 .comments-main-tag {
@@ -898,9 +898,10 @@ span.reply-avatar { width: 22px; height: 22px; font-size: 10px; }
   line-height: 1.7;
   white-space: nowrap;
 }
-.comments.tz-comments {
+.comment-hub {
+  position: relative;
   margin-top: 20px;
-  padding: 15px 15px 17px;
+  padding: 12px 15px 17px;
   border: 1px solid rgba(255, 164, 196, .46);
   border-radius: 20px;
   background:
@@ -912,7 +913,7 @@ span.reply-avatar { width: 22px; height: 22px; font-size: 10px; }
     0 10px 28px rgba(255, 134, 174, .10),
     0 0 24px rgba(255, 159, 188, .08);
 }
-html[data-bg="special"] .comments.tz-comments {
+html[data-bg="special"] .comment-hub {
   border-color: rgba(255, 170, 200, .55);
   background:
     linear-gradient(155deg, rgba(255, 250, 253, .82) 0%, rgba(255, 239, 247, .68) 55%, rgba(255, 229, 240, .72) 100%);
@@ -920,23 +921,62 @@ html[data-bg="special"] .comments.tz-comments {
     inset 0 1px 0 rgba(255, 255, 255, .92),
     0 10px 26px rgba(120, 50, 80, .10);
 }
-.tz-comments .comments-head { align-items: center; }
-.tz-comments .comments-title-wrap { align-items: center; gap: 8px; }
-.tz-comments .comments-label { padding-bottom: 0; font-size: 16px; color: var(--ink); }
-.tz-comments .comments-hint { padding-bottom: 0; }
-.tz-comments .comments-note { margin: 4px 0 10px; }
-.tz-hero-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 150, 185, .40);
-  background: rgba(255, 246, 250, .82);
-  color: var(--pink-deep);
-  font-size: 10.5px;
-  line-height: 1.65;
-  white-space: nowrap;
+.comment-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 12px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 190, 212, .50);
+  background: rgba(255, 240, 247, .70);
+  box-shadow: inset 0 1px 2px rgba(255, 120, 160, .06);
 }
+.comment-tab {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 7px 10px 6px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  line-height: 1.35;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.comment-tab:hover { color: var(--pink-deep); background: rgba(255, 255, 255, .50); }
+.comment-tab.is-active {
+  color: var(--pink-deep);
+  border-color: rgba(255, 166, 195, .55);
+  background: linear-gradient(180deg, #fff8fb, #ffe9f2);
+  box-shadow: 0 3px 10px rgba(255, 134, 174, .16), inset 0 1px 0 rgba(255, 255, 255, .90);
+}
+.comment-tab-title { font-size: 13.5px; line-height: 1.5; }
+.comment-tab-sub { font-size: 10.5px; line-height: 1.4; color: var(--muted); }
+.comment-tab.is-active .comment-tab-sub { color: var(--pink-deep); opacity: .85; }
+.comment-pane[hidden] { display: none !important; }
+.comment-hub .comments.tz-comments,
+html[data-bg="special"] .comment-hub .comments.tz-comments {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+.comment-hub .comments-note { margin: 0 0 10px; }
+.gh-pane .post-reactions-slot { margin-top: 0; }
+.gh-pane .comments.gh-comments {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.gh-pane .comments.gh-comments .comments-note { margin-bottom: 12px; }
+.comment-hub .tz-comments .comments-note { margin: 0 0 10px; }
 .tz-composer-slot { margin: 0 0 13px; }
 .tz-login {
   padding: 11px 12px 10px;
@@ -1362,39 +1402,49 @@ html[data-bg="special"] .works-empty {
   background: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(255, 244, 249, .84));
 }
 html[data-bg="special"] .about-social {
-  border-color: rgba(255, 255, 255, .66);
-  background: linear-gradient(135deg, rgba(255, 255, 255, .70) 0%, rgba(255, 244, 249, .56) 100%);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82), 0 6px 16px rgba(90, 35, 60, .08);
+  border: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .22) 0%, rgba(255, 244, 249, .10) 100%);
+  backdrop-filter: blur(10px) saturate(1.16);
+  -webkit-backdrop-filter: blur(10px) saturate(1.16);
+  box-shadow: none;
 }
 html[data-bg="special"] .about {
   padding: 26px 28px 28px;
   border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, .66);
+  border: 0;
   background:
-    linear-gradient(140deg, rgba(255, 255, 255, .58) 0%, rgba(255, 244, 249, .50) 32%, rgba(255, 255, 255, .44) 64%, rgba(255, 226, 240, .54) 100%);
-  backdrop-filter: blur(28px) saturate(1.32) brightness(1.12);
-  -webkit-backdrop-filter: blur(28px) saturate(1.32) brightness(1.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .92),
-    inset 0 0 0 1px rgba(255, 255, 255, .28),
-    inset 0 -18px 36px rgba(255, 196, 220, .14),
-    0 18px 46px rgba(40, 16, 28, .18),
-    0 0 34px rgba(255, 159, 188, .18);
+    linear-gradient(150deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .07) 38%, rgba(255, 244, 249, .06) 68%, rgba(255, 224, 238, .12) 100%);
+  backdrop-filter: blur(28px) saturate(1.18) brightness(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(1.18) brightness(1.04);
+  box-shadow: 0 12px 30px rgba(30, 12, 22, .07);
 }
-html[data-bg="special"] .about h1 {
-  color: #f24d87;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, .85), 0 0 14px rgba(255, 255, 255, .75);
+html[data-bg="special"] .about h1,
+html[data-bg="special"] .about-role {
+  color: #e23573;
+  -webkit-text-stroke: 0.3px #e23573;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .88), 0 0 3px rgba(255, 255, 255, .85), 0 0 10px rgba(255, 255, 255, .45);
+}
+html[data-bg="special"] .about-role {
+  font-weight: 600;
+  color: #d92c68;
+  -webkit-text-stroke: 0.3px #d92c68;
+  text-shadow: 0 0 2px rgba(255, 255, 255, .70), 0 1px 1px rgba(255, 255, 255, .50);
 }
 html[data-bg="special"] .about .prose p {
-  color: #4f3040;
+  color: #2a1320;
+  font-weight: 600;
+  -webkit-text-stroke: 0.25px #2a1320;
+  text-shadow: 0 0 2px rgba(255, 255, 255, .55), 0 1px 1px rgba(255, 255, 255, .42);
 }
-html[data-bg="special"] .about .prose p,
-html[data-bg="special"] .about-role,
-html[data-bg="special"] .about-name,
+html[data-bg="special"] .about-name {
+  color: #77405b;
+  font-weight: 600;
+  -webkit-text-stroke: 0.15px #77405b;
+  text-shadow: 0 0 2px rgba(255, 255, 255, .55), 0 1px 1px rgba(255, 255, 255, .4);
+}
 html[data-bg="special"] .about-social {
-  text-shadow: 0 1px 0 rgba(255, 255, 255, .75), 0 0 10px rgba(255, 255, 255, .60);
+  color: var(--ink);
+  text-shadow: 0 0 2px rgba(255, 255, 255, .5), 0 1px 1px rgba(255, 255, 255, .35);
 }
 .bg-switch {
   display: flex;
@@ -1628,6 +1678,7 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   const GISCUS_ORIGIN = 'https://giscus.app';
   const GISCUS_SESSION_KEY = 'giscus-session';
   const PENDING_REPLY_KEY = 'pinkblog_pending_reply_v1';
+  const COMMENT_TAB_KEY = 'pinkblog_comment_tabs_v1';
   const GISCUS_THEME = 'https://luckypotion.cc/assets/giscus-pink.css';
   const TZ_STORE_URL = 'https://mantledb.sh/v2/luckypotion-tongzhan-v1/comments';
   const TZ_MAX_BODY = 500;
@@ -1676,6 +1727,7 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
     giscusNotice: '',
     replyModal: null,
     pendingReply: null,
+    commentTabs: {},
     giscusViewer: null,
     tzBiliUser: null,
     tzPrefer: '',
@@ -3567,17 +3619,77 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
   function renderTzSection(postId) {
     const pid = esc(postId);
     return `<div class="comments tz-comments" data-tz-comments="${pid}">
-      <div class="comments-head">
-        <div class="comments-title-wrap">
-          <span class="comments-label">童站评论</span>
-          <span class="tz-hero-tag">B 站 UID / GitHub 都能留言</span>
-        </div>
-        <span class="comments-hint" data-tz-comments-count="${pid}">${esc(tzCountText(postId))}</span>
-      </div>
-      <p class="comments-note">游客只要输入 B 站 UID 就会自动获取名字和头像；用 GitHub 登录也可以在这里留言。</p>
+      <p class="comments-note tz-note">游客只要输入 B 站 UID 就会自动获取名字和头像；用 GitHub 登录也可以在这里留言。</p>
       <div class="tz-composer-slot" data-tz-composer="${pid}">${renderTzAuthHtml(postId)}${renderTzFormHtml(postId)}</div>
       <div class="tz-list-slot" data-tz-list="${pid}">${tzListHtml(postId)}</div>
     </div>`;
+  }
+
+  function commentTabFor(postId) {
+    return state.commentTabs[postId] === 'gh' ? 'gh' : 'tz';
+  }
+
+  function renderCommentHub(postId) {
+    const pid = esc(postId);
+    const isTz = commentTabFor(postId) !== 'gh';
+    return `<div class="comment-hub" data-comment-hub="${pid}">
+      <div class="comment-tabs" role="tablist" aria-label="选择评论区">
+        <button type="button" class="comment-tab${isTz ? ' is-active' : ''}" role="tab" id="comment-tab-tz-${pid}" aria-controls="comment-pane-tz-${pid}" aria-selected="${isTz ? 'true' : 'false'}" tabindex="${isTz ? '0' : '-1'}" data-comment-tab="tz" data-comment-post="${pid}">
+          <span class="comment-tab-title">童站评论</span>
+          <span class="comment-tab-sub" data-tz-comments-count="${pid}">${esc(tzCountText(postId))}</span>
+        </button>
+        <button type="button" class="comment-tab${isTz ? '' : ' is-active'}" role="tab" id="comment-tab-gh-${pid}" aria-controls="comment-pane-gh-${pid}" aria-selected="${isTz ? 'false' : 'true'}" tabindex="${isTz ? '-1' : '0'}" data-comment-tab="gh" data-comment-post="${pid}">
+          <span class="comment-tab-title">GitHub 评论</span>
+          <span class="comment-tab-sub" data-comments-count="${pid}">加载中…</span>
+        </button>
+      </div>
+      <div class="comment-pane tz-pane" id="comment-pane-tz-${pid}" role="tabpanel" aria-labelledby="comment-tab-tz-${pid}" data-comment-pane="tz" data-comment-post="${pid}"${isTz ? '' : ' hidden'}>
+        ${renderTzSection(postId)}
+      </div>
+      <div class="comment-pane gh-pane" id="comment-pane-gh-${pid}" role="tabpanel" aria-labelledby="comment-tab-gh-${pid}" data-comment-pane="gh" data-comment-post="${pid}"${isTz ? ' hidden' : ''}>
+        <div class="post-reactions-slot" data-giscus-board="${pid}"></div>
+        <div class="comments gh-comments" data-comments="${pid}">
+          <p class="comments-note gh-note">这里只有 GitHub 账号可以留言和回复；想用 B 站 UID 留言就切到上面的童站评论～</p>
+          <div class="comment-list-slot" data-comment-list="${pid}">${commentLoadingHtml('正在加载留言…')}</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function applyCommentTab(postId, tab) {
+    const t = tab === 'gh' ? 'gh' : 'tz';
+    document.querySelectorAll('[data-comment-hub]').forEach(hub => {
+      if (hub.dataset.commentHub !== postId) return;
+      hub.querySelectorAll('[data-comment-tab]').forEach(btn => {
+        const on = btn.dataset.commentTab === t;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.tabIndex = on ? 0 : -1;
+      });
+      hub.querySelectorAll('[data-comment-pane]').forEach(pane => {
+        pane.hidden = pane.dataset.commentPane !== t;
+      });
+      if (t === 'gh') {
+        const slot = hub.querySelector('[data-giscus-board]');
+        if (slot) mountBoardGiscus(postId, slot);
+      }
+    });
+  }
+
+  function setCommentTab(postId, tab) {
+    const t = tab === 'gh' ? 'gh' : 'tz';
+    state.commentTabs[postId] = t;
+    try { sessionStorage.setItem(COMMENT_TAB_KEY, JSON.stringify(state.commentTabs)); } catch (e) { /* ignore */ }
+    applyCommentTab(postId, t);
+  }
+
+  function readCommentTabs() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(COMMENT_TAB_KEY) || '{}');
+      return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    } catch (e) {
+      return {};
+    }
   }
 
   function captureTzDrafts() {
@@ -3867,20 +3979,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       </div>
       <p class="post-date">${esc(formatDate(post.date))}</p>
       <div class="post-body${isRich ? ' post-rich' : ''}">${bodyHtml}</div>
-      ${renderTzSection(post.id)}
-      <div class="post-reactions-slot" data-giscus-board="${esc(post.id)}"></div>
-      <div class="comments" data-comments="${esc(post.id)}">
-        <div class="comments-head">
-          <div class="comments-title-wrap">
-            <span class="comments-label">留言</span>
-            <span class="comments-main-tag">主评论区 · 仅 GitHub</span>
-            <img class="comments-peek" src="assets/kikuri-comment-peek.png" width="280" height="287" alt="" aria-hidden="true">
-          </div>
-          <span class="comments-hint" data-comments-count="${esc(post.id)}">加载中…</span>
-        </div>
-        <p class="comments-note">主评论区只有 GitHub 账号可以留言和回复；想用 B 站 UID 留言就去上面的童站评论～</p>
-        <div class="comment-list-slot" data-comment-list="${esc(post.id)}">${commentLoadingHtml('正在加载留言…')}</div>
-      </div>
+      ${renderCommentHub(post.id)}
     </article>`;
   }
 
@@ -3898,6 +3997,8 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
 
   function mountPostsDiscussions() {
     document.querySelectorAll('[data-giscus-board]').forEach(slot => {
+      const pane = slot.closest('[data-comment-pane]');
+      if (pane && pane.hidden) return;
       mountBoardGiscus(slot.dataset.giscusBoard, slot);
     });
     document.querySelectorAll('[data-comment-list]').forEach(slot => {
@@ -4901,6 +5002,11 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     const btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
 
+    if (btn.dataset.commentTab) {
+      e.preventDefault();
+      setCommentTab(btn.dataset.commentPost || '', btn.dataset.commentTab);
+      return;
+    }
     if (btn.id === 'bgToggle') {
       e.preventDefault();
       applyBgMode(currentBgMode() === 'special' ? 'pure' : 'special', true);
@@ -5136,6 +5242,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     state.gh = sanitizeGh(readStore(KEYS.gh));
     state.reauthNotice = readReauth();
     state.pendingReply = readPendingReply();
+    state.commentTabs = readCommentTabs();
     const freshGiscusSession = consumeGiscusSessionFromUrl();
     const storedViewerRaw = readStore(KEYS.giscusViewer);
     state.giscusViewer = freshGiscusSession ? null : sanitizeGiscusViewer(storedViewerRaw);
