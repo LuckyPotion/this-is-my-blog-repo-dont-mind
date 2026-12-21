@@ -1682,6 +1682,7 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   const GISCUS_SESSION_KEY = 'giscus-session';
   const PENDING_REPLY_KEY = 'pinkblog_pending_reply_v1';
   const COMMENT_TAB_KEY = 'pinkblog_comment_tabs_v1';
+  const GISCUS_RETURN_KEY = 'pinkblog_giscus_return_v1';
   const GISCUS_THEME = 'https://luckypotion.cc/assets/giscus-pink.css';
   const TZ_STORE_URL = 'https://mantledb.sh/v2/luckypotion-tongzhan-v1/comments';
   const TZ_MAX_BODY = 500;
@@ -2722,6 +2723,21 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
       if (!s) return false;
       setGiscusSession(s);
       url.searchParams.delete('giscus');
+      try {
+        const raw = sessionStorage.getItem(GISCUS_RETURN_KEY);
+        if (raw) {
+          sessionStorage.removeItem(GISCUS_RETURN_KEY);
+          const ret = JSON.parse(raw);
+          if (ret && Date.now() - (Number(ret.at) || 0) < 15 * 60 * 1000) {
+            const hash = String(ret.hash || '');
+            const needsRoute = !url.hash || url.hash === '#' || url.hash === '#/';
+            if (needsRoute && /^#\/posts(?:\/|$)/.test(hash)) {
+              url.hash = hash;
+              if (/^[A-Za-z0-9_-]+$/.test(String(ret.postId || ''))) state.giscusReturnPost = String(ret.postId);
+            }
+          }
+        }
+      } catch (e) { /* ignore */ }
       history.replaceState(null, '', url.pathname + (url.search || '') + (url.hash || ''));
       state.giscusNotice = '';
       return true;
@@ -2738,6 +2754,10 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
     } catch (e) {
       return 'https://luckypotion.cc/';
     }
+  }
+
+  function giscusEmbedOrigin() {
+    try { return location.origin; } catch (e) { return 'https://luckypotion.cc'; }
   }
 
   function giscusLoginUrl() {
@@ -2809,8 +2829,9 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     const c = giscusConfig();
     if (!c) return '';
     const origin = currentPageUrlForGiscus();
+    const parentOrigin = giscusEmbedOrigin();
     const params = new URLSearchParams({
-      origin,
+      origin: parentOrigin,
       session: getGiscusSession() || '',
       theme: themeDataUrl(opts.css || ''),
       reactionsEnabled: opts.reactions ? '1' : '0',
@@ -2907,6 +2928,13 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
       return;
     }
     slot.dataset.mounted = '1';
+    try {
+      sessionStorage.setItem(GISCUS_RETURN_KEY, JSON.stringify({
+        hash: /^#\/posts(?:\/|$)/.test(location.hash) ? location.hash : '#/posts',
+        postId,
+        at: Date.now()
+      }));
+    } catch (e) { /* ignore */ }
     slot.innerHTML = '';
     const iframe = document.createElement('iframe');
     iframe.className = 'giscus-board-frame';
@@ -5279,6 +5307,14 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     });
 
     render();
+    if (state.giscusReturnPost) {
+      const returnPostId = state.giscusReturnPost;
+      state.giscusReturnPost = '';
+      requestAnimationFrame(() => {
+        const el = document.getElementById('post-' + returnPostId);
+        if (el) el.scrollIntoView({ block: 'start' });
+      });
+    }
     // 让加载页至少完整展示一小段动画，数据慢时则等数据就绪后再收起
     setTimeout(hidePageLoader, Math.max(0, 560 - (Date.now() - loaderStartedAt)));
 
