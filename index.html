@@ -1655,9 +1655,9 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   --wipe-y: 0%;
   --wipe-r: 0.01px;
   transition:
-    --wipe-r .50s cubic-bezier(.65, 0, .35, 1) .04s,
-    --wipe-x .50s cubic-bezier(.65, 0, .35, 1) .04s,
-    --wipe-y .50s cubic-bezier(.65, 0, .35, 1) .04s;
+    --wipe-r .34s cubic-bezier(.65, 0, .35, 1) .04s,
+    --wipe-x .34s cubic-bezier(.65, 0, .35, 1) .04s,
+    --wipe-y .34s cubic-bezier(.65, 0, .35, 1) .04s;
 }
 .wipe-layer {
   position: absolute;
@@ -1876,7 +1876,7 @@ html.is-page-leaving #app {
   <div class="page-wipe" id="pageWipe" aria-hidden="true">
     <span class="wipe-layer"></span>
     <video class="wipe-kikuri" id="wipeKikuri" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1">
-      <source src="assets/kikuri-transition.webm?v=4" type="video/webm">
+      <source src="assets/kikuri-transition.webm?v=5" type="video/webm">
     </video>
     <span class="wipe-bubbles">
       <i class="wipe-bubble" style="--x:10%;--d:.02s;--s:.85"></i>
@@ -2100,10 +2100,11 @@ html.is-page-leaving #app {
   }
 
   // 酒液气泡转场：左下涌起 → 菊里冲近贴脸 → 擦身右上远去 → 换路由 → 右上退去，新内容错峰浮起
-  const WIPE_VIDEO_SWAP_AT = 0.80; // 与视频退场起点对齐，防止人物和退液错开
-  const WIPE_SWAP_DELAY = 800;     // 无视频时的兜底时间轴
-  const WIPE_SWAP_FALLBACK_MS = 900;
-  const WIPE_REVEAL_MS = 550;
+  // 人物视频已放慢到 81 帧 / 60fps = 1.35s，退场起点（第 59 帧）约 0.967s
+  const WIPE_VIDEO_SWAP_AT = 0.965; // 与视频退场起点对齐，防止人物和退液错开
+  const WIPE_SWAP_DELAY = 965;      // 无视频时的兜底时间轴
+  const WIPE_SWAP_FALLBACK_MS = 1120;
+  const WIPE_REVEAL_MS = 390;
 
   function stopWipeVideo(video) {
     if (!video) return;
@@ -2174,7 +2175,7 @@ html.is-page-leaving #app {
     }
 
     if (kikuri) {
-      // 以视频自身进度驱动换页：视频轻量化后正常仍约 0.80s，卡顿时也不会提前退液造成错位
+      // 以视频自身进度驱动换页：视频放慢后正常约 0.965s 换页，卡顿时也不会提前退液造成错位
       wipePoll = setInterval(() => {
         if (token !== wipeToken) {
           clearInterval(wipePoll);
