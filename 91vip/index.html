@@ -1835,7 +1835,7 @@ html.is-page-leaving #app {
     <span class="wipe-layer wipe-layer-2"></span>
     <span class="wipe-layer wipe-layer-3"></span>
     <video class="wipe-kikuri" id="wipeKikuri" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1">
-      <source src="assets/kikuri-transition.webm?v=3" type="video/webm">
+      <source src="assets/kikuri-transition.webm?v=4" type="video/webm">
     </video>
     <span class="wipe-bubbles">
       <i class="wipe-bubble" style="--x:10%;--d:.02s;--s:.85"></i>
@@ -2059,9 +2059,9 @@ html.is-page-leaving #app {
   }
 
   // 酒液气泡转场：左下涌起 → 菊里冲近贴脸 → 擦身右上远去 → 换路由 → 右上退去，新内容错峰浮起
-  const WIPE_VIDEO_SWAP_AT = 0.82; // 与视频退场起点对齐，防止人物和退液错开
-  const WIPE_SWAP_DELAY = 820;     // 无视频时的兜底时间轴
-  const WIPE_SWAP_FALLBACK_MS = 920;
+  const WIPE_VIDEO_SWAP_AT = 0.80; // 与视频退场起点对齐，防止人物和退液错开
+  const WIPE_SWAP_DELAY = 800;     // 无视频时的兜底时间轴
+  const WIPE_SWAP_FALLBACK_MS = 900;
   const WIPE_REVEAL_MS = 340;
 
   function stopWipeVideo(video) {
