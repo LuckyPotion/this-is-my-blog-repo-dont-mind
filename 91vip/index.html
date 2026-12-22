@@ -1643,7 +1643,7 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   transition:
-    --wipe-r .72s cubic-bezier(.65, 0, .35, 1),
+    --wipe-r .58s cubic-bezier(.65, 0, .35, 1),
     --wipe-x 0s linear,
     --wipe-y 0s linear;
 }
@@ -1658,9 +1658,9 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   --wipe-y: 0%;
   --wipe-r: 0.01px;
   transition:
-    --wipe-r .80s cubic-bezier(.65, 0, .35, 1) .04s,
-    --wipe-x .80s cubic-bezier(.65, 0, .35, 1) .04s,
-    --wipe-y .80s cubic-bezier(.65, 0, .35, 1) .04s;
+    --wipe-r .50s cubic-bezier(.65, 0, .35, 1) .04s,
+    --wipe-x .50s cubic-bezier(.65, 0, .35, 1) .04s,
+    --wipe-y .50s cubic-bezier(.65, 0, .35, 1) .04s;
 }
 .wipe-layer {
   position: absolute;
@@ -2106,7 +2106,7 @@ html.is-page-leaving #app {
   const WIPE_VIDEO_SWAP_AT = 0.80; // 与视频退场起点对齐，防止人物和退液错开
   const WIPE_SWAP_DELAY = 800;     // 无视频时的兜底时间轴
   const WIPE_SWAP_FALLBACK_MS = 900;
-  const WIPE_REVEAL_MS = 850;
+  const WIPE_REVEAL_MS = 550;
 
   function stopWipeVideo(video) {
     if (!video) return;
