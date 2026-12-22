@@ -1633,6 +1633,18 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   background: linear-gradient(145deg, #ffc1da 0%, #ffd9e9 50%, #fff0f7 100%);
   transition-delay: .07s;
 }
+.wipe-kikuri {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+  background: transparent;
+}
 .page-wipe.is-covering .wipe-layer { clip-path: circle(150% at 0% 100%); }
 .page-wipe.is-revealing .wipe-layer {
   clip-path: circle(0% at 100% 0%);
@@ -1641,7 +1653,7 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
 .page-wipe.is-revealing .wipe-layer-1 { transition-delay: .06s; }
 .page-wipe.is-revealing .wipe-layer-2 { transition-delay: .03s; }
 .page-wipe.is-revealing .wipe-layer-3 { transition-delay: 0s; }
-.wipe-bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.wipe-bubbles { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
 .wipe-bubble {
   position: absolute;
   left: var(--x, 50%);
@@ -1663,6 +1675,9 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   16% { opacity: .88; }
   74% { opacity: .72; }
   100% { opacity: 0; transform: translateY(-108vh) translateX(calc(var(--s, 1) * 18px)) scale(var(--s, 1)); }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .wipe-kikuri { object-fit: contain; }
 }
 
 #app {
@@ -1804,6 +1819,9 @@ html.is-page-leaving #app {
     <span class="wipe-layer wipe-layer-1"></span>
     <span class="wipe-layer wipe-layer-2"></span>
     <span class="wipe-layer wipe-layer-3"></span>
+    <video class="wipe-kikuri" id="wipeKikuri" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1">
+      <source src="assets/kikuri-transition.webm" type="video/webm">
+    </video>
     <span class="wipe-bubbles">
       <i class="wipe-bubble" style="--x:10%;--d:.02s;--s:.85"></i>
       <i class="wipe-bubble" style="--x:22%;--d:.16s;--s:1.15"></i>
@@ -1857,7 +1875,7 @@ html.is-page-leaving #app {
       "我大概真的非常喜欢和人聊天，除了童童的QQ南梁和见证小子以外我都有心情聊下去！所以如果你遇到了什么开心或是难过的事情都可以和我聊聊！至于游戏，实在是没有独自游玩的兴趣，对于我来说和朋友组排属于一种的社交手段。",
       "不过我很热衷于创作标签含有“LuckyPotion”的东西，也就是我很喜欢属于自己的作品，有种“他人没有专属自己”的感觉。我不是世界的主角，但可以是自己的全世界。",
       "我以前很喜欢看番，但后来再没有很好看的青春校园剧了，所以我到现在都特别喜欢广井菊里。",
-      "然后我不知道说什么了，祝大家天天开心吧！"
+      "然后我不知道说什么了，祝大家天天开心吧！（下面可以切换背景！）"
     ],
     "socials": [
       "关注 https://space.bilibili.com/1739798750 谢谢喵！",
@@ -2020,10 +2038,23 @@ html.is-page-leaving #app {
     }
   }
 
-  // 酒液气泡转场：左下涌起 → 覆盖瞬间换路由 → 右上退去，新内容错峰浮起
+  // 酒液气泡转场：左下涌起 → 菊里冲近贴脸 → 擦身右上远去 → 换路由 → 右上退去，新内容错峰浮起
+  const WIPE_SWAP_DELAY = 760;
+  const WIPE_REVEAL_MS = 420;
+
+  function stopWipeVideo(video) {
+    if (!video) return;
+    try {
+      video.pause();
+      video.currentTime = 0;
+    } catch (e) {}
+  }
+
   function runPageTransition(apply) {
     const wipe = document.getElementById('pageWipe');
+    const kikuri = document.getElementById('wipeKikuri');
     if (!wipe || prefersReducedMotion()) {
+      stopWipeVideo(kikuri);
       apply();
       return;
     }
@@ -2036,6 +2067,14 @@ html.is-page-leaving #app {
     wipe.classList.remove('is-covering', 'is-revealing');
     wipe.classList.add('is-active');
     root.classList.add('is-page-leaving');
+    if (kikuri) {
+      try {
+        kikuri.pause();
+        kikuri.currentTime = 0;
+      } catch (e) {}
+      const playPromise = kikuri.play();
+      if (playPromise && playPromise.catch) playPromise.catch(() => {});
+    }
     void wipe.offsetWidth;
     wipe.classList.add('is-covering');
     wipeTimers.push(setTimeout(() => {
@@ -2053,6 +2092,7 @@ html.is-page-leaving #app {
       wipeTimers.push(setTimeout(() => {
         if (token !== wipeToken) return;
         wipe.classList.remove('is-active', 'is-revealing');
+        stopWipeVideo(kikuri);
         wipeEnterTimer = setTimeout(() => {
           if (token !== wipeToken) return;
           const currentApp = document.getElementById('app');
@@ -2060,8 +2100,8 @@ html.is-page-leaving #app {
           wipeEnterTimer = 0;
           wipeBusy = false;
         }, 680);
-      }, 420));
-    }, 440));
+      }, WIPE_REVEAL_MS));
+    }, WIPE_SWAP_DELAY));
   }
 
   // 常驻鼠标指针拖尾：迷你酒液气泡 + 微光酒滴，静止后自动清空并停止 RAF
