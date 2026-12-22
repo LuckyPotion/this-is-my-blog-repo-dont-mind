@@ -13,6 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/mochi-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     (function () {
       try {
@@ -25,9 +26,16 @@
   </script>
   <style>
 @font-face {
-  font-family: "ZCOOL KuaiLe";
-  src: url("assets/zcool-kuaile.ttf") format("truetype");
+  font-family: "Mochi Mono";
+  src: url("assets/mochi-mono-regular.woff2") format("woff2");
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mochi Mono";
+  src: url("assets/mochi-mono-bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -48,7 +56,7 @@
   --glow: rgba(255, 132, 171, .26);
   --glow-peach: rgba(255, 159, 143, .18);
   --radius: 20px;
-  --font-cute: "ZCOOL KuaiLe", "YouYuan", "幼圆", "Comic Sans MS", "Microsoft YaHei", sans-serif;
+  --font-cute: "Mochi Mono", "YouYuan", "幼圆", "Microsoft YaHei", "PingFang SC", monospace;
 }
 
 * { box-sizing: border-box; }
@@ -1617,21 +1625,43 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
 .wipe-layer {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(115% 90% at 16% 90%, rgba(255, 168, 192, .82) 0%, rgba(244, 88, 130, .52) 25%, rgba(176, 31, 76, .18) 54%, transparent 76%),
+    radial-gradient(82% 68% at 84% 10%, rgba(255, 104, 150, .50) 0%, rgba(132, 17, 53, .34) 46%, transparent 78%),
+    linear-gradient(135deg, #4d0824 0%, #791035 28%, #a81a47 52%, #cf3565 76%, #ec628c 100%);
   clip-path: circle(0% at 0% 100%);
   transition: clip-path .36s cubic-bezier(.62, .02, .24, 1);
   will-change: clip-path;
 }
-.wipe-layer-1 {
-  background: linear-gradient(145deg, #ff6fa5 0%, #ff8fbb 48%, #ffb4d3 100%);
-  transition-delay: 0s;
+/* 酒液表面的流动高光与挂壁光带：只动 transform，交给合成器跑 60fps */
+.wipe-layer::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(ellipse 34% 20% at 30% 68%, rgba(255, 232, 240, .52) 0%, rgba(255, 156, 186, .24) 38%, transparent 72%),
+    radial-gradient(ellipse 24% 13% at 64% 32%, rgba(255, 200, 217, .34) 0%, rgba(255, 138, 172, .14) 40%, transparent 72%),
+    radial-gradient(ellipse 42% 24% at 78% 78%, rgba(86, 7, 37, .42) 0%, transparent 68%),
+    conic-gradient(from 205deg at 50% 50%, transparent 0 16%, rgba(255, 136, 170, .18) 25%, transparent 35%, rgba(255, 214, 228, .16) 51%, transparent 63%, rgba(97, 8, 42, .24) 78%, transparent 90%);
+  animation: wine-flow 1.45s linear infinite;
+  will-change: transform;
+  pointer-events: none;
 }
-.wipe-layer-2 {
-  background: linear-gradient(145deg, #ff94bc 0%, #ffb8d4 55%, #ffd4e6 100%);
-  transition-delay: .035s;
+.wipe-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(116deg, transparent 33%, rgba(255, 222, 234, .10) 42%, rgba(255, 244, 248, .32) 49%, rgba(255, 206, 222, .12) 55%, transparent 64%),
+    radial-gradient(95% 85% at 0% 100%, transparent 55%, rgba(255, 206, 222, .26) 77%, rgba(255, 248, 251, .42) 88%, rgba(255, 186, 208, .16) 93%, transparent 100%);
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
-.wipe-layer-3 {
-  background: linear-gradient(145deg, #ffc1da 0%, #ffd9e9 50%, #fff0f7 100%);
-  transition-delay: .07s;
+@keyframes wine-flow {
+  0% { transform: translate3d(-2.4%, 1.6%, 0) rotate(-2deg) scale(1.04); }
+  50% { transform: translate3d(2.4%, -1.6%, 0) rotate(2deg) scale(1.08); }
+  100% { transform: translate3d(-2.4%, 1.6%, 0) rotate(-2deg) scale(1.04); }
 }
 .wipe-kikuri {
   position: absolute;
@@ -1657,11 +1687,9 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   clip-path: circle(0% at 100% 0%);
   transition: clip-path .29s cubic-bezier(.55, .02, .3, 1);
 }
-.page-wipe.is-revealing .wipe-layer-1,
+.page-wipe.is-revealing .wipe-layer,
 .page-wipe.is-revealing .wipe-kikuri,
 .page-wipe.is-revealing .wipe-bubbles { transition-delay: .04s; }
-.page-wipe.is-revealing .wipe-layer-2 { transition-delay: .02s; }
-.page-wipe.is-revealing .wipe-layer-3 { transition-delay: 0s; }
 .wipe-bubbles {
   position: absolute;
   inset: 0;
@@ -1679,11 +1707,12 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   width: 17px;
   height: 17px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, .68);
-  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .92) 0 20%, rgba(255, 255, 255, .22) 24%, rgba(255, 255, 255, .06) 62%, rgba(255, 255, 255, .30) 100%);
-  box-shadow: inset 0 0 7px rgba(255, 255, 255, .42), 0 0 10px rgba(255, 255, 255, .22);
+  border: 1px solid rgba(255, 236, 244, .62);
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .92) 0 18%, rgba(255, 220, 234, .24) 23%, rgba(255, 190, 214, .08) 60%, rgba(255, 255, 255, .26) 100%);
+  box-shadow: inset 0 0 7px rgba(255, 235, 244, .40), 0 0 12px rgba(255, 170, 200, .30);
   opacity: 0;
   transform: translateY(0) scale(var(--s, 1));
+  will-change: transform, opacity;
 }
 .page-wipe.is-active .wipe-bubble {
   animation: wipe-bubble-rise .66s ease-out var(--d, 0s) both;
@@ -1831,9 +1860,7 @@ html.is-page-leaving #app {
   </div>
 
   <div class="page-wipe" id="pageWipe" aria-hidden="true">
-    <span class="wipe-layer wipe-layer-1"></span>
-    <span class="wipe-layer wipe-layer-2"></span>
-    <span class="wipe-layer wipe-layer-3"></span>
+    <span class="wipe-layer"></span>
     <video class="wipe-kikuri" id="wipeKikuri" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1">
       <source src="assets/kikuri-transition.webm?v=4" type="video/webm">
     </video>
@@ -3317,10 +3344,10 @@ html.is-page-leaving #app {
     } catch (e) { /* ignore */ }
   }
 
-  const GISCUS_FONT_CSS = '@font-face{font-family:"ZCOOL KuaiLe";src:url("https://luckypotion.cc/assets/zcool-kuaile.ttf") format("truetype");font-display:swap;}';
+  const GISCUS_FONT_CSS = '@font-face{font-family:"Mochi Mono";src:url("https://luckypotion.cc/assets/mochi-mono-regular.woff2") format("woff2");font-weight:400;font-display:swap;}@font-face{font-family:"Mochi Mono";src:url("https://luckypotion.cc/assets/mochi-mono-bold.woff2") format("woff2");font-weight:700;font-display:swap;}';
   const GISCUS_BOARD_CSS = `@import url('${GISCUS_THEME}');
 ${GISCUS_FONT_CSS}
-main{padding:0!important;background:transparent!important;font-family:"ZCOOL KuaiLe","YouYuan","Microsoft YaHei",sans-serif!important}
+main{padding:0!important;background:transparent!important;font-family:"Mochi Mono","YouYuan","Microsoft YaHei",sans-serif!important}
 .gsc-header,.gsc-timeline{display:none!important}
 .gsc-comments{padding:0!important;margin:0!important;border:0!important}
 .gsc-reactions{padding:4px 2px 0!important;margin:0!important;border:0!important;align-items:flex-start!important}
@@ -3341,7 +3368,7 @@ main{padding:0!important;background:transparent!important;font-family:"ZCOOL Kua
     const anchor = '#discussioncomment-' + id;
     return `@import url('${GISCUS_THEME}');
 ${GISCUS_FONT_CSS}
-main{padding:0!important;background:transparent!important;font-family:"ZCOOL KuaiLe","YouYuan","Microsoft YaHei",sans-serif!important}
+main{padding:0!important;background:transparent!important;font-family:"Mochi Mono","YouYuan","Microsoft YaHei",sans-serif!important}
 .gsc-reactions,.gsc-header,.gsc-comments>.gsc-comment-box{display:none!important}
 .gsc-comments{padding:0!important;margin:0!important;border:0!important}
 .gsc-timeline{margin:0!important;padding:0!important}
