@@ -1610,6 +1610,21 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
 }
 
 /* ===== 酒液气泡切页转场 ===== */
+@property --wipe-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --wipe-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --wipe-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0.01px;
+}
 .page-wipe {
   position: fixed;
   inset: 0;
@@ -1617,15 +1632,32 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   overflow: hidden;
   visibility: hidden;
   pointer-events: none;
-  clip-path: circle(0% at 0% 100%);
-  transition: clip-path .36s cubic-bezier(.62, .02, .24, 1);
-  will-change: clip-path;
+  --wipe-x: 0%;
+  --wipe-y: 100%;
+  --wipe-r: 0.01px;
+  -webkit-mask-image: radial-gradient(circle var(--wipe-r) at var(--wipe-x) var(--wipe-y), #000 0%, #000 82%, rgba(0, 0, 0, .72) 87%, rgba(0, 0, 0, .38) 93%, rgba(0, 0, 0, .12) 97%, transparent 100%);
+  mask-image: radial-gradient(circle var(--wipe-r) at var(--wipe-x) var(--wipe-y), #000 0%, #000 82%, rgba(0, 0, 0, .72) 87%, rgba(0, 0, 0, .38) 93%, rgba(0, 0, 0, .12) 97%, transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition:
+    --wipe-r .42s cubic-bezier(.65, 0, .35, 1),
+    --wipe-x 0s linear,
+    --wipe-y 0s linear;
 }
 .page-wipe.is-active { visibility: visible; pointer-events: auto; }
-.page-wipe.is-covering { clip-path: circle(150% at 0% 100%); }
+.page-wipe.is-covering {
+  --wipe-x: 0%;
+  --wipe-y: 100%;
+  --wipe-r: 230vmax;
+}
 .page-wipe.is-revealing {
-  clip-path: circle(0% at 100% 0%);
-  transition: clip-path .29s cubic-bezier(.55, .02, .3, 1) .04s;
+  --wipe-x: 100%;
+  --wipe-y: 0%;
+  --wipe-r: 0.01px;
+  transition:
+    --wipe-r .34s cubic-bezier(.65, 0, .35, 1) .04s,
+    --wipe-x .34s cubic-bezier(.65, 0, .35, 1) .04s,
+    --wipe-y .34s cubic-bezier(.65, 0, .35, 1) .04s;
 }
 .wipe-layer {
   position: absolute;
@@ -1698,7 +1730,7 @@ html[data-bg="special"] .bg-switch-label-special { color: var(--pink-deep); }
   will-change: transform, opacity;
 }
 .page-wipe.is-active .wipe-bubble {
-  animation: wipe-bubble-rise .66s ease-out var(--d, 0s) both;
+  animation: wipe-bubble-rise .66s cubic-bezier(.42, 0, .58, 1) var(--d, 0s) both;
 }
 @keyframes wipe-bubble-rise {
   0% { opacity: 0; transform: translateY(0) translateX(0) scale(calc(var(--s, 1) * .6)); }
@@ -1864,7 +1896,7 @@ html.is-page-leaving #app {
       <nav class="nav" aria-label="主导航">
         <a href="#/" data-nav="about">介绍</a>
         <a href="#/works" data-nav="works">作品</a>
-        <a href="#/posts" data-nav="posts">帖子</a>
+        <a href="#/posts" data-nav="posts">碎碎念</a>
       </nav>
     </div>
   </header>
@@ -2071,7 +2103,7 @@ html.is-page-leaving #app {
   const WIPE_VIDEO_SWAP_AT = 0.80; // 与视频退场起点对齐，防止人物和退液错开
   const WIPE_SWAP_DELAY = 800;     // 无视频时的兜底时间轴
   const WIPE_SWAP_FALLBACK_MS = 900;
-  const WIPE_REVEAL_MS = 340;
+  const WIPE_REVEAL_MS = 400;
 
   function stopWipeVideo(video) {
     if (!video) return;
@@ -2997,7 +3029,7 @@ html.is-page-leaving #app {
     document.title = state.route === 'works'
       ? `作品 · ${brand}`
       : state.route === 'posts'
-        ? `帖子 · ${brand}`
+        ? `个人碎碎念 · ${brand}`
         : state.route === 'owner'
           ? `登录 · ${brand}`
           : brand;
@@ -4719,7 +4751,7 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     </div>`;
 
     return `<section class="page">
-      <div class="page-head"><h1>帖子</h1></div>
+      <div class="page-head"><h1>个人碎碎念</h1></div>
       ${(!connected && state.reauthNotice) ? `<p class="status error site-notice">${esc(state.reauthNotice)} <a href="#/91vip">重新登录</a></p>` : ''}
       ${notice}
       ${connected ? composer : ''}
