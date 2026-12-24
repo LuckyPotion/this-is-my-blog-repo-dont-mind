@@ -18,7 +18,14 @@
       "开心或不开心都可以随时找我聊天！QQ：3563474397"
     ]
   },
-  "works": [],
+  "works": [
+    {
+      "title": "滚木",
+      "meta": "滚木滚木滚木滚木滚木",
+      "summary": "由于我懒得整理那些东西……所以这里是空的……\n（要不我找个时间做完吧？）",
+      "link": ""
+    }
+  ],
   "comments": {
     "provider": "giscus",
     "repo": "LuckyPotion/this-is-my-blog-repo-dont-mind",
