@@ -2020,6 +2020,8 @@ html.is-page-leaving #app {
   .post-date { margin: 2px 0 10px; font-size: 11.5px; color: #b18398; letter-spacing: .02em; }
   .post-body { font-size: 15.5px; line-height: 1.82; color: #3b2832; }
   .post-rich p { margin: 0 0 .62em; }
+  /* 手机端不在切页时临时下载/解码 3.9MB 的加粗字库（仅个别帖子有一处 <b>，会让转场在换页瞬间卡 200ms+） */
+  .post-rich b, .post-rich strong { font-weight: 400; color: var(--ink); }
   .post-rich img, .post-rich .rich-figure img { max-height: 72vh; margin: 8px auto; border-radius: 12px; border-color: rgba(255, 196, 216, .55); box-shadow: 0 3px 12px rgba(255, 132, 171, .10); }
   .post-rich .rich-figure { margin: 10px 0; }
   .post-rich figcaption { padding: 0 4px; font-size: 12px; }
@@ -2078,6 +2080,14 @@ html.is-page-leaving #app {
   .image-lightbox-inner img { max-width: none; max-height: min(82vh, 760px); width: auto; height: auto; border-radius: 12px; }
   .image-lightbox-cap { max-width: 84vw; font-size: 13px; }
   .image-lightbox-close { position: fixed; z-index: 1; top: 10px; right: 12px; width: 38px; height: 38px; font-size: 22px; }
+
+  /* 手机端切页转场：预烘焙 600x1300 透明视频一次解码完成，不再实时跑 CSS 径向遮罩/酒液流动/气泡动画 */
+  .page-wipe { background: transparent !important; -webkit-mask-image: none !important; mask-image: none !important; transition: none !important; }
+  .page-wipe .wipe-layer, .page-wipe .wipe-bubbles { display: none !important; }
+  .page-wipe .wipe-kikuri { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  #app { transition: none !important; }
+  html.is-page-leaving #app { transform: none !important; opacity: 1 !important; filter: none !important; }
+  #app.page-enter > .page > *, #app.page-enter #postsList > .post { animation: none !important; }
 }
   </style>
 </head>
@@ -2119,9 +2129,7 @@ html.is-page-leaving #app {
 
   <div class="page-wipe" id="pageWipe" aria-hidden="true">
     <span class="wipe-layer"></span>
-    <video class="wipe-kikuri" id="wipeKikuri" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1">
-      <source src="assets/kikuri-transition.webm?v=5" type="video/webm">
-    </video>
+    <video class="wipe-kikuri" id="wipeKikuri" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
     <span class="wipe-bubbles">
       <i class="wipe-bubble" style="--x:10%;--d:.02s;--s:.85"></i>
       <i class="wipe-bubble" style="--x:22%;--d:.16s;--s:1.15"></i>
@@ -2382,6 +2390,23 @@ html.is-page-leaving #app {
   let wipeEnterTimer = 0;
   let wipeToken = 0;
   let wipeBusy = false;
+  let wipeVideoMode = '';
+  const WIPE_SRC_DESKTOP = 'assets/kikuri-transition.webm?v=5';
+  const WIPE_SRC_MOBILE = 'assets/kikuri-transition-mobile.webm?v=1';
+
+  function setWipeVideoMode(mode) {
+    const kikuri = document.getElementById('wipeKikuri');
+    if (!kikuri || mode === wipeVideoMode) return;
+    wipeVideoMode = mode;
+    try {
+      kikuri.pause();
+      kikuri.querySelectorAll('source').forEach(s => s.remove());
+      kikuri.src = mode === 'mobile' ? WIPE_SRC_MOBILE : WIPE_SRC_DESKTOP;
+      kikuri.preload = 'auto';
+      kikuri.dataset.wipeMode = mode;
+      kikuri.load();
+    } catch (e) {}
+  }
 
   function clearWipeTimers() {
     wipeTimers.forEach(id => clearTimeout(id));
@@ -2402,6 +2427,7 @@ html.is-page-leaving #app {
   const WIPE_SWAP_DELAY = 965;      // 无视频时的兜底时间轴
   const WIPE_SWAP_FALLBACK_MS = 1120;
   const WIPE_REVEAL_MS = 390;
+  const WIPE_MOBILE_EARLY_SWAP_AT = 0.62; // 手机端烘焙视频 0.58s 已完全盖住屏幕，0.62s 趁慢放贴脸特写在盖层下换页并留足排版/绘制时间
 
   function stopWipeVideo(video) {
     if (!video) return;
@@ -2419,6 +2445,8 @@ html.is-page-leaving #app {
       apply();
       return;
     }
+    const mobileFast = isMobileLayout();
+    if (kikuri) setWipeVideoMode(mobileFast ? 'mobile' : 'desktop');
     const token = ++wipeToken;
     wipeBusy = true;
     clearWipeTimers();
@@ -2427,7 +2455,7 @@ html.is-page-leaving #app {
     if (prevApp) prevApp.classList.remove('page-enter');
     wipe.classList.remove('is-covering', 'is-revealing');
     wipe.classList.add('is-active');
-    root.classList.add('is-page-leaving');
+    if (!mobileFast) root.classList.add('is-page-leaving');
     if (kikuri) {
       try {
         kikuri.pause();
@@ -2436,20 +2464,24 @@ html.is-page-leaving #app {
       const playPromise = kikuri.play();
       if (playPromise && playPromise.catch) playPromise.catch(() => {});
     }
-    void wipe.offsetWidth;
-    wipe.classList.add('is-covering');
+    if (!mobileFast) {
+      void wipe.offsetWidth;
+      wipe.classList.add('is-covering');
+    }
 
     let swapped = false;
-    function swapAndReveal() {
+    let revealed = false;
+    function swapContent() {
       if (swapped || token !== wipeToken) return;
       swapped = true;
-      if (wipePoll) {
-        clearInterval(wipePoll);
-        wipePoll = 0;
-      }
       apply();
-      root.classList.remove('is-page-leaving');
       const app = document.getElementById('app');
+      if (mobileFast) {
+        // 手机端不跑离场缩放和错峰浮起动画，手机端换页全程由烘焙视频驱动
+        if (app) app.classList.remove('page-enter');
+        return;
+      }
+      root.classList.remove('is-page-leaving');
       if (app) {
         app.classList.remove('page-enter');
         void app.offsetWidth;
@@ -2457,31 +2489,70 @@ html.is-page-leaving #app {
       }
       wipe.classList.remove('is-covering');
       wipe.classList.add('is-revealing');
-      wipeTimers.push(setTimeout(() => {
+    }
+    function finishReveal() {
+      if (token !== wipeToken) return;
+      wipe.classList.remove('is-active', 'is-covering', 'is-revealing');
+      stopWipeVideo(kikuri);
+      wipeEnterTimer = setTimeout(() => {
         if (token !== wipeToken) return;
-        wipe.classList.remove('is-active', 'is-revealing');
-        stopWipeVideo(kikuri);
-        wipeEnterTimer = setTimeout(() => {
-          if (token !== wipeToken) return;
-          const currentApp = document.getElementById('app');
-          if (currentApp) currentApp.classList.remove('page-enter');
-          wipeEnterTimer = 0;
-          wipeBusy = false;
-        }, 680);
-      }, WIPE_REVEAL_MS));
+        const currentApp = document.getElementById('app');
+        if (currentApp) currentApp.classList.remove('page-enter');
+        wipeEnterTimer = 0;
+        wipeBusy = false;
+      }, mobileFast ? 60 : 680);
+    }
+    function swapAndReveal() {
+      if (swapped || token !== wipeToken) return;
+      swapContent();
+      if (wipePoll) {
+        clearInterval(wipePoll);
+        wipePoll = 0;
+      }
+      wipeTimers.push(setTimeout(finishReveal, WIPE_REVEAL_MS));
     }
 
     if (kikuri) {
-      // 以视频自身进度驱动换页：视频放慢后正常约 0.965s 换页，卡顿时也不会提前退液造成错位
-      wipePoll = setInterval(() => {
-        if (token !== wipeToken) {
-          clearInterval(wipePoll);
-          wipePoll = 0;
-          return;
-        }
-        if (kikuri.ended || kikuri.currentTime >= WIPE_VIDEO_SWAP_AT) swapAndReveal();
-      }, 10);
-      wipeTimers.push(setTimeout(swapAndReveal, WIPE_SWAP_FALLBACK_MS));
+      if (mobileFast) {
+        // 手机端：单一预烘焙竖屏透明视频（酒液柔边圆罩 + 气泡 + 菊里 + 退场全在里面），
+        // 0.62s 屏幕被完全盖住时先换路由，让新页面在盖层下完成排版，0.965s 视频自己开右上角圆洞露新页
+        wipePoll = setInterval(() => {
+          if (token !== wipeToken) {
+            clearInterval(wipePoll);
+            wipePoll = 0;
+            return;
+          }
+          const t = kikuri.currentTime || 0;
+          if (!swapped && (kikuri.ended || t >= WIPE_MOBILE_EARLY_SWAP_AT)) swapContent();
+          if (swapped && !revealed && (kikuri.ended || t >= WIPE_VIDEO_SWAP_AT)) {
+            revealed = true;
+            clearInterval(wipePoll);
+            wipePoll = 0;
+            wipeTimers.push(setTimeout(finishReveal, WIPE_REVEAL_MS));
+          }
+        }, 10);
+        wipeTimers.push(setTimeout(() => {
+          if (token !== wipeToken || swapped) return;
+          if (wipePoll) {
+            clearInterval(wipePoll);
+            wipePoll = 0;
+          }
+          swapContent();
+          revealed = true;
+          wipeTimers.push(setTimeout(finishReveal, WIPE_REVEAL_MS));
+        }, WIPE_SWAP_FALLBACK_MS));
+      } else {
+        // 桌面端保持原逻辑：以视频自身进度驱动换页，卡顿时也不会提前退液造成错位
+        wipePoll = setInterval(() => {
+          if (token !== wipeToken) {
+            clearInterval(wipePoll);
+            wipePoll = 0;
+            return;
+          }
+          if (kikuri.ended || kikuri.currentTime >= WIPE_VIDEO_SWAP_AT) swapAndReveal();
+        }, 10);
+        wipeTimers.push(setTimeout(swapAndReveal, WIPE_SWAP_FALLBACK_MS));
+      }
     } else {
       wipeTimers.push(setTimeout(swapAndReveal, WIPE_SWAP_DELAY));
     }
@@ -6451,6 +6522,13 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     syncViewportWidthVar();
     window.addEventListener('resize', syncViewportWidthVar);
     initCursorTrail();
+    setWipeVideoMode(isMobileLayout() ? 'mobile' : 'desktop');
+    const wipeMq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+    if (wipeMq) {
+      const onWipeMq = () => { if (!wipeBusy) setWipeVideoMode(wipeMq.matches ? 'mobile' : 'desktop'); };
+      if (wipeMq.addEventListener) wipeMq.addEventListener('change', onWipeMq);
+      else if (wipeMq.addListener) wipeMq.addListener(onWipeMq);
+    }
     applyBgMode(readStore(KEYS.bgMode), false);
     modalRoot = document.getElementById('modalRoot');
     if (!modalRoot) {
