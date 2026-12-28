@@ -1838,6 +1838,247 @@ html.is-page-leaving #app {
   .image-lightbox-inner img { border-radius: 12px; }
   .rt-tip { font-size: 13.5px; padding: 1px 5px; }
 }
+
+/* ===== 手机端重构：只影响窄屏，桌面端样式保持原样 ===== */
+@keyframes wallpaper-mob-a {
+  0%, 42% { opacity: 1; }
+  50%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes wallpaper-mob-b {
+  0%, 42% { opacity: 0; }
+  50%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (max-width: 760px) {
+  .wrap { width: min(100% - 28px, 760px); }
+  main { padding: 24px 0 40px; }
+  a, button, .bg-toggle { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  input:not([type="checkbox"]):not([type="file"]), textarea { font-size: 16px; }
+
+  /* 背景降载：停掉大尺寸模糊 / 混合 / 无限动画，保留粉色柔和层次 */
+  .wine-orb { filter: none !important; animation: none !important; will-change: auto !important; opacity: .9; }
+  .wine-orb-1 { transform: translate3d(3vmax, 2vmax, 0) scale(1.02); }
+  .wine-orb-2 { transform: translate3d(-4vmax, -3vmax, 0) scale(1.04); }
+  .wine-orb-3 { transform: translate3d(2vmax, -2vmax, 0) scale(1); }
+  .wine-orb-4 { transform: translate3d(-2vmax, 3vmax, 0) scale(1); }
+  .wine-swirl, .wine-sheen, .wine-bubbles { display: none !important; }
+  .wine-bg {
+    background:
+      radial-gradient(ellipse 90% 60% at 8% 4%, rgba(255, 181, 205, .28), transparent 62%),
+      radial-gradient(ellipse 80% 55% at 94% 18%, rgba(255, 188, 170, .20), transparent 64%),
+      radial-gradient(ellipse 95% 60% at 45% 104%, rgba(255, 194, 214, .26), transparent 66%),
+      linear-gradient(155deg, #fffafd 0%, #fff4f9 42%, #fff2f8 68%, #fff8fb 100%);
+  }
+  .wallpaper-bg { background: #ffeef5; }
+  .wallpaper-layer { inset: 0; will-change: opacity; transform: none !important; }
+  html[data-bg="special"] .wallpaper-layer-1 { animation: wallpaper-mob-a 36s ease-in-out infinite; }
+  html[data-bg="special"] .wallpaper-layer-2 { animation: wallpaper-mob-b 36s ease-in-out infinite; }
+  .wallpaper-veil {
+    background: linear-gradient(180deg, rgba(255, 247, 251, .20) 0%, rgba(255, 246, 250, .06) 30%, rgba(255, 244, 249, .08) 68%, rgba(255, 247, 251, .22) 100%);
+  }
+
+  /* 去掉大面积实时毛玻璃，改成静态半透明纸面（省 GPU，文字更清晰） */
+  .site-header::after, .site-footer::before, .about-social, .works-empty, .work, .post, .post-panel,
+  .reply-modal, .modal-backdrop, .image-lightbox {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* 顶栏：品牌一行 + 底部三段式胶囊导航，中文不再竖着折行 */
+  .site-header { --header-h: 100px; --header-extend: 26px; }
+  .header-inner { flex-direction: column; align-items: stretch; justify-content: center; gap: 8px; min-height: 0; padding: 12px 0 10px; }
+  .site-name { display: block; font-size: 16px; line-height: 1.4; letter-spacing: .01em; text-align: center; white-space: nowrap; text-shadow: 0 2px 10px rgba(255, 126, 164, .22); }
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 148, 184, .24);
+    background: rgba(255, 255, 255, .58);
+    box-shadow: 0 4px 14px rgba(255, 132, 171, .08);
+  }
+  .nav a { min-width: 0; padding: 8px 4px; text-align: center; white-space: nowrap; font-size: 13.5px; line-height: 1.45; border-radius: 999px; }
+  .nav a.active {
+    background: linear-gradient(180deg, #fff8fc, #ffe4ef);
+    border-color: rgba(255, 166, 195, .5);
+    box-shadow: 0 2px 8px rgba(255, 134, 174, .18), 0 0 0 2px rgba(255, 190, 211, .14);
+  }
+  .site-header::after {
+    background: linear-gradient(180deg, rgba(255, 250, 253, .94) 0px, rgba(255, 248, 252, .88) calc(var(--header-h) - 14px), rgba(255, 248, 252, .55) calc(var(--header-h) + var(--header-extend) * .35), rgba(255, 248, 252, 0) 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  html[data-bg="special"] .site-header::after {
+    background: linear-gradient(180deg, rgba(255, 250, 253, .95) 0px, rgba(255, 247, 251, .88) calc(var(--header-h) - 14px), rgba(255, 247, 251, .55) calc(var(--header-h) + var(--header-extend) * .35), rgba(255, 247, 251, 0) 100%);
+  }
+
+  h1 { font-size: 25px; line-height: 1.35; }
+  .page-head { margin-bottom: 18px; }
+
+  /* 介绍页：名片式排版 + 更清晰的正文层级 */
+  .about .page-head-row { display: grid; grid-template-columns: minmax(0, 1fr) 84px; align-items: center; column-gap: 12px; row-gap: 0; flex-wrap: nowrap; }
+  .about-heading { min-width: 0; }
+  .about .page-head-row h1 { font-size: 24px; line-height: 1.32; margin-bottom: 0; }
+  .about-name { margin-top: 6px; font-size: 12px; line-height: 1.65; }
+  .about-head-side { margin: 0; justify-self: end; align-self: center; gap: 6px; }
+  .about-mascot { width: 82px; margin: -6px -2px -8px 0; }
+  .about-mascot img { animation: none; filter: drop-shadow(0 5px 9px rgba(255, 120, 160, .16)); }
+  .about-role {
+    margin: 14px 0 18px;
+    padding: 9px 12px 9px 13px;
+    border-left: 3px solid var(--pink);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .56);
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+  .prose p { font-size: 15.5px; line-height: 1.82; margin-bottom: 14px; color: #3b2832; }
+  .about-socials { margin-top: 20px; gap: 10px; }
+  .about-social {
+    padding: 11px 13px;
+    border-radius: 14px;
+    border-left-width: 3px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .88), rgba(255, 246, 250, .80));
+    box-shadow: 0 4px 14px rgba(255, 132, 171, .09), inset 0 0 0 1px rgba(255, 255, 255, .72);
+    word-break: break-word;
+  }
+  .about-social a { word-break: break-all; }
+
+  /* 特殊背景：改成边缘大幅羽化的浅色纸面，不再是一大块实时模糊，也不要硬边框 */
+  html[data-bg="special"] .about { padding: 12px 12px 12px; }
+  html[data-bg="special"] .about::before {
+    --about-side: 30px;
+    top: -22px;
+    bottom: -26px;
+    left: -14px;
+    right: -14px;
+    width: auto;
+    transform: none;
+    border-radius: 0;
+    background: linear-gradient(180deg, rgba(255, 250, 253, .88) 0%, rgba(255, 244, 249, .86) 100%);
+    box-shadow: none;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, rgba(0, 0, 0, .32) 14px, rgba(0, 0, 0, .72) 24px, #000 34px, #000 calc(100% - 34px), rgba(0, 0, 0, .72) calc(100% - 24px), rgba(0, 0, 0, .32) calc(100% - 14px), transparent 100%),
+      linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .26) 10px, rgba(0, 0, 0, .72) 22px, #000 34px, #000 calc(100% - 48px), rgba(0, 0, 0, .7) calc(100% - 32px), rgba(0, 0, 0, .26) calc(100% - 14px), transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0, rgba(0, 0, 0, .32) 14px, rgba(0, 0, 0, .72) 24px, #000 34px, #000 calc(100% - 34px), rgba(0, 0, 0, .72) calc(100% - 24px), rgba(0, 0, 0, .32) calc(100% - 14px), transparent 100%),
+      linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .26) 10px, rgba(0, 0, 0, .72) 22px, #000 34px, #000 calc(100% - 48px), rgba(0, 0, 0, .7) calc(100% - 32px), rgba(0, 0, 0, .26) calc(100% - 14px), transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  /* 特殊背景下的页面标题加一层柔光小标签，保证压在任何壁纸上都看得清 */
+  html[data-bg="special"] .page:not(.about) .page-head h1 {
+    display: inline-block;
+    padding: 3px 13px 4px;
+    border-radius: 14px;
+    background: rgba(255, 250, 253, .88);
+    box-shadow: 0 3px 12px rgba(110, 46, 76, .10);
+    color: #d92b68;
+    text-shadow: none;
+  }
+  html[data-bg="special"] .posts-title { display: inline-block; margin-top: 4px; padding: 3px 11px; border-radius: 999px; background: rgba(255, 250, 253, .86); color: #98506f; box-shadow: 0 2px 8px rgba(110, 46, 76, .08); }
+  html[data-bg="special"] .about-role { background: rgba(255, 255, 255, .58); border-left-color: #ff6d9f; color: #c92460; }
+  html[data-bg="special"] .about-social { background: linear-gradient(135deg, rgba(255, 255, 255, .84), rgba(255, 244, 249, .78)); }
+  html[data-bg="special"] .about .prose p { color: #2c1823; }
+
+  /* 作品页 */
+  .works-list { gap: 14px; }
+  .work {
+    padding: 16px 16px 17px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 248, 251, .86));
+    box-shadow: 0 6px 18px rgba(255, 132, 171, .09), inset 0 0 0 1px rgba(255, 255, 255, .78);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 150px;
+  }
+  html[data-bg="special"] .work { background: linear-gradient(180deg, rgba(255, 255, 255, .97), rgba(255, 248, 252, .94)); }
+  .work-title { font-size: 18px; }
+  .work-meta { font-size: 12.5px; margin-bottom: 9px; }
+  .work-summary { font-size: 14px; line-height: 1.78; }
+
+  /* 碎碎念：正文优先，卡片更轻更紧凑 */
+  .page-head .lead { font-size: 14px; margin-bottom: 20px; }
+  .posts-title { margin: 2px 2px 12px; font-size: 13.5px; font-weight: 400; letter-spacing: .06em; color: #a26c84; }
+  #postsList { display: flex; flex-direction: column; gap: 16px; }
+  .post {
+    margin-bottom: 0;
+    padding: 16px 16px 13px;
+    border-radius: 22px;
+    border-color: rgba(255, 148, 184, .28);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .93), rgba(255, 248, 251, .88));
+    box-shadow: 0 6px 18px rgba(255, 132, 171, .09), inset 0 0 0 1px rgba(255, 255, 255, .80);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 240px;
+  }
+  html[data-bg="special"] .post { background: linear-gradient(180deg, rgba(255, 255, 255, .97), rgba(255, 248, 252, .94)); }
+  .post-head { gap: 10px; }
+  .post-title { font-size: 18px; line-height: 1.45; }
+  .post-date { margin: 2px 0 10px; font-size: 11.5px; color: #b18398; letter-spacing: .02em; }
+  .post-body { font-size: 15.5px; line-height: 1.82; color: #3b2832; }
+  .post-rich p { margin: 0 0 .62em; }
+  .post-rich img, .post-rich .rich-figure img { max-height: 72vh; margin: 8px auto; border-radius: 12px; border-color: rgba(255, 196, 216, .55); box-shadow: 0 3px 12px rgba(255, 132, 171, .10); }
+  .post-rich .rich-figure { margin: 10px 0; }
+  .post-rich figcaption { padding: 0 4px; font-size: 12px; }
+  .rt-big { font-size: 18.5px; line-height: 1.65; }
+  .rt-normal { font-size: 15.5px; line-height: 1.82; }
+  .rt-tip { font-size: 12.5px; padding: 1px 5px; }
+
+  /* 评论区更低调，展开后也更紧凑 */
+  .comment-hub { margin-top: 12px; padding-top: 8px; border-top-color: rgba(255, 148, 184, .16); }
+  .comment-hub-toggle { position: relative; gap: 5px; padding: 2px 0; font-size: 11.5px; color: #b18398; }
+  .comment-hub-toggle::after { content: ""; position: absolute; inset: -9px -12px; }
+  .comment-hub-toggle-label { font-size: 11.5px; letter-spacing: .02em; }
+  .comment-hub-toggle-hint { font-size: 10px; opacity: .7; }
+  .comment-hub-caret { width: 5px; height: 5px; }
+  .comment-hub-body { margin-top: 7px; }
+  .comment-tabs { gap: 14px; margin-bottom: 8px; }
+  .comment-tab { padding-bottom: 3px; }
+  .comment-tab-title { font-size: 12.5px; }
+  .comment-tab-sub { font-size: 10px; }
+  .comment-hub .comments.tz-comments { padding: 10px 10px 9px; border-radius: 14px; background: rgba(255, 247, 251, .70); border: 1px solid rgba(255, 148, 184, .16); }
+  .tz-comments .comment-list { gap: 10px; }
+  .tz-avatar { width: 26px; height: 26px; }
+  .tz-avatar.tz-identity-avatar { width: 29px; height: 29px; }
+  .tz-author { font-size: 12px; }
+  .tz-body { font-size: 12.5px; line-height: 1.68; }
+  .tz-login-lead, .comments-note { font-size: 11.5px; line-height: 1.65; }
+  .tz-uid-input, .tz-textarea { font-size: 16px; }
+  .tz-submit { font-size: 13px; padding: 7px 15px; }
+  .comments-peek { width: 34px; margin: -10px 0 -4px; }
+
+  /* 底栏：去掉实时毛玻璃，收得更紧凑 */
+  .site-footer { --footer-extend: 38px; padding: 10px 0 18px; font-size: 12px; }
+  .site-footer::before {
+    background: linear-gradient(180deg, rgba(255, 248, 252, 0) 0px, rgba(255, 248, 252, .90) var(--footer-extend), rgba(255, 244, 249, .95) 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  html[data-bg="special"] .site-footer::before {
+    background: linear-gradient(180deg, rgba(255, 248, 252, 0) 0px, rgba(255, 248, 252, .94) var(--footer-extend), rgba(255, 244, 249, .97) 100%);
+  }
+  .footer-kikuri { width: 82px; margin: -34px auto 0; animation: none; filter: drop-shadow(0 5px 9px rgba(255, 120, 160, .14)); }
+  .bg-switch { margin-top: 5px; gap: 8px; font-size: 11.5px; }
+  .bg-toggle { position: relative; }
+  .bg-toggle::after { content: ""; position: absolute; inset: -9px -5px; }
+
+  /* 编辑器 / 登录等窄屏表单 */
+  .post-panel { padding: 16px; margin-bottom: 24px; border-radius: 22px; }
+  .field label { font-size: 13px; }
+  .btn { font-size: 14px; padding: 8px 18px; }
+  .btn-sm { font-size: 13px; padding: 6px 13px; }
+  .reply-modal { max-height: 86vh; }
+
+  /* 查看大图：手机上可左右拖动宽截图，不再把长截图压成一条看不清的细线 */
+  .image-lightbox { align-items: flex-start; justify-content: flex-start; overflow: auto; padding: 52px 12px 16px; -webkit-overflow-scrolling: touch; background: rgba(45, 24, 34, .82); }
+  .image-lightbox-inner { max-width: none; max-height: none; width: auto; margin: auto; align-items: center; }
+  .image-lightbox-inner img { max-width: none; max-height: min(82vh, 760px); width: auto; height: auto; border-radius: 12px; }
+  .image-lightbox-cap { max-width: 84vw; font-size: 13px; }
+  .image-lightbox-close { position: fixed; z-index: 1; top: 10px; right: 12px; width: 38px; height: 38px; font-size: 22px; }
+}
   </style>
 </head>
 <body>
@@ -1941,7 +2182,14 @@ html.is-page-leaving #app {
       "开心或不开心都可以随时找我聊天！QQ：3563474397"
     ]
   },
-  "works": [],
+  "works": [
+    {
+      "title": "滚木",
+      "meta": "滚木滚木滚木滚木滚木",
+      "summary": "由于我懒得整理那些东西……所以这里是空的……\n（要不我找个时间做完吧？）",
+      "link": ""
+    }
+  ],
   "comments": {
     "provider": "giscus",
     "repo": "LuckyPotion/this-is-my-blog-repo-dont-mind",
@@ -1951,6 +2199,41 @@ html.is-page-leaving #app {
   }
 };
     const DEFAULT_POSTS = [
+  {
+    "id": "p-my4qil55o05t",
+    "title": "我笑炸了。",
+    "date": "2026-12-27",
+    "content": "\u003cp\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-my4qi9gn-ritw4.png\" alt=\"2466689bb0c5d0b9df1e4512c7f898fa.png\" loading=\"lazy\"\u003e\u003c/p\u003e",
+    "format": "html"
+  },
+  {
+    "id": "p-my4gtn19s5ty",
+    "title": "grim vs 豆包",
+    "date": "2026-12-26",
+    "content": "\u003cp\u003e正在写00vlc……\n其实写好了，但是不知道能不能配合autoblock……\u003c/p\u003e",
+    "format": "html"
+  },
+  {
+    "id": "p-my1yot6dh1h2",
+    "title": "FK工作",
+    "date": "2026-12-25",
+    "content": "\u003cp\u003e我想把时间留给自己，但是我没有机会！！\n所以我只能熬到凌晨四点！哭了。\n时间是个畜生，他强迫我学会珍惜。可连休息都要争分夺秒……\n东京每年都下雪，我总看不到。\n\n没事……再过几年，等到我存款十几万的时候……我不会住在落魄岛躺在堕落角了\n\u003c/p\u003e",
+    "format": "html"
+  },
+  {
+    "id": "p-mxzo4fgakn0t",
+    "title": "好辣呀",
+    "date": "2026-12-23",
+    "content": "\u003cp\u003e害得我出门买了绿茶。\u003cbr\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxzo3goh-ofjii.jpg\" alt=\"def5c73998c6f74357d915082120c987.jpg\" loading=\"lazy\"\u003e\u003c/p\u003e",
+    "format": "html"
+  },
+  {
+    "id": "p-mxyuwjqzvt2l",
+    "title": "哥几个。哎。",
+    "date": "2026-12-22",
+    "content": "\u003cp\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyulwpf-jkyec.png\" alt=\"a9b6b2858edda5ada2af8821e5fda102.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyuktbh-r2z8q.png\" alt=\"7c3cc23ad595a5feff5cfe45eeb5d657.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyul7tc-3jk0a.png\" alt=\"be578d649cfc7af087e4ba32113f7d75.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyulduf-kbrsl.png\" alt=\"20bd22c3d970acfd505b7e240787a09a.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyullks-jxi7q.png\" alt=\"9370f277e0c7cc4a6352b64bbfb768f0.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyulplp-zhb9n.png\" alt=\"d912cb04500356b4d13efe1fbf8ccf2b.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyulsfv-jdx45.png\" alt=\"3e0538a990703e914efb3a8255a6c426.png\" loading=\"lazy\"\u003e\n我直接拿我的拳头塞进MTF的刚门里捏住他们的雞巴往后拽，给他们做一个雞巴灌肠手术。我操你妈的傻逼b站男同你们全家死光了。你们的浮木在看到你们早产儿一般的傻逼求偶行径之后，嘎嘣一下气的鼻子倒灌敬业窒息而死。操你们妈的再往评论区里发你妈逼的死妈鬼图一样的自拍照我就叫逮狗大队给你们这群傻逼抓起来。\n\u003cspan class=\"rt-big\"\u003e加了美颜穿了裙子也遮不住你们\u003cspan style=\"color: rgb(255, 95, 147);\"\u003e臃肿的姿态\u003c/span\u003e和全是\u003cspan style=\"color: rgb(255, 95, 147);\"\u003e鸡皮疙瘩的皮肤\n\u003c/span\u003e\u003c/span\u003e\u003cspan class=\"rt-big\" style=\"color: rgb(90, 52, 68);\"\u003e跟你妈逼蟑螂一样窝在互联网上，散发恶俗欲望的气味。\n\u003cb\u003e学没上好，钱没赚到，当个男的你都当不明白。\u003c/b\u003e你们到底有什么用？\u003c/span\u003e\u003c/p\u003e",
+    "format": "html"
+  },
   {
     "id": "p-mxymi1d8b16s",
     "title": "新转场！",
@@ -2088,6 +2371,10 @@ html.is-page-leaving #app {
 
   function prefersReducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function isMobileLayout() {
+    return !!(window.matchMedia && window.matchMedia('(max-width: 760px)').matches);
   }
 
   let wipeTimers = [];
@@ -4544,6 +4831,7 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
       const listSlot = hub.querySelector('[data-comment-list]');
       const entry = state.commentData[postId];
       if (listSlot && entry && entry.loaded) renderCommentSlot(postId);
+      else if (listSlot && isMobileLayout()) loadPostComments(postId);
     }
   }
 
@@ -4874,8 +5162,31 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     </article>`;
   }
 
+  function enhanceMobilePostMedia() {
+    if (!isMobileLayout()) return;
+    const list = document.getElementById('postsList');
+    if (!list) return;
+    // 首帖图片立刻加载，后面的帖子图片滚动到附近再解码
+    const firstPost = list.querySelector('.post');
+    if (firstPost) {
+      firstPost.querySelectorAll('.post-rich img').forEach(img => {
+        img.loading = 'eager';
+        img.decoding = 'async';
+      });
+    }
+    list.querySelectorAll('.post:not(:first-child) .post-rich img').forEach(img => {
+      img.loading = 'lazy';
+      img.decoding = 'async';
+    });
+    list.querySelectorAll('.comment-hub img').forEach(img => {
+      if (!img.hasAttribute('loading')) img.loading = 'lazy';
+      if (!img.hasAttribute('decoding')) img.decoding = 'async';
+    });
+  }
+
   function initPostsPage() {
     if (state.route !== 'posts') return;
+    enhanceMobilePostMedia();
     const editingPost = state.editingPostId ? state.posts.find(p => p.id === state.editingPostId) : null;
     if (document.getElementById('postContent')) initRichEditor(editingPost);
     loadTzComments();
@@ -4899,6 +5210,12 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
       const postId = slot.dataset.commentList;
       const entry = state.commentData[postId];
       if (entry && entry.loaded) renderCommentSlot(postId);
+      // 手机端评论区默认收起：不预取每条帖子的 GitHub 评论，展开时再加载
+      if (isMobileLayout()) {
+        const pane = slot.closest('[data-comment-pane]');
+        const hubBody = slot.closest('[data-comment-body]');
+        if ((pane && pane.hidden) || (hubBody && hubBody.hidden)) return;
+      }
       loadPostComments(postId);
     });
   }
