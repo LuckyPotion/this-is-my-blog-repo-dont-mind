@@ -659,6 +659,76 @@ h1 {
 .hint { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; }
 
 .posts-title { font-size: 19px; font-weight: 400; margin: 0 0 14px; color: var(--ink); }
+.posts-section-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  margin: 0 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 148, 184, .24);
+  background: rgba(255, 255, 255, .62);
+  box-shadow: 0 4px 14px rgba(255, 132, 171, .07), inset 0 0 0 1px rgba(255, 255, 255, .72);
+}
+.posts-section-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.posts-section-tab:hover { color: var(--pink-deep); background: rgba(255, 238, 245, .65); }
+.posts-section-tab.is-active {
+  color: var(--pink-deep);
+  background: linear-gradient(180deg, #fff3f8, #ffe4ef);
+  border-color: rgba(255, 166, 195, .55);
+  box-shadow: 0 0 0 3px rgba(255, 190, 211, .18), 0 5px 14px rgba(255, 134, 174, .16);
+}
+.posts-section-count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(255, 148, 184, .13);
+  color: #b57791;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+.posts-section-tab.is-active .posts-section-count { background: rgba(255, 255, 255, .78); color: var(--pink-deep); }
+.posts-empty { padding: 20px 2px; }
+.section-picker {
+  display: inline-flex;
+  gap: 6px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 246, 250, .9);
+  border: 1px solid var(--line);
+}
+.section-pick {
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.section-pick:hover { color: var(--pink-deep); }
+.section-pick.is-active {
+  color: var(--pink-deep);
+  background: #fff;
+  border-color: rgba(255, 166, 195, .55);
+  box-shadow: 0 3px 10px rgba(255, 134, 174, .14);
+}
+.field-hint { margin-left: 8px; font-size: 12px; color: #c18ea4; }
+.rich-editor img.is-uploading { opacity: .72; outline: 2px dashed rgba(255, 134, 174, .45); outline-offset: 2px; }
 .post {
   background: linear-gradient(180deg, rgba(255, 255, 255, .86), rgba(255, 247, 251, .80));
   backdrop-filter: blur(12px) saturate(1.04);
@@ -1814,6 +1884,8 @@ html.is-page-leaving #app {
   .work, .post, .post-panel { padding: 18px; }
   .gh-row { grid-template-columns: 1fr; gap: 0; }
   .posts-title { margin-top: 4px; }
+  .posts-section-tabs { display: flex; width: 100%; }
+  .posts-section-tab { flex: 1 1 0; justify-content: center; }
   .comment-form { grid-template-columns: 1fr auto; }
   .comment-form .c-name { grid-column: 1 / -1; }
   .rich-toolbar { gap: 5px; padding: 8px; }
@@ -2208,80 +2280,99 @@ html.is-page-leaving #app {
 };
     const DEFAULT_POSTS = [
   {
+    "id": "p-my91vnbt-hfyfo",
+    "title": "我不上班了。",
+    "date": "2026-12-30",
+    "content": "\u003cp\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-my91vnbt-hfyfo.png\" alt=\"我不上班了。\" loading=\"lazy\"\u003e\u003c/p\u003e",
+    "format": "html",
+    "section": "daily"
+  },
+  {
     "id": "p-my4qil55o05t",
     "title": "我笑炸了。",
     "date": "2026-12-27",
     "content": "\u003cp\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-my4qi9gn-ritw4.png\" alt=\"2466689bb0c5d0b9df1e4512c7f898fa.png\" loading=\"lazy\"\u003e\u003c/p\u003e",
-    "format": "html"
+    "format": "html",
+    "section": "daily"
   },
   {
     "id": "p-my4gtn19s5ty",
     "title": "grim vs 豆包",
     "date": "2026-12-26",
     "content": "\u003cp\u003e正在写00vlc……\n其实写好了，但是不知道能不能配合autoblock……\u003c/p\u003e",
-    "format": "html"
+    "format": "html",
+    "section": "daily"
   },
   {
     "id": "p-my1yot6dh1h2",
     "title": "FK工作",
     "date": "2026-12-25",
     "content": "\u003cp\u003e我想把时间留给自己，但是我没有机会！！\n所以我只能熬到凌晨四点！哭了。\n时间是个畜生，他强迫我学会珍惜。可连休息都要争分夺秒……\n东京每年都下雪，我总看不到。\n\n没事……再过几年，等到我存款十几万的时候……我不会住在落魄岛躺在堕落角了\n\u003c/p\u003e",
-    "format": "html"
+    "format": "html",
+    "section": "daily"
   },
   {
     "id": "p-mxzo4fgakn0t",
     "title": "好辣呀",
     "date": "2026-12-23",
     "content": "\u003cp\u003e害得我出门买了绿茶。\u003cbr\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxzo3goh-ofjii.jpg\" alt=\"def5c73998c6f74357d915082120c987.jpg\" loading=\"lazy\"\u003e\u003c/p\u003e",
-    "format": "html"
+    "format": "html",
+    "section": "daily"
   },
   {
     "id": "p-mxyuwjqzvt2l",
     "title": "哥几个。哎。",
     "date": "2026-12-22",
     "content": "\u003cp\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyulwpf-jkyec.png\" alt=\"a9b6b2858edda5ada2af8821e5fda102.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyuktbh-r2z8q.png\" alt=\"7c3cc23ad595a5feff5cfe45eeb5d657.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyul7tc-3jk0a.png\" alt=\"be578d649cfc7af087e4ba32113f7d75.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyulduf-kbrsl.png\" alt=\"20bd22c3d970acfd505b7e240787a09a.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyullks-jxi7q.png\" alt=\"9370f277e0c7cc4a6352b64bbfb768f0.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyulplp-zhb9n.png\" alt=\"d912cb04500356b4d13efe1fbf8ccf2b.png\" loading=\"lazy\"\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxyulsfv-jdx45.png\" alt=\"3e0538a990703e914efb3a8255a6c426.png\" loading=\"lazy\"\u003e\n我直接拿我的拳头塞进MTF的刚门里捏住他们的雞巴往后拽，给他们做一个雞巴灌肠手术。我操你妈的傻逼b站男同你们全家死光了。你们的浮木在看到你们早产儿一般的傻逼求偶行径之后，嘎嘣一下气的鼻子倒灌敬业窒息而死。操你们妈的再往评论区里发你妈逼的死妈鬼图一样的自拍照我就叫逮狗大队给你们这群傻逼抓起来。\n\u003cspan class=\"rt-big\"\u003e加了美颜穿了裙子也遮不住你们\u003cspan style=\"color: rgb(255, 95, 147);\"\u003e臃肿的姿态\u003c/span\u003e和全是\u003cspan style=\"color: rgb(255, 95, 147);\"\u003e鸡皮疙瘩的皮肤\n\u003c/span\u003e\u003c/span\u003e\u003cspan class=\"rt-big\" style=\"color: rgb(90, 52, 68);\"\u003e跟你妈逼蟑螂一样窝在互联网上，散发恶俗欲望的气味。\n\u003cb\u003e学没上好，钱没赚到，当个男的你都当不明白。\u003c/b\u003e你们到底有什么用？\u003c/span\u003e\u003c/p\u003e",
-    "format": "html"
+    "format": "html",
+    "section": "daily"
   },
   {
     "id": "p-mxymi1d8b16s",
     "title": "新转场！",
     "date": "2026-12-22",
     "content": "\u003cp\u003e\u003cs\u003e操逼的\u003c/s\u003e这个转场帅炸了。\u003c/p\u003e",
-    "format": "html"
+    "format": "html",
+    "section": "daily"
   },
   {
     "id": "p-mxxmtwsdn7l2",
     "title": "我发现我的作品都好垃圾，正在紧急优化",
     "date": "2026-12-22",
     "content": "\u003cp\u003e好多都是前AI时代的产物，导致看起来质量挺低的。\n至于ai作品，\u003cspan style=\"color: rgb(255, 95, 147);\"\u003e没写完\u003c/span\u003e\u003cspan style=\"color: rgb(90, 52, 68);\"\u003e(#^.^#)。\n\n而且我的时间好像有点少，过年的时候似乎还要帮政府办当地的文旅。（文化局算政府部门吗？）\n\u003cspan class=\"rt-tip\"\u003e一月份的事情，我还得写什么提案。。\u003c/span\u003e\n话说真的有人会新年的时候去参加什么灯光节什么美食街吗？我小时候一点也不想和全家人出去逛街参加活动，只想在家里打电动。\u003cs\u003e现在也是(*╹▽╹*)\u003c/s\u003e\u003c/span\u003e\u003c/p\u003e",
-    "format": "html"
+    "format": "html",
+    "section": "daily"
   },
   {
     "id": "p-mxxitbv7fuvn",
     "title": "我操終於有額度了",
     "date": "2026-12-22",
     "content": "\u003cp\u003e正在使用豆包修復三層毛玻璃。\u003c/p\u003e",
-    "format": "html"
+    "format": "html",
+    "section": "daily"
   },
   {
     "id": "p-mxx3pgb5nycj",
     "title": "[明日方舟终末地_什么]",
     "date": "2026-12-21",
     "content": "\u003cp\u003e\u003cimg src=\"https://luckypotion.cc/assets/uploads/img-mxx3im1a-4gr38.png\" alt=\"8e7521a219272b0b7f24091bc6def799.png\" loading=\"lazy\"\u003e因对方隐私设置，你还不能关注\n我应该不认识这个人，但是他似乎很生气。\n\u003cspan class=\"rt-big\"\u003e是因为有人关心串子，但是没人关心他，所以他嫉妒了吗？\n\u003c/span\u003e我思来想去，应该没发表过什么言论，最多也就骂过MTF吧\u003c/p\u003e",
-    "format": "html"
+    "format": "html",
+    "section": "daily"
   },
   {
     "id": "p-mxwxys73ynhm",
     "title": "请不要说生日快乐",
     "date": "2026-12-21",
     "content": "\u003cp\u003e这真的很让人尴尬……尴尬程度甚至在\u003cb\u003e叫妈妈\u003c/b\u003e之上\u003c/p\u003e",
-    "format": "html"
+    "format": "html",
+    "section": "daily"
   },
   {
     "id": "p-mxw181qrm18g",
     "title": "吉他手似乎很纯良？",
     "date": "2026-12-20",
-    "content": "前两天又认识了一个吉他学者（算认识吗？）感觉都是那种特别纯良和腼腆的，和我印象中摇滚乐队的吉他手完全不一样呀。我以为都很狂野。\n说起来我也很喜欢乐器，而且以前还想学吉他来着。（其实是把动漫角色手中的贝斯当成吉他了）不过我只有一个木吉他和笛子Σ(⊙▽⊙\"a 。而且病弱的我根本就按不动和弦，真羡慕会弹吉他的人🎸"
+    "content": "前两天又认识了一个吉他学者（算认识吗？）感觉都是那种特别纯良和腼腆的，和我印象中摇滚乐队的吉他手完全不一样呀。我以为都很狂野。\n说起来我也很喜欢乐器，而且以前还想学吉他来着。（其实是把动漫角色手中的贝斯当成吉他了）不过我只有一个木吉他和笛子Σ(⊙▽⊙\"a 。而且病弱的我根本就按不动和弦，真羡慕会弹吉他的人🎸",
+    "section": "daily"
   }
 ];
   </script>
@@ -2313,6 +2404,10 @@ html.is-page-leaving #app {
     { value: '#3f8fd8', label: '天蓝' },
     { value: '#9b6cd6', label: '葡萄' }
   ];
+  const POST_SECTIONS = [
+    { id: 'long', label: '大长文' },
+    { id: 'daily', label: '小日常' }
+  ];
   const KEYS = {
     gh: 'pinkblog_gh_v1',
     posts: 'pinkblog_posts_v1',
@@ -2328,6 +2423,7 @@ html.is-page-leaving #app {
   const state = {
     site: null,
     posts: [],
+    postsSection: 'long',
     gh: null,
     route: 'about',
     editing: null,
@@ -3248,6 +3344,14 @@ html.is-page-leaving #app {
     return base;
   }
 
+  function normalizePostSection(value) {
+    return value === 'long' ? 'long' : 'daily';
+  }
+
+  function postSectionLabel(value) {
+    return normalizePostSection(value) === 'long' ? '大长文' : '小日常';
+  }
+
   function normalizePosts(arr) {
     if (!Array.isArray(arr)) return [];
     const seen = new Set();
@@ -3262,7 +3366,8 @@ html.is-page-leaving #app {
       seen.add(id);
       const date = /^\d{4}-\d{2}-\d{2}$/.test(String(p.date || '')) ? String(p.date) : todayStr();
       const format = p.format === 'html' ? 'html' : '';
-      const item = { id, title, date, content };
+      const section = normalizePostSection(p.section);
+      const item = { id, title, date, content, section };
       if (format) item.format = 'html';
       out.push(item);
     });
@@ -3270,7 +3375,7 @@ html.is-page-leaving #app {
   }
 
   function stripLocal(p) {
-    const out = { id: p.id, title: p.title, date: p.date, content: p.content };
+    const out = { id: p.id, title: p.title, date: p.date, content: p.content, section: normalizePostSection(p.section) };
     if (p.format === 'html') out.format = 'html';
     return out;
   }
@@ -5152,6 +5257,9 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     const notice = state.giscusNotice
       ? `<p class="status error site-notice">${esc(state.giscusNotice)} <button type="button" class="text-btn" data-giscus-login>重新登录</button></p>`
       : '';
+    const composerSection = normalizePostSection(editingPost ? editingPost.section : state.postsSection);
+    const sectionPickBtn = s =>
+      `<button type="button" class="section-pick${composerSection === s.id ? ' is-active' : ''}" data-pick-section="${s.id}" role="radio" aria-checked="${composerSection === s.id}">${s.label}</button>`;
 
     const colorButtons = RICH_COLORS.map(c =>
       `<button type="button" class="rt-swatch" data-rt-color="${esc(c.value)}" title="${esc(c.label)}文字" aria-label="${esc(c.label)}文字" style="--sw:${esc(c.value)}"></button>`
@@ -5168,7 +5276,14 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
           <input class="input" id="postTitle" name="title" maxlength="80" placeholder="写个标题" autocomplete="off" value="${editingPost ? esc(editingPost.title) : ''}">
         </div>
         <div class="field">
-          <label>正文</label>
+          <label>发布到</label>
+          <div class="section-picker" role="radiogroup" aria-label="发布分区">
+            ${POST_SECTIONS.map(sectionPickBtn).join('')}
+          </div>
+          <input type="hidden" id="postSection" name="section" value="${composerSection}">
+        </div>
+        <div class="field">
+          <label>正文 <span class="field-hint">支持 Ctrl+V 粘贴图片</span></label>
           <div class="rich-field">
             <div class="rich-toolbar" id="richToolbar" role="toolbar" aria-label="正文格式">
               <button type="button" class="rt-btn" data-rt="bold" title="加粗"><b>B</b></button>
@@ -5202,14 +5317,25 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
       ${(!connected && state.reauthNotice) ? `<p class="status error site-notice">${esc(state.reauthNotice)} <a href="#/91vip">重新登录</a></p>` : ''}
       ${notice}
       ${connected ? composer : ''}
-      <h2 class="posts-title">全部帖子</h2>
+      <div class="posts-section-tabs" id="postsSectionTabs" role="tablist" aria-label="碎碎念分区">${renderPostsSectionTabs()}</div>
       <div id="postsList">${renderPostsListInner()}</div>
     </section>`;
   }
 
+  function renderPostsSectionTabs() {
+    const active = normalizePostSection(state.postsSection);
+    const counts = { long: 0, daily: 0 };
+    state.posts.forEach(p => { counts[normalizePostSection(p.section)] += 1; });
+    return POST_SECTIONS.map(s =>
+      `<button type="button" class="posts-section-tab${active === s.id ? ' is-active' : ''}" role="tab" aria-selected="${active === s.id}" data-posts-section="${s.id}">${s.label}<span class="posts-section-count">${counts[s.id]}</span></button>`
+    ).join('');
+  }
+
   function renderPostsListInner() {
-    if (!state.posts.length) return '<p class="empty">还没有帖子。</p>';
-    return state.posts.map(renderPost).join('');
+    const active = normalizePostSection(state.postsSection);
+    const list = state.posts.filter(p => normalizePostSection(p.section) === active);
+    if (!list.length) return `<p class="empty posts-empty">还没有${postSectionLabel(active)}。</p>`;
+    return list.map(renderPost).join('');
   }
 
   function renderPost(post) {
@@ -5292,11 +5418,31 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
   }
 
   function refreshPostsList() {
+    const tabs = document.getElementById('postsSectionTabs');
+    if (tabs) tabs.innerHTML = renderPostsSectionTabs();
     const list = $('#postsList');
     if (!list) return;
     state.giscusFrames = new Map();
     list.innerHTML = renderPostsListInner();
+    enhanceMobilePostMedia();
     mountPostsDiscussions();
+  }
+
+  function setComposerSection(section) {
+    const next = normalizePostSection(section);
+    const input = $('#postSection');
+    if (input) input.value = next;
+    document.querySelectorAll('[data-pick-section]').forEach(btn => {
+      const on = btn.dataset.pickSection === next;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+
+  function setPostsSection(section) {
+    state.postsSection = normalizePostSection(section);
+    if (!state.editingPostId) setComposerSection(state.postsSection);
+    refreshPostsList();
   }
 
   function toggleReplies(commentId) {
@@ -5335,9 +5481,13 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     const sel = window.getSelection();
     if (!sel) return;
     if (lastEditorRange && editor.contains(lastEditorRange.commonAncestorContainer)) {
-      sel.removeAllRanges();
-      sel.addRange(lastEditorRange);
-      return;
+      try {
+        sel.removeAllRanges();
+        sel.addRange(lastEditorRange);
+        return;
+      } catch (e) {
+        lastEditorRange = null;
+      }
     }
     const range = document.createRange();
     range.selectNodeContents(editor);
@@ -5802,9 +5952,15 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     return m ? m[1].toLowerCase() : 'png';
   }
 
+  function isSupportedImageFile(file) {
+    if (!file) return false;
+    if (/^image\/(png|jpe?g|gif|webp)$/i.test(file.type || '')) return true;
+    return !file.type && /\.(png|jpe?g|gif|webp)$/i.test(String(file.name || ''));
+  }
+
   async function uploadPostImage(file) {
     if (!state.gh) throw new Error('请先登录');
-    if (!/^image\/(png|jpe?g|gif|webp)$/i.test(file.type || '')) {
+    if (!isSupportedImageFile(file)) {
       throw new Error('只支持 png / jpg / gif / webp 图片');
     }
     if (file.size > 8 * 1024 * 1024) throw new Error('单张图片不能超过 8MB');
@@ -5835,84 +5991,174 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     if (btn && !state.publishing) btn.disabled = state.uploadingImages > 0;
   }
 
-  function insertImageAtEditor(url, alt, previewUrl) {
-    const editor = document.getElementById('postContent');
-    if (!editor) return;
+  function editorImageAlt(file) {
+    const raw = String((file && file.name) || '').trim();
+    if (!raw || /^image(\.(png|jpe?g|gif|webp))?$/i.test(raw)) return '图片';
+    return raw.slice(0, 120);
+  }
+
+  function insertImageElementAtEditor(editor, img) {
+    if (!editor || !img) return null;
     restoreEditorRange(editor);
-    const src = previewUrl || url;
-    const imgHtml = `<img src="${esc(src)}"${previewUrl ? ` data-final-src="${esc(url)}"` : ''} alt="${esc(alt || '图片')}">`;
-    const before = new Set(Array.from(editor.querySelectorAll('img')));
-    try {
-      document.execCommand('insertHTML', false, imgHtml);
-    } catch (e) { /* ignore */ }
-    let added = null;
-    Array.from(editor.querySelectorAll('img')).forEach(im => {
-      if (!before.has(im)) added = im;
-    });
-    if (added) {
-      Array.from(editor.querySelectorAll('img.is-selected')).forEach(i => i.classList.remove('is-selected'));
-      added.classList.add('is-selected');
-      selectedEditorImage = added;
-      const r = document.createRange();
-      r.setStartAfter(added);
-      r.collapse(true);
-      const s = window.getSelection();
-      if (s) {
-        s.removeAllRanges();
-        s.addRange(r);
+    const sel = window.getSelection();
+    let inserted = false;
+    if (sel && sel.rangeCount) {
+      const range = sel.getRangeAt(0);
+      if (editor.contains(range.commonAncestorContainer)) {
+        range.deleteContents();
+        range.insertNode(img);
+        const after = document.createRange();
+        after.setStartAfter(img);
+        after.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(after);
+        lastEditorRange = after.cloneRange();
+        inserted = true;
       }
-      lastEditorRange = r.cloneRange();
     }
+    if (!inserted) {
+      editor.appendChild(img);
+      if (sel) {
+        const after = document.createRange();
+        after.selectNodeContents(editor);
+        after.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(after);
+        lastEditorRange = after.cloneRange();
+      }
+    }
+    Array.from(editor.querySelectorAll('img.is-selected')).forEach(i => {
+      if (i !== img) i.classList.remove('is-selected');
+    });
+    img.classList.add('is-selected');
+    selectedEditorImage = img;
     updateEditorEmpty(editor);
     rememberEditorRange();
+    return img;
+  }
+
+  function insertPendingImageAtEditor(file) {
+    const editor = document.getElementById('postContent');
+    if (!editor) return null;
+    let previewUrl = '';
+    try { previewUrl = URL.createObjectURL(file); } catch (e) { previewUrl = ''; }
+    const img = document.createElement('img');
+    if (previewUrl) img.src = previewUrl;
+    img.alt = editorImageAlt(file);
+    img.classList.add('is-uploading');
+    img.setAttribute('data-uploading', '1');
+    insertImageElementAtEditor(editor, img);
+    return { editor, img, previewUrl, file };
   }
 
   async function handleEditorImageFiles(fileList) {
-    const files = Array.from(fileList || []).filter(f => f && /^image\//i.test(f.type || ''));
+    const files = Array.from(fileList || []).filter(isSupportedImageFile);
     if (!files.length) return;
     if (!state.gh) {
       setFormStatus('请先登录', 'error');
       return;
     }
     rememberEditorRange();
-    const savedRange = lastEditorRange ? lastEditorRange.cloneRange() : null;
-    state.uploadingImages += files.length;
-    updateUploadIndicator();
-    let uploaded = 0;
+    const pending = [];
+    let oversized = 0;
     for (const file of files) {
-      let previewUrl = '';
+      if (file.size > 8 * 1024 * 1024) {
+        oversized += 1;
+        continue;
+      }
+      const item = insertPendingImageAtEditor(file);
+      if (item) pending.push(item);
+    }
+    if (oversized) setFormStatus('有图片超过 8MB，已跳过。', 'error');
+    if (!pending.length) return;
+
+    state.uploadingImages += pending.length;
+    updateUploadIndicator();
+    if (!oversized) setFormStatus(`正在上传 ${pending.length} 张图片…`, '');
+
+    let uploaded = 0;
+    let lastError = '';
+    for (const item of pending) {
       try {
-        const url = await uploadPostImage(file);
-        try { previewUrl = URL.createObjectURL(file); } catch (e) { previewUrl = ''; }
-        if (uploaded === 0 && savedRange) {
-          lastEditorRange = savedRange.cloneRange();
-        }
-        insertImageAtEditor(url, file.name || '图片', previewUrl);
+        const url = await uploadPostImage(item.file);
+        item.img.src = url;
+        item.img.removeAttribute('data-uploading');
+        item.img.classList.remove('is-uploading');
         uploaded += 1;
       } catch (err) {
-        if (previewUrl) { try { URL.revokeObjectURL(previewUrl); } catch (e) { /* ignore */ } }
-        setFormStatus('图片上传失败：' + ((err && err.message) || '请稍后重试'), 'error');
+        if (item.img.parentNode) item.img.remove();
+        lastEditorRange = null;
+        lastError = (err && err.message) || '请稍后重试';
+        setFormStatus('图片上传失败：' + lastError, 'error');
       } finally {
+        if (item.previewUrl) {
+          try { URL.revokeObjectURL(item.previewUrl); } catch (e) { /* ignore */ }
+        }
         state.uploadingImages = Math.max(0, state.uploadingImages - 1);
         updateUploadIndicator();
       }
     }
-    if (uploaded > 0) setFormStatus(`已上传 ${uploaded} 张图片，编辑器里可以先看到预览，发布后生效。`, 'ok');
+    const editor = document.getElementById('postContent');
+    if (editor) updateEditorEmpty(editor);
+    if (uploaded > 0) {
+      if (lastError) setFormStatus(`已插入 ${uploaded} 张，但有图片上传失败：${lastError}`, 'error');
+      else setFormStatus(`已插入 ${uploaded} 张图片，发布后生效。`, 'ok');
+    }
+  }
+
+  function dataUrlToImageFile(src) {
+    const m = /^data:(image\/[a-z0-9.+-]+);base64,([\s\S]+)$/i.exec(String(src || ''));
+    if (!m) return null;
+    try {
+      const bin = atob(m[2].replace(/\s+/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const type = m[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : m[1].toLowerCase();
+      const ext = imageExt({ type, name: '' });
+      return new File([bytes], 'clipboard.' + ext, { type });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function clipboardImageFiles(cd) {
+    const files = [];
+    const seen = new Set();
+    const add = f => {
+      if (!isSupportedImageFile(f)) return;
+      const key = [f.name || '', f.size || 0, f.type || ''].join('|');
+      if (seen.has(key)) return;
+      seen.add(key);
+      files.push(f);
+    };
+    if (cd.items) {
+      for (const item of cd.items) {
+        if (item && item.kind === 'file' && /^image\//i.test(item.type || '')) add(item.getAsFile());
+      }
+    }
+    if (!files.length && cd.files) {
+      for (const f of cd.files) add(f);
+    }
+    if (!files.length && cd.getData) {
+      const html = cd.getData('text/html') || '';
+      if (html && /<img/i.test(html)) {
+        try {
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          doc.querySelectorAll('img[src^="data:image/"]').forEach(img => {
+            const f = dataUrlToImageFile(img.getAttribute('src'));
+            if (f) add(f);
+          });
+        } catch (e) { /* ignore */ }
+      }
+    }
+    return files;
   }
 
   function handleEditorPaste(e) {
     const editor = e.currentTarget;
     const cd = e.clipboardData;
     if (!cd) return;
-    const files = [];
-    if (cd.items) {
-      for (const item of cd.items) {
-        if (item && item.kind === 'file' && /^image\//i.test(item.type || '')) {
-          const f = item.getAsFile();
-          if (f) files.push(f);
-        }
-      }
-    }
+    const files = clipboardImageFiles(cd);
     if (files.length) {
       e.preventDefault();
       rememberEditorRange();
@@ -5979,6 +6225,8 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     }
 
     const editingPost = state.editingPostId ? state.posts.find(p => p.id === state.editingPostId) : null;
+    const sectionEl = $('#postSection');
+    const section = normalizePostSection(sectionEl ? sectionEl.value : state.postsSection);
     state.publishing = true;
     setFormStatus('', '');
     if (btn) {
@@ -5987,13 +6235,14 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     }
 
     const post = editingPost
-      ? { id: editingPost.id, title, date: editingPost.date, content, format: 'html' }
-      : { id: newId(), title, date: todayStr(), content, format: 'html' };
+      ? { id: editingPost.id, title, date: editingPost.date, content, format: 'html', section }
+      : { id: newId(), title, date: todayStr(), content, format: 'html', section };
 
     try {
       await publishRemote(post, !!editingPost);
       state.publishing = false;
       state.editingPostId = null;
+      state.postsSection = section;
       if (titleEl) titleEl.value = '';
       if (editor) {
         editor.innerHTML = '';
@@ -6006,6 +6255,7 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
         btn.disabled = false;
         btn.textContent = '发布';
       }
+      setComposerSection(section);
       setFormStatus(editingPost ? '已保存修改。' : '已发布。', 'ok');
       refreshPostsList();
     } catch (err) {
@@ -6272,6 +6522,13 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
       openImageLightbox(postImg);
       return;
     }
+    const navPosts = target && target.closest ? target.closest('a[data-nav="posts"]') : null;
+    if (navPosts && state.route === 'posts' && !state.editingPostId) {
+      e.preventDefault();
+      if (state.postsSection !== 'long') setPostsSection('long');
+      window.scrollTo(0, 0);
+      return;
+    }
     const closeTarget = e.target && e.target.closest ? e.target.closest('[data-modal-close]') : null;
     if (closeTarget) {
       const modal = closeTarget.closest('.reply-modal');
@@ -6284,6 +6541,16 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     const btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
 
+    if (btn.dataset.postsSection) {
+      e.preventDefault();
+      setPostsSection(btn.dataset.postsSection);
+      return;
+    }
+    if (btn.dataset.pickSection) {
+      e.preventDefault();
+      setComposerSection(btn.dataset.pickSection);
+      return;
+    }
     if (btn.hasAttribute('data-comment-hub-toggle')) {
       e.preventDefault();
       toggleCommentHub(btn.dataset.commentHubToggle || '', btn);
@@ -6408,7 +6675,9 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
       e.preventDefault();
       if (!state.gh) return;
       const id = btn.dataset.editPost;
-      if (!state.posts.some(p => p.id === id)) return;
+      const post = state.posts.find(p => p.id === id);
+      if (!post) return;
+      state.postsSection = normalizePostSection(post.section);
       state.editingPostId = id;
       state.formStatus = { text: '', type: '' };
       render();
@@ -6608,6 +6877,7 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
         state.pendingReply = null;
         state.tzShowBiliLogin = false;
         state.tzAuthError = '';
+        if (nextRoute === 'posts') state.postsSection = 'long';
         render();
         window.scrollTo(0, 0);
       });
