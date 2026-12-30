@@ -5985,6 +5985,11 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     normalizeEditorInline(editor);
     updateEditorEmpty(editor);
     editor.addEventListener('input', () => {
+      if (selectedEditorImage) {
+        selectedEditorImage.classList.remove('is-selected');
+        selectedEditorImage = null;
+      }
+      closeEditorImageMenu();
       updateEditorEmpty(editor);
       if (editor.innerHTML === '<br>' || editor.innerHTML === '<div><br></div>') {
         editor.innerHTML = '';
@@ -6182,35 +6187,139 @@ main{padding:0!important;background:transparent!important;font-family:"Mochi Mon
     return raw.slice(0, 120);
   }
 
+  function editorTextBlock(node, editor) {
+    let el = node && node.nodeType === 1 ? node : (node && node.parentElement);
+    while (el && el !== editor) {
+      if (el.parentNode === editor && /^(P|DIV)$/i.test(el.tagName)) return el;
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  function placeCaretAfterEditorImage(editor, img, afterBlock) {
+    const sel = window.getSelection();
+    if (!sel) return;
+    const r = document.createRange();
+    if (afterBlock && afterBlock.parentNode === editor) {
+      r.setStart(afterBlock, 0);
+      r.collapse(true);
+    } else if (img && img.parentNode === editor) {
+      r.setStartAfter(img);
+      r.collapse(true);
+    } else if (img && img.parentNode) {
+      r.setStartAfter(img);
+      r.collapse(true);
+    } else {
+      r.selectNodeContents(editor);
+      r.collapse(false);
+    }
+    sel.removeAllRanges();
+    sel.addRange(r);
+    lastEditorRange = r.cloneRange();
+  }
+
   function insertImageElementAtEditor(editor, img) {
     if (!editor || !img) return null;
     restoreEditorRange(editor);
     const sel = window.getSelection();
-    let inserted = false;
+    let range = null;
     if (sel && sel.rangeCount) {
-      const range = sel.getRangeAt(0);
-      if (editor.contains(range.commonAncestorContainer)) {
-        range.deleteContents();
-        range.insertNode(img);
-        const after = document.createRange();
-        after.setStartAfter(img);
-        after.collapse(true);
-        sel.removeAllRanges();
-        sel.addRange(after);
-        lastEditorRange = after.cloneRange();
-        inserted = true;
+      const r = sel.getRangeAt(0);
+      if (editor.contains(r.commonAncestorContainer)) range = r;
+    }
+    if (!range) {
+      range = document.createRange();
+      range.selectNodeContents(editor);
+      range.collapse(false);
+    }
+    if (!range.collapsed) {
+      range.deleteContents();
+      range.collapse(true);
+    }
+    const startEl = range.startContainer && range.startContainer.nodeType === 1
+      ? range.startContainer
+      : (range.startContainer && range.startContainer.parentElement);
+    const special = startEl ? startEl.closest('figure.rich-figure, .rt-tip') : null;
+    let afterBlock = null;
+    let placed = false;
+
+    if (!special) {
+      const block = editorTextBlock(range.startContainer, editor);
+      if (block) {
+        let afterFrag = null;
+        try {
+          const afterRange = document.createRange();
+          afterRange.setStart(range.endContainer, range.endOffset);
+          afterRange.setEnd(block, block.childNodes.length);
+          afterFrag = afterRange.extractContents();
+        } catch (e) {
+          afterFrag = null;
+        }
+        const imgBlock = document.createElement('p');
+        imgBlock.className = 'editor-image-block';
+        imgBlock.appendChild(img);
+        block.parentNode.insertBefore(imgBlock, block.nextSibling);
+        const hasAfter = afterFrag && (
+          afterFrag.textContent.replace(/\u00a0/g, ' ').trim().length > 0 ||
+          afterFrag.querySelector('img, .rt-tip, br')
+        );
+        if (hasAfter) {
+          afterBlock = document.createElement(block.tagName.toLowerCase() === 'div' ? 'div' : 'p');
+          if (block.getAttribute('style')) afterBlock.setAttribute('style', block.getAttribute('style'));
+          afterBlock.appendChild(afterFrag);
+          imgBlock.parentNode.insertBefore(afterBlock, imgBlock.nextSibling);
+        }
+        const beforeText = block.textContent.replace(/\u00a0/g, ' ').trim();
+        const beforeHas = beforeText.length > 0 || !!block.querySelector('img, .rt-tip, br, hr');
+        if (!beforeHas) block.remove();
+        placeCaretAfterEditorImage(editor, img, afterBlock);
+        placed = true;
+      } else if (range.startContainer === editor || (range.startContainer && range.startContainer.nodeType === 3 && range.startContainer.parentNode === editor)) {
+        let refNode = null;
+        let afterTextNode = null;
+        if (range.startContainer === editor) {
+          refNode = editor.childNodes[range.startOffset] || null;
+        } else {
+          const t = range.startContainer;
+          const off = range.startOffset;
+          if (off <= 0) refNode = t;
+          else if (off >= t.nodeValue.length) refNode = t.nextSibling;
+          else {
+            afterTextNode = t.splitText(off);
+            refNode = afterTextNode;
+          }
+        }
+        const imgBlock = document.createElement('p');
+        imgBlock.className = 'editor-image-block';
+        imgBlock.appendChild(img);
+        if (refNode && refNode.parentNode === editor) editor.insertBefore(imgBlock, refNode);
+        else editor.appendChild(imgBlock);
+        if (afterTextNode) {
+          afterBlock = document.createElement('p');
+          afterBlock.appendChild(afterTextNode);
+          imgBlock.parentNode.insertBefore(afterBlock, imgBlock.nextSibling);
+        }
+        placeCaretAfterEditorImage(editor, img, afterBlock);
+        placed = true;
       }
     }
-    if (!inserted) {
-      editor.appendChild(img);
-      if (sel) {
-        const after = document.createRange();
-        after.selectNodeContents(editor);
-        after.collapse(false);
-        sel.removeAllRanges();
-        sel.addRange(after);
-        lastEditorRange = after.cloneRange();
+
+    if (!placed) {
+      const parent = range.startContainer && range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentNode;
+      if (parent && editor.contains(parent)) {
+        try {
+          range.insertNode(img);
+          placeCaretAfterEditorImage(editor, img, null);
+          placed = true;
+        } catch (e) { placed = false; }
       }
+    }
+    if (!placed) {
+      const imgBlock = document.createElement('p');
+      imgBlock.className = 'editor-image-block';
+      imgBlock.appendChild(img);
+      editor.appendChild(imgBlock);
+      placeCaretAfterEditorImage(editor, img, null);
     }
     Array.from(editor.querySelectorAll('img.is-selected')).forEach(i => {
       if (i !== img) i.classList.remove('is-selected');
